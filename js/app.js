@@ -5,6 +5,11 @@ let currentSubject = null;
 let paidSubjects = [];
 let paymentInfo = CONFIG.PAYMENT_INFO_FALLBACK;
 let adminToken = null;
+let classList = [];
+let adminUsersCache = [];
+let rekapRowsCache = [];
+const cselectInstances = {};
+
 let audio;
 
 /* Mode Hati-hati & Selebrasi (persist di localStorage) */
@@ -63,9 +68,148 @@ function mix(a) {
   return a;
 }
 
+
+/* ========== Custom searchable select ========== */
+function initCSelect(elOrId, { options = [], value = '', placeholder = 'Pilih...', onChange = null } = {}) {
+  const root = typeof elOrId === 'string' ? $(elOrId) : elOrId;
+  if (!root) return null;
+  const id = root.id || ('cs_' + Math.random().toString(36).slice(2, 8));
+  root.id = id;
+  root.classList.add('cselect');
+  const ph = placeholder || root.dataset.placeholder || 'Pilih...';
+
+  root.innerHTML = `
+    <button type="button" class="cselect-trigger" aria-haspopup="listbox">
+      <span class="cs-label placeholder">${ph}</span>
+      <span class="cs-arrow">▾</span>
+    </button>
+    <div class="cselect-panel">
+      <input type="search" class="cselect-search" placeholder="Cari..." autocomplete="off">
+      <div class="cselect-options"></div>
+    </div>`;
+
+  const trigger = root.querySelector('.cselect-trigger');
+  const labelEl = root.querySelector('.cs-label');
+  const panel = root.querySelector('.cselect-panel');
+  const search = root.querySelector('.cselect-search');
+  const optsBox = root.querySelector('.cselect-options');
+
+  const state = { options: options.slice(), value: value || '', onChange };
+
+  function renderOptions(filter = '') {
+    const q = filter.trim().toLowerCase();
+    const list = state.options.filter(o => !q || String(o.label).toLowerCase().includes(q) || String(o.value).toLowerCase().includes(q));
+    if (!list.length) {
+      optsBox.innerHTML = `<div class="cselect-empty">Tidak ada hasil</div>`;
+      return;
+    }
+    optsBox.innerHTML = list.map(o => {
+      const sel = String(o.value) === String(state.value) ? 'selected' : '';
+      return `<button type="button" class="cselect-option ${sel}" data-v="${String(o.value).replace(/"/g, '&quot;')}">${o.label}</button>`;
+    }).join('');
+    optsBox.querySelectorAll('.cselect-option').forEach(btn => {
+      btn.onclick = () => {
+        setValue(btn.dataset.v);
+        close();
+      };
+    });
+  }
+
+  function setValue(v, silent = false) {
+    state.value = v == null ? '' : String(v);
+    const found = state.options.find(o => String(o.value) === String(state.value));
+    if (found) {
+      labelEl.textContent = found.label;
+      labelEl.classList.remove('placeholder');
+    } else {
+      labelEl.textContent = ph;
+      labelEl.classList.add('placeholder');
+    }
+    if (!silent && state.onChange) state.onChange(state.value, found || null);
+  }
+
+  function setOptions(opts, keepValue = true) {
+    state.options = opts.slice();
+    if (!keepValue || !state.options.some(o => String(o.value) === String(state.value))) {
+      state.value = '';
+    }
+    setValue(state.value, true);
+    renderOptions(search.value);
+  }
+
+  function open() {
+    document.querySelectorAll('.cselect.open').forEach(el => {
+      if (el !== root) el.classList.remove('open');
+    });
+    root.classList.add('open');
+    search.value = '';
+    renderOptions();
+    setTimeout(() => search.focus(), 30);
+  }
+  function close() { root.classList.remove('open'); }
+
+  trigger.onclick = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (root.classList.contains('open')) close(); else open();
+  };
+  search.oninput = () => renderOptions(search.value);
+  search.onclick = (e) => e.stopPropagation();
+
+  if (!window.__cselectDocBound) {
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.cselect')) {
+        document.querySelectorAll('.cselect.open').forEach(el => el.classList.remove('open'));
+      }
+    });
+    window.__cselectDocBound = true;
+  }
+
+  setValue(state.value, true);
+  renderOptions();
+
+  const api = {
+    getValue: () => state.value,
+    setValue: (v) => setValue(v),
+    setOptions,
+    getOptions: () => state.options.slice(),
+    el: root
+  };
+  cselectInstances[id] = api;
+  return api;
+}
+
+function getCSelect(id) {
+  return cselectInstances[id] || null;
+}
+
+async function loadPublicClasses() {
+  const res = await api('listClasses', {});
+  if (res.ok && Array.isArray(res.classes)) {
+    classList = res.classes;
+  } else {
+    classList = [];
+  }
+  const opts = [{ value: '', label: 'Tanpa kelas' }].concat(
+    classList.map(c => ({ value: c.name, label: c.name }))
+  );
+  const cs = getCSelect('authClassSelect');
+  if (cs) cs.setOptions(opts);
+  else initCSelect('authClassSelect', { options: opts, placeholder: 'Tanpa kelas / pilih kelas' });
+}
+
+
 function showAuth(mode = "login") {
   $("authTitle").textContent = mode === "login" ? "Masuk" : "Daftar Baru";
   $("authBtn").textContent = mode === "login" ? "Masuk" : "Daftar";
+  const classWrap = $("authClassSelect");
+  const classLabel = $("authClassLabel");
+  if (classWrap && classLabel) {
+    // Kelas hanya relevan saat daftar; tetap tampil tapi opsional
+    classWrap.style.display = 'block';
+    classLabel.style.display = 'block';
+    loadPublicClasses();
+  }
   $("authSwitch").innerHTML = mode === "login"
     ? `Belum punya akun? <a href="#" id="toRegister">Daftar di sini</a>`
     : `Sudah punya akun? <a href="#" id="toLogin">Masuk di sini</a>`;
@@ -114,15 +258,21 @@ async function doAuth(mode) {
   $("authBtn").textContent = "Memproses...";
 
   const action = mode === "login" ? "login" : "register";
-  const res = await api(action, { name, password });
+  const classSel = getCSelect('authClassSelect');
+  const className = classSel ? (classSel.getValue() || '') : '';
+  const payload = { name, password };
+  if (action === 'register') payload.className = className;
+  const res = await api(action, payload);
 
   $("authBtn").disabled = false;
   $("authBtn").textContent = mode === "login" ? "Masuk" : "Daftar";
 
   if (res.offline) {
+    const classSelOff = getCSelect('authClassSelect');
     currentUser = {
       id: "local-" + name.toLowerCase().replace(/\s+/g, "-"),
       name,
+      class_name: classSelOff ? (classSelOff.getValue() || '') : '',
       unlocked_paid: JSON.parse(localStorage.getItem("tps_unlocked_" + name) || "[]")
     };
     localStorage.setItem("tps_last_name", name);
@@ -449,7 +599,8 @@ async function finish() {
   try {
     await api("submitScore", {
       userId: currentUser.id, name: currentUser.name, subject: currentSubject.id,
-      score, correct: good, total: last.length
+      score, correct: good, total: last.length,
+      className: currentUser.class_name || ''
     });
   } catch (e) {}
   hideLoading();
@@ -556,7 +707,7 @@ function showAdmin() {
   $("adminLoginBox").style.display = adminToken ? "none" : "block";
   $("adminDash").style.display = adminToken ? "block" : "none";
   page("admin");
-  if (adminToken) { loadAdminUsers(); loadAdminConfig(); }
+  if (adminToken) { loadAdminUsers().then(refreshUnlockSelects); loadAdminConfig(); loadAdminClasses(); }
 }
 
 async function doAdminLogin() {
@@ -568,7 +719,7 @@ async function doAdminLogin() {
   sessionStorage.setItem("tps_admin_token", adminToken);
   $("adminLoginBox").style.display = "none";
   $("adminDash").style.display = "block";
-  loadAdminUsers(); loadAdminConfig();
+  loadAdminUsers().then(refreshUnlockSelects); loadAdminConfig(); loadAdminClasses();
 }
 
 function adminLogout() {
@@ -641,12 +792,16 @@ async function loadAdminUsers() {
   if (msg) msg.textContent = (res.users || []).length + " user";
   const q = ($("userSearch").value || "").toLowerCase();
   const users = (res.users || []).filter(u => !q || (u.name || "").toLowerCase().includes(q));
+  adminUsersCache = res.users || [];
+  refreshUnlockSelects();
   tbody.innerHTML = users.map(u => {
     const created = u.created_at ? new Date(u.created_at).toLocaleDateString("id-ID") : "-";
     const last = u.last_login ? new Date(u.last_login).toLocaleDateString("id-ID") : "-";
+    const kelas = u.class_name || "—";
     return `<tr data-uid="${esc(u.id)}">
       <td class="td-check"><input type="checkbox" class="row-check" value="${esc(u.id)}"></td>
       <td><b>${esc(u.name)}</b><br><small class="mono">${esc((u.id || "").slice(0, 8))}…</small></td>
+      <td>${esc(kelas)}</td>
       <td>${created}</td>
       <td>${last}</td>
       <td>${esc(unlockedText(u))}</td>
@@ -657,14 +812,17 @@ async function loadAdminUsers() {
         <button class="mini danger" data-deluser="${esc(u.id)}" data-name="${esc(u.name)}" title="Hapus user">🗑️</button>
       </td>
     </tr>`;
-  }).join("") || `<tr><td colspan="6">Belum ada user</td></tr>`;
+  }).join("") || `<tr><td colspan="7">Belum ada user</td></tr>`;
 
   wireRowChecks("usersTable", "btnDeleteUsers", "checkAllUsers");
 
   tbody.querySelectorAll("[data-unlock]").forEach(b => {
     b.onclick = () => {
-      $("unlockUserId").value = b.dataset.unlock;
       document.querySelector('.tab[data-tab="config"]').click();
+      setTimeout(() => {
+        const us = getCSelect('unlockUserSelect');
+        if (us) us.setValue(b.dataset.unlock);
+      }, 50);
     };
   });
   tbody.querySelectorAll("[data-rename]").forEach(b => {
@@ -802,6 +960,184 @@ async function bulkDeleteScores() {
   }
 }
 
+
+async function loadAdminClasses() {
+  const res = await api('adminListClasses', { token: adminToken });
+  const tbody = $('classesTable') && $('classesTable').querySelector('tbody');
+  if (!tbody) return;
+  if (!res.ok) {
+    tbody.innerHTML = `<tr><td colspan="4">${res.error || 'Gagal memuat'}</td></tr>`;
+    return;
+  }
+  const list = res.classes || [];
+  classList = list.map(c => ({ id: c.id, name: c.name }));
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="4" class="muted">Belum ada kelas. Tambahkan di atas.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = list.map(c => {
+    const members = (c.members || []).map(m => `<span class="chip">${m.name}</span>`).join(' ') || '<span class="muted">—</span>';
+    return `<tr>
+      <td><b>${c.name}</b></td>
+      <td>${c.member_count || 0}</td>
+      <td><div class="class-member-list">${members}</div></td>
+      <td>
+        <button class="mini" data-rename="${c.id}" data-name="${c.name.replace(/"/g,'&quot;')}">Rename</button>
+        <button class="mini danger" data-delclass="${c.id}">Hapus</button>
+      </td>
+    </tr>`;
+  }).join('');
+  tbody.querySelectorAll('[data-delclass]').forEach(btn => {
+    btn.onclick = async () => {
+      if (!confirm('Hapus kelas ini? Siswa tetap ada, hanya label kelas yang dihapus dari daftar.')) return;
+      const r = await api('adminDeleteClass', { token: adminToken, id: btn.dataset.delclass });
+      $('classMsg').textContent = r.ok ? 'Kelas dihapus' : (r.error || 'Gagal');
+      loadAdminClasses();
+      loadPublicClasses();
+    };
+  });
+  tbody.querySelectorAll('[data-rename]').forEach(btn => {
+    btn.onclick = async () => {
+      const n = prompt('Nama kelas baru:', btn.dataset.name);
+      if (!n || !n.trim()) return;
+      const r = await api('adminUpdateClass', { token: adminToken, id: btn.dataset.rename, name: n.trim() });
+      $('classMsg').textContent = r.ok ? 'Kelas diperbarui' : (r.error || 'Gagal');
+      loadAdminClasses();
+      loadPublicClasses();
+    };
+  });
+}
+
+async function addClass() {
+  const name = ($('newClassName').value || '').trim();
+  if (!name) { $('classMsg').textContent = 'Isi nama kelas'; return; }
+  const res = await api('adminAddClass', { token: adminToken, name });
+  $('classMsg').textContent = res.ok ? 'Kelas ditambahkan' : (res.error || 'Gagal');
+  if (res.ok) {
+    $('newClassName').value = '';
+    loadAdminClasses();
+    loadPublicClasses();
+  }
+}
+
+function refreshUnlockSelects() {
+  const userOpts = (adminUsersCache || []).map(u => ({
+    value: u.id,
+    label: u.class_name ? `${u.name} (${u.class_name})` : u.name
+  }));
+  const subOpts = (CONFIG.SUBJECTS || []).map(s => ({ value: s.id, label: s.name }));
+  let us = getCSelect('unlockUserSelect');
+  if (us) us.setOptions(userOpts);
+  else us = initCSelect('unlockUserSelect', { options: userOpts, placeholder: 'Pilih user...' });
+  let ss = getCSelect('unlockSubjectSelect');
+  if (ss) ss.setOptions(subOpts);
+  else initCSelect('unlockSubjectSelect', { options: subOpts, placeholder: 'Pilih mapel...' });
+}
+
+async function loadRekap() {
+  const cls = getCSelect('rekapClassSelect');
+  const sub = getCSelect('rekapSubjectSelect');
+  const className = cls ? cls.getValue() : '';
+  const subject = sub ? sub.getValue() : '';
+  $('rekapMsg').textContent = 'Memuat...';
+  const res = await api('adminRekap', { token: adminToken, className, subject });
+  if (!res.ok) {
+    $('rekapMsg').textContent = res.error || 'Gagal';
+    return;
+  }
+  rekapRowsCache = res.rows || [];
+  const sum = res.summary || {};
+  $('rekapSummary').innerHTML = `
+    <div class="rekap-card"><b>${sum.total_records || 0}</b><span>Total attempt</span></div>
+    <div class="rekap-card"><b>${sum.unique_students || 0}</b><span>Siswa unik</span></div>
+    <div class="rekap-card"><b>${sum.average_best || 0}</b><span>Rata-rata skor terbaik</span></div>`;
+  const tbody = $('rekapTable').querySelector('tbody');
+  if (!rekapRowsCache.length) {
+    tbody.innerHTML = `<tr><td colspan="6" class="muted">Tidak ada data untuk filter ini</td></tr>`;
+  } else {
+    tbody.innerHTML = rekapRowsCache.map(r => {
+      const t = r.created_at ? new Date(r.created_at).toLocaleString('id-ID') : '';
+      return `<tr>
+        <td>${r.name}</td>
+        <td>${r.class_name || '—'}</td>
+        <td>${r.subject}</td>
+        <td><b>${r.score}</b></td>
+        <td>${r.correct}/${r.total}</td>
+        <td>${t}</td>
+      </tr>`;
+    }).join('');
+  }
+  $('rekapMsg').textContent = `${rekapRowsCache.length} baris ditampilkan`;
+}
+
+function exportRekapCsv() {
+  if (!rekapRowsCache.length) { alert('Tampilkan rekap dulu'); return; }
+  const header = ['Nama', 'Kelas', 'Mapel', 'Skor', 'Benar', 'Total', 'Tanggal'];
+  const lines = [header.join(',')];
+  rekapRowsCache.forEach(r => {
+    const t = r.created_at ? new Date(r.created_at).toLocaleString('id-ID') : '';
+    const row = [r.name, r.class_name || '', r.subject, r.score, r.correct, r.total, t]
+      .map(v => `"${String(v).replace(/"/g, '""')}"`);
+    lines.push(row.join(','));
+  });
+  const blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'rekap-nilai-tes-pintar-sma.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function exportRekapPdf() {
+  if (!rekapRowsCache.length) { alert('Tampilkan rekap dulu'); return; }
+  const w = window.open('', '_blank');
+  if (!w) { alert('Pop-up diblokir. Izinkan pop-up untuk download PDF.'); return; }
+  const cls = getCSelect('rekapClassSelect');
+  const sub = getCSelect('rekapSubjectSelect');
+  const titleClass = (cls && cls.getValue()) || 'Semua kelas';
+  const titleSub = (sub && sub.getValue()) || 'Semua mapel';
+  const rows = rekapRowsCache.map(r => {
+    const t = r.created_at ? new Date(r.created_at).toLocaleString('id-ID') : '';
+    return `<tr>
+      <td>${r.name}</td><td>${r.class_name || '—'}</td><td>${r.subject}</td>
+      <td>${r.score}</td><td>${r.correct}/${r.total}</td><td>${t}</td>
+    </tr>`;
+  }).join('');
+  w.document.write(`<!doctype html><html><head><title>Rekap Nilai</title>
+    <style>
+      body{font-family:system-ui,sans-serif;padding:24px;color:#111}
+      h1{font-size:18px;margin:0 0 4px}
+      p{color:#555;margin:0 0 16px;font-size:13px}
+      table{width:100%;border-collapse:collapse;font-size:12px}
+      th,td{border:1px solid #ddd;padding:8px;text-align:left}
+      th{background:#f3f4f6}
+      @media print{button{display:none}}
+    </style></head><body>
+    <h1>Rekap Nilai — Tes Pintar SMA</h1>
+    <p>Kelas: ${titleClass} · Mapel: ${titleSub} · Dicetak: ${new Date().toLocaleString('id-ID')}</p>
+    <table><thead><tr><th>Nama</th><th>Kelas</th><th>Mapel</th><th>Skor</th><th>Benar/Total</th><th>Tanggal</th></tr></thead>
+    <tbody>${rows}</tbody></table>
+    <p style="margin-top:16px"><button onclick="window.print()">Cetak / Simpan PDF</button></p>
+    </body></html>`);
+  w.document.close();
+  setTimeout(() => { try { w.print(); } catch(e){} }, 400);
+}
+
+function setupRekapFilters() {
+  const classOpts = [{ value: '', label: 'Semua kelas' }].concat(
+    (classList || []).map(c => ({ value: c.name, label: c.name }))
+  );
+  const subOpts = [{ value: '', label: 'Semua mapel' }].concat(
+    (CONFIG.SUBJECTS || []).map(s => ({ value: s.id, label: s.name }))
+  );
+  let rc = getCSelect('rekapClassSelect');
+  if (rc) rc.setOptions(classOpts);
+  else initCSelect('rekapClassSelect', { options: classOpts, placeholder: 'Semua kelas' });
+  let rs = getCSelect('rekapSubjectSelect');
+  if (rs) rs.setOptions(subOpts);
+  else initCSelect('rekapSubjectSelect', { options: subOpts, placeholder: 'Semua mapel' });
+}
+
 async function loadAdminConfig() {
   const res = await api("getConfig");
   if (res.ok) {
@@ -823,11 +1159,14 @@ async function savePaid() {
 }
 
 async function doUnlock() {
-  const userId = $("unlockUserId").value.trim();
-  const subject = $("unlockSubject").value;
-  if (!userId) { $("unlockMsg").textContent = "Isi User ID"; return; }
+  const us = getCSelect('unlockUserSelect');
+  const ss = getCSelect('unlockSubjectSelect');
+  const userId = us ? us.getValue() : '';
+  const subject = ss ? ss.getValue() : '';
+  if (!userId) { $("unlockMsg").textContent = "Pilih user terlebih dahulu"; return; }
+  if (!subject) { $("unlockMsg").textContent = "Pilih mapel terlebih dahulu"; return; }
   const res = await api("adminUnlock", { token: adminToken, userId, subject });
-  $("unlockMsg").textContent = res.ok ? "✅ Unlocked: " + (res.unlocked || []).join(", ") : (res.error || "Gagal");
+  $("unlockMsg").textContent = res.ok ? "Unlocked: " + (res.unlocked || []).join(", ") : (res.error || "Gagal");
   if (res.ok) loadAdminUsers();
 }
 
@@ -979,6 +1318,11 @@ function init() {
   $("btnSavePaid").onclick = savePaid;
   $("btnUnlock").onclick = doUnlock;
   $("userSearch") && ($("userSearch").oninput = () => loadAdminUsers());
+  $("btnAddClass") && ($("btnAddClass").onclick = addClass);
+  $("btnRefreshClasses") && ($("btnRefreshClasses").onclick = loadAdminClasses);
+  $("btnLoadRekap") && ($("btnLoadRekap").onclick = loadRekap);
+  $("btnExportCsv") && ($("btnExportCsv").onclick = exportRekapCsv);
+  $("btnExportPdf") && ($("btnExportPdf").onclick = exportRekapPdf);
 
   
   // Toggle mata password
@@ -1001,6 +1345,9 @@ function init() {
       $("tab-" + tab.dataset.tab).classList.add("active");
       if (tab.dataset.tab === "scores") loadAdminScores();
       if (tab.dataset.tab === "users") loadAdminUsers();
+      if (tab.dataset.tab === "classes") loadAdminClasses();
+      if (tab.dataset.tab === "rekap") { loadAdminClasses().then(setupRekapFilters); }
+      if (tab.dataset.tab === "config") { loadAdminUsers().then(refreshUnlockSelects); loadAdminConfig(); }
     };
   });
 }

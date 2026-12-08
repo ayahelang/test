@@ -40,18 +40,23 @@ function getSS() {
 function initSheets_(ss) {
   let sh = ss.getSheetByName('Users') || ss.insertSheet('Users');
   sh.clear();
-  sh.getRange(1, 1, 1, 6).setValues([['id', 'name', 'password', 'created_at', 'last_login', 'unlocked_paid']]);
-  sh.getRange(1, 1, 1, 6).setFontWeight('bold');
+  sh.getRange(1, 1, 1, 7).setValues([['id', 'name', 'password', 'created_at', 'last_login', 'unlocked_paid', 'class_name']]);
+  sh.getRange(1, 1, 1, 7).setFontWeight('bold');
 
   sh = ss.getSheetByName('Scores') || ss.insertSheet('Scores');
   sh.clear();
-  sh.getRange(1, 1, 1, 8).setValues([['id', 'user_id', 'name', 'subject', 'score', 'correct', 'total', 'created_at']]);
-  sh.getRange(1, 1, 1, 8).setFontWeight('bold');
+  sh.getRange(1, 1, 1, 9).setValues([['id', 'user_id', 'name', 'subject', 'score', 'correct', 'total', 'created_at', 'class_name']]);
+  sh.getRange(1, 1, 1, 9).setFontWeight('bold');
 
   sh = ss.getSheetByName('HallOfFame') || ss.insertSheet('HallOfFame');
   sh.clear();
   sh.getRange(1, 1, 1, 6).setValues([['subject', 'name', 'score', 'user_id', 'achieved_at', 'note']]);
   sh.getRange(1, 1, 1, 6).setFontWeight('bold');
+
+  sh = ss.getSheetByName('Classes') || ss.insertSheet('Classes');
+  sh.clear();
+  sh.getRange(1, 1, 1, 3).setValues([['id', 'name', 'created_at']]);
+  sh.getRange(1, 1, 1, 3).setFontWeight('bold');
 
   sh = ss.getSheetByName('Config') || ss.insertSheet('Config');
   sh.clear();
@@ -64,11 +69,40 @@ function initSheets_(ss) {
   if (def && ss.getSheets().length > 1) ss.deleteSheet(def);
 }
 
+
+function ensureSchema_(ss) {
+  // Users: add class_name col if missing
+  const users = ss.getSheetByName('Users');
+  if (users) {
+    const headers = users.getRange(1, 1, 1, Math.max(7, users.getLastColumn())).getValues()[0];
+    if (headers.indexOf('class_name') === -1) {
+      const col = headers.filter(Boolean).length + 1;
+      users.getRange(1, col).setValue('class_name').setFontWeight('bold');
+    }
+  }
+  // Scores: add class_name
+  const scores = ss.getSheetByName('Scores');
+  if (scores) {
+    const headers = scores.getRange(1, 1, 1, Math.max(9, scores.getLastColumn())).getValues()[0];
+    if (headers.indexOf('class_name') === -1) {
+      const col = headers.filter(Boolean).length + 1;
+      scores.getRange(1, col).setValue('class_name').setFontWeight('bold');
+    }
+  }
+  // Classes sheet
+  if (!ss.getSheetByName('Classes')) {
+    const sh = ss.insertSheet('Classes');
+    sh.getRange(1, 1, 1, 3).setValues([['id', 'name', 'created_at']]);
+    sh.getRange(1, 1, 1, 3).setFontWeight('bold');
+  }
+}
+
 function ensureSheets() {
   const ss = getSS();
-  ['Users', 'Scores', 'HallOfFame', 'Config'].forEach(name => {
+  ['Users', 'Scores', 'HallOfFame', 'Config', 'Classes'].forEach(name => {
     if (!ss.getSheetByName(name)) initSheets_(ss);
   });
+  ensureSchema_(ss);
   return ss;
 }
 
@@ -113,7 +147,13 @@ function normalizeAction_(raw) {
     admindeletescore: 'adminDeleteScore',
     admindeletescores: 'adminDeleteScores',
     adminupdatescore: 'adminUpdateScore',
-    admindeletehall: 'adminDeleteHall'
+    admindeletehall: 'adminDeleteHall',
+    listclasses: 'listClasses',
+    adminlistclasses: 'adminListClasses',
+    adminaddclass: 'adminAddClass',
+    admindeleteclass: 'adminDeleteClass',
+    adminupdateclass: 'adminUpdateClass',
+    adminrekap: 'adminRekap'
   };
   const key = a.toLowerCase().replace(/[^a-z0-9]/g, '');
   return map[key] || a;
@@ -163,6 +203,12 @@ function handle_(e, method) {
       case 'adminDeleteScores':  return adminDeleteScores_(body);
       case 'adminUpdateScore':   return adminUpdateScore_(body);
       case 'adminDeleteHall':    return adminDeleteHall_(body);
+      case 'listClasses':        return listClasses_(body);
+      case 'adminListClasses':   return adminListClasses_(body);
+      case 'adminAddClass':      return adminAddClass_(body);
+      case 'adminDeleteClass':   return adminDeleteClass_(body);
+      case 'adminUpdateClass':   return adminUpdateClass_(body);
+      case 'adminRekap':         return adminRekap_(body);
       default:
         return jsonOut({
           ok: false,
@@ -191,9 +237,10 @@ function register_(body) {
     }
   }
 
+  const className = String(body.className || body.class_name || '').trim();
   const id = Utilities.getUuid();
-  sh.appendRow([id, name, hashPass(password), nowISO(), '', '[]']);
-  return jsonOut({ ok: true, user: { id, name, unlocked_paid: [] }, msg: 'Pendaftaran berhasil!' });
+  sh.appendRow([id, name, hashPass(password), nowISO(), '', '[]', className]);
+  return jsonOut({ ok: true, user: { id, name, unlocked_paid: [], class_name: className }, msg: 'Pendaftaran berhasil!' });
 }
 
 function login_(body) {
@@ -210,9 +257,10 @@ function login_(body) {
     if (String(data[i][1]).toLowerCase() === name.toLowerCase() && data[i][2] === h) {
       sh.getRange(i + 1, 5).setValue(nowISO());
       const unlocked = safeParseJson(data[i][5], []);
+      const className = data[i].length > 6 ? String(data[i][6] || '') : '';
       return jsonOut({
         ok: true,
-        user: { id: data[i][0], name: data[i][1], unlocked_paid: unlocked }
+        user: { id: data[i][0], name: data[i][1], unlocked_paid: unlocked, class_name: className }
       });
     }
   }
@@ -231,11 +279,23 @@ function submitScore_(body) {
   if (!userId || !name || !subject) return jsonOut({ ok: false, error: 'Data tidak lengkap' });
   if (score < 0 || score > 100) return jsonOut({ ok: false, error: 'Skor tidak valid' });
 
+  let className = String(body.className || body.class_name || '').trim();
   const ss = getSS();
+  // fallback: ambil kelas dari Users
+  if (!className) {
+    const ush = ss.getSheetByName('Users');
+    const udata = ush.getDataRange().getValues();
+    for (let i = 1; i < udata.length; i++) {
+      if (String(udata[i][0]) === String(userId)) {
+        className = udata[i].length > 6 ? String(udata[i][6] || '') : '';
+        break;
+      }
+    }
+  }
   const sh = ss.getSheetByName('Scores');
   const id = Utilities.getUuid();
   const ts = nowISO();
-  sh.appendRow([id, userId, name, subject, score, correct, total, ts]);
+  sh.appendRow([id, userId, name, subject, score, correct, total, ts, className]);
   updateHallOfFame_(ss, subject, name, score, userId, ts);
   return jsonOut({ ok: true, msg: 'Skor tersimpan', id, score });
 }
@@ -373,7 +433,8 @@ function adminListUsers_(body) {
     name: r[1],
     created_at: r[3],
     last_login: r[4],
-    unlocked_paid: safeParseJson(r[5], [])
+    unlocked_paid: safeParseJson(r[5], []),
+    class_name: r.length > 6 ? String(r[6] || '') : ''
   }));
   return jsonOut({ ok: true, users: users });
 }
@@ -605,4 +666,154 @@ function adminDeleteHall_(body) {
     }
   }
   return jsonOut({ ok: true, deleted: deleted });
+}
+
+
+/* ========== CLASSES ========== */
+function listClasses_(body) {
+  const ss = getSS();
+  const sh = ss.getSheetByName('Classes');
+  if (!sh) return jsonOut({ ok: true, classes: [] });
+  const data = sh.getDataRange().getValues();
+  const classes = data.slice(1).filter(r => r[0]).map(r => ({
+    id: r[0], name: String(r[1] || ''), created_at: r[2] || ''
+  })).sort((a, b) => String(a.name).localeCompare(String(b.name), 'id'));
+  return jsonOut({ ok: true, classes: classes });
+}
+
+function adminListClasses_(body) {
+  if (!checkAdmin_(body.token)) return jsonOut({ ok: false, error: 'Unauthorized' });
+  const ss = getSS();
+  const sh = ss.getSheetByName('Classes');
+  const ush = ss.getSheetByName('Users');
+  const udata = ush.getDataRange().getValues();
+  const membersByClass = {};
+  for (let i = 1; i < udata.length; i++) {
+    const cn = udata[i].length > 6 ? String(udata[i][6] || '') : '';
+    if (!cn) continue;
+    if (!membersByClass[cn]) membersByClass[cn] = [];
+    membersByClass[cn].push({ id: udata[i][0], name: udata[i][1] });
+  }
+  const data = sh ? sh.getDataRange().getValues() : [['id','name','created_at']];
+  const classes = data.slice(1).filter(r => r[0]).map(r => {
+    const name = String(r[1] || '');
+    const members = membersByClass[name] || [];
+    return {
+      id: r[0],
+      name: name,
+      created_at: r[2] || '',
+      member_count: members.length,
+      members: members
+    };
+  }).sort((a, b) => String(a.name).localeCompare(String(b.name), 'id'));
+  return jsonOut({ ok: true, classes: classes });
+}
+
+function adminAddClass_(body) {
+  if (!checkAdmin_(body.token)) return jsonOut({ ok: false, error: 'Unauthorized' });
+  const name = String(body.name || '').trim();
+  if (name.length < 1) return jsonOut({ ok: false, error: 'Nama kelas wajib' });
+  const ss = getSS();
+  const sh = ss.getSheetByName('Classes');
+  const data = sh.getDataRange().getValues();
+  for (let i = 1; i < data.length; i++) {
+    if (String(data[i][1]).toLowerCase() === name.toLowerCase()) {
+      return jsonOut({ ok: false, error: 'Kelas sudah ada' });
+    }
+  }
+  const id = Utilities.getUuid();
+  sh.appendRow([id, name, nowISO()]);
+  return jsonOut({ ok: true, class: { id: id, name: name } });
+}
+
+function adminDeleteClass_(body) {
+  if (!checkAdmin_(body.token)) return jsonOut({ ok: false, error: 'Unauthorized' });
+  const id = body.id;
+  const name = String(body.name || '').trim();
+  if (!id && !name) return jsonOut({ ok: false, error: 'id atau name wajib' });
+  const ss = getSS();
+  const sh = ss.getSheetByName('Classes');
+  const data = sh.getDataRange().getValues();
+  for (let i = data.length - 1; i >= 1; i--) {
+    if ((id && String(data[i][0]) === String(id)) || (name && String(data[i][1]).toLowerCase() === name.toLowerCase())) {
+      sh.deleteRow(i + 1);
+      return jsonOut({ ok: true });
+    }
+  }
+  return jsonOut({ ok: false, error: 'Kelas tidak ditemukan' });
+}
+
+function adminUpdateClass_(body) {
+  if (!checkAdmin_(body.token)) return jsonOut({ ok: false, error: 'Unauthorized' });
+  const id = body.id;
+  const newName = String(body.name || '').trim();
+  if (!id || !newName) return jsonOut({ ok: false, error: 'id & name wajib' });
+  const ss = getSS();
+  const sh = ss.getSheetByName('Classes');
+  const data = sh.getDataRange().getValues();
+  let oldName = '';
+  let row = -1;
+  for (let i = 1; i < data.length; i++) {
+    if (String(data[i][0]) === String(id)) {
+      oldName = String(data[i][1] || '');
+      row = i + 1;
+      break;
+    }
+  }
+  if (row < 0) return jsonOut({ ok: false, error: 'Kelas tidak ditemukan' });
+  sh.getRange(row, 2).setValue(newName);
+  // rename on users
+  if (oldName && oldName !== newName) {
+    const ush = ss.getSheetByName('Users');
+    const udata = ush.getDataRange().getValues();
+    for (let i = 1; i < udata.length; i++) {
+      if (udata[i].length > 6 && String(udata[i][6]) === oldName) {
+        ush.getRange(i + 1, 7).setValue(newName);
+      }
+    }
+  }
+  return jsonOut({ ok: true, name: newName });
+}
+
+function adminRekap_(body) {
+  if (!checkAdmin_(body.token)) return jsonOut({ ok: false, error: 'Unauthorized' });
+  const filterClass = String(body.className || body.class_name || '').trim();
+  const filterSubject = String(body.subject || '').trim();
+  const ss = getSS();
+  const sh = ss.getSheetByName('Scores');
+  const data = sh.getDataRange().getValues();
+  let rows = data.slice(1).filter(r => r[0]).map(r => ({
+    id: r[0],
+    userId: r[1],
+    name: String(r[2] || ''),
+    subject: String(r[3] || ''),
+    score: Number(r[4]) || 0,
+    correct: Number(r[5]) || 0,
+    total: Number(r[6]) || 0,
+    created_at: r[7] || '',
+    class_name: r.length > 8 ? String(r[8] || '') : ''
+  }));
+  if (filterClass) rows = rows.filter(r => r.class_name === filterClass);
+  if (filterSubject) rows = rows.filter(r => r.subject === filterSubject);
+  rows.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+
+  // summary
+  const byUser = {};
+  rows.forEach(r => {
+    const key = r.userId + '|' + r.subject;
+    if (!byUser[key] || r.score > byUser[key].score) byUser[key] = r;
+  });
+  const best = Object.values(byUser);
+  const avg = best.length ? Math.round(best.reduce((s, r) => s + r.score, 0) / best.length) : 0;
+  return jsonOut({
+    ok: true,
+    rows: rows.slice(0, 500),
+    summary: {
+      total_records: rows.length,
+      unique_students: new Set(rows.map(r => r.userId)).size,
+      average_best: avg,
+      filter_class: filterClass,
+      filter_subject: filterSubject
+    }
+  });
 }

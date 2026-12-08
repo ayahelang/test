@@ -692,3 +692,308 @@ th {
   }
   .brand { font-size: 0.95rem; }
 }
+
+
+/* ===== Password eye fix ===== */
+.pass-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+.pass-wrap input {
+  width: 100%;
+  padding-right: 48px !important;
+}
+.eye-btn {
+  position: absolute !important;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%) !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 8px !important;
+  margin: 0 !important;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+  z-index: 2;
+  box-shadow: none !important;
+  min-width: auto;
+  height: auto;
+}
+.eye-btn:hover {
+  transform: translateY(-50%) !important;
+  background: rgba(79, 70, 229, 0.12) !important;
+  border-radius: 8px;
+  color: #c7d2fe;
+}
+
+/* ===== Custom checkbox ===== */
+.check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+  font-weight: 500;
+  color: #e2e8f0;
+  cursor: pointer;
+  user-select: none;
+}
+.check input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  border: 2px solid var(--surface-2);
+  border-radius: 6px;
+  background: #0f172a;
+  cursor: pointer;
+  position: relative;
+  transition: 0.15s;
+  margin: 0;
+}
+.check input[type="checkbox"]:hover {
+  border-color: var(--primary);
+}
+.check input[type="checkbox"]:checked {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.check input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 6px;
+  height: 11px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* ===== Custom radio ===== */
+.radio {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+  font-weight: 500;
+  color: #e2e8f0;
+  cursor: pointer;
+  user-select: none;
+}
+.radio input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  border: 2px solid var(--surface-2);
+  border-radius: 50%;
+  background: #0f172a;
+  cursor: pointer;
+  position: relative;
+  transition: 0.15s;
+  margin: 0;
+}
+.radio input[type="radio"]:hover {
+  border-color: var(--primary);
+}
+.radio input[type="radio"]:checked {
+  border-color: var(--primary);
+}
+.radio input[type="radio"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+/* ===== Custom searchable select ===== */
+.cselect {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 4px;
+}
+.cselect-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  background: #0f172a;
+  border: 1.5px solid var(--surface-2);
+  border-radius: 10px;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+}
+.cselect-trigger:hover,
+.cselect.open .cselect-trigger {
+  border-color: var(--primary);
+}
+.cselect-trigger .cs-label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+}
+.cselect-trigger .cs-label.placeholder {
+  color: var(--muted);
+}
+.cselect-trigger .cs-arrow {
+  color: var(--muted);
+  font-size: 12px;
+  transition: transform 0.15s;
+}
+.cselect.open .cselect-trigger .cs-arrow {
+  transform: rotate(180deg);
+}
+.cselect-panel {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  background: var(--surface);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+  z-index: 40;
+  overflow: hidden;
+}
+.cselect.open .cselect-panel {
+  display: block;
+}
+.cselect-search {
+  width: 100%;
+  padding: 12px 14px;
+  border: 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  background: #0f172a;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+.cselect-options {
+  max-height: 220px;
+  overflow-y: auto;
+}
+.cselect-option {
+  padding: 11px 14px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: #e2e8f0;
+  border: 0;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  font-weight: 500;
+  border-radius: 0;
+}
+.cselect-option:hover,
+.cselect-option.active {
+  background: rgba(79, 70, 229, 0.18);
+  color: #e0e7ff;
+}
+.cselect-option.selected {
+  background: rgba(79, 70, 229, 0.28);
+  color: white;
+}
+.cselect-empty {
+  padding: 14px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* Admin form fields */
+.admin-field {
+  margin-bottom: 14px;
+}
+.admin-field label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  margin-bottom: 6px;
+}
+.admin-field input[type="text"],
+.admin-field input[type="search"] {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--surface-2);
+  border-radius: 10px;
+  background: #0f172a;
+  color: var(--text);
+  font: inherit;
+}
+.admin-field input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+.admin-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.rekap-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+.rekap-card {
+  background: rgba(79, 70, 229, 0.12);
+  border: 1px solid rgba(79, 70, 229, 0.2);
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+}
+.rekap-card b {
+  display: block;
+  font-size: 1.4rem;
+  color: var(--accent);
+}
+.rekap-card span {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.class-member-list {
+  margin-top: 10px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+.class-member-list .chip {
+  margin: 4px;
+  display: inline-flex;
+}
+
+/* table row checkboxes */
+.td-check { width: 40px; text-align: center; }
+.row-check, #checkAllUsers, #checkAllScores {
+  appearance: none; -webkit-appearance: none;
+  width: 18px; height: 18px; border: 2px solid var(--surface-2);
+  border-radius: 5px; background: #0f172a; cursor: pointer; position: relative; vertical-align: middle;
+}
+.row-check:checked, #checkAllUsers:checked, #checkAllScores:checked {
+  background: var(--primary); border-color: var(--primary);
+}
+.row-check:checked::after, #checkAllUsers:checked::after, #checkAllScores:checked::after {
+  content: ""; position: absolute; left: 4px; top: 1px; width: 5px; height: 9px;
+  border: solid white; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}

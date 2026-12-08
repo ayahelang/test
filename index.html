@@ -63,6 +63,8 @@
         <input id="authPass" type="password" placeholder="••••" maxlength="30" autocomplete="current-password">
         <button type="button" class="eye-btn" data-target="authPass" aria-label="Tampilkan password">👁️</button>
       </div>
+      <label id="authClassLabel">Kelas <small style="color:var(--muted);font-weight:500">(opsional)</small></label>
+      <div id="authClassSelect" class="cselect" data-placeholder="Tanpa kelas / pilih kelas"></div>
       <p id="authError" class="error" role="alert"></p>
       <button id="authBtn" class="primary">Masuk</button>
       <p id="authSwitch" class="switch"></p>
@@ -228,7 +230,9 @@
     <div id="adminDash" class="admin-dash" style="display:none">
       <div class="admin-tabs">
         <button class="tab active" data-tab="users">Users</button>
+        <button class="tab" data-tab="classes">Kelas</button>
         <button class="tab" data-tab="scores">Scores</button>
+        <button class="tab" data-tab="rekap">Rekap Nilai</button>
         <button class="tab" data-tab="config">Config</button>
       </div>
 
@@ -240,7 +244,36 @@
         <div class="table-wrap">
           <table id="usersTable">
             <thead>
-              <tr><th>Nama</th><th>Daftar</th><th>Last Login</th><th>Unlocked</th><th>Aksi</th></tr>
+              <tr>
+                <th class="td-check"><input type="checkbox" id="checkAllUsers" title="Pilih semua"></th>
+                <th>Nama</th><th>Kelas</th><th>Daftar</th><th>Last Login</th><th>Unlocked</th><th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div class="admin-actions-row" style="margin-top:10px">
+            <button id="btnDeleteUsers" class="light" disabled>Hapus terpilih</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-classes" class="tab-panel">
+        <div class="panel">
+          <h3>Kelola Kelas</h3>
+          <div class="admin-field">
+            <label>Nama kelas baru</label>
+            <input id="newClassName" type="text" placeholder="Contoh: XII IPA 1">
+          </div>
+          <div class="admin-actions-row">
+            <button id="btnAddClass" class="primary">Tambah Kelas</button>
+            <button id="btnRefreshClasses" class="light">Refresh</button>
+          </div>
+          <p id="classMsg" class="fine"></p>
+        </div>
+        <div class="table-wrap">
+          <table id="classesTable">
+            <thead>
+              <tr><th>Kelas</th><th>Jumlah Siswa</th><th>Anggota</th><th>Aksi</th></tr>
             </thead>
             <tbody></tbody>
           </table>
@@ -254,7 +287,36 @@
         <div class="table-wrap">
           <table id="scoresTable">
             <thead>
-              <tr><th>Nama</th><th>Mapel</th><th>Skor</th><th>Benar/Total</th><th>Waktu</th></tr>
+              <tr><th>Nama</th><th>Kelas</th><th>Mapel</th><th>Skor</th><th>Benar/Total</th><th>Waktu</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="tab-rekap" class="tab-panel">
+        <div class="panel">
+          <h3>Rekap Nilai</h3>
+          <div class="admin-field">
+            <label>Filter kelas</label>
+            <div id="rekapClassSelect" class="cselect" data-placeholder="Semua kelas"></div>
+          </div>
+          <div class="admin-field">
+            <label>Filter mapel</label>
+            <div id="rekapSubjectSelect" class="cselect" data-placeholder="Semua mapel"></div>
+          </div>
+          <div class="admin-actions-row">
+            <button id="btnLoadRekap" class="primary">Tampilkan Rekap</button>
+            <button id="btnExportCsv" class="light">Download Spreadsheet (CSV)</button>
+            <button id="btnExportPdf" class="light">Download PDF</button>
+          </div>
+          <div id="rekapSummary" class="rekap-summary"></div>
+          <p id="rekapMsg" class="fine"></p>
+        </div>
+        <div class="table-wrap">
+          <table id="rekapTable">
+            <thead>
+              <tr><th>Nama</th><th>Kelas</th><th>Mapel</th><th>Skor</th><th>Benar/Total</th><th>Tanggal</th></tr>
             </thead>
             <tbody></tbody>
           </table>
@@ -273,14 +335,14 @@
         </div>
         <div class="panel">
           <h3>Unlock User Manual</h3>
-          <label>User ID</label>
-          <input id="unlockUserId" type="text" placeholder="UUID user">
-          <label>Mapel</label>
-          <select id="unlockSubject">
-            <option value="webdesign">Web Design</option>
-            <option value="smm">SMM</option>
-            <option value="informatika">Informatika</option>
-          </select>
+          <div class="admin-field">
+            <label>Cari nama user</label>
+            <div id="unlockUserSelect" class="cselect" data-placeholder="Pilih user..."></div>
+          </div>
+          <div class="admin-field">
+            <label>Mapel</label>
+            <div id="unlockSubjectSelect" class="cselect" data-placeholder="Pilih mapel..."></div>
+          </div>
           <button id="btnUnlock" class="primary">Unlock</button>
           <p id="unlockMsg" class="fine"></p>
         </div>
