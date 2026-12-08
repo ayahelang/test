@@ -29,82 +29,73 @@ function jsonOut(obj) {
 function getSS() {
   let id = PROP.getProperty(SS_KEY);
   if (id) {
-    try { return SpreadsheetApp.openById(id); } catch (e) {}
+    try { return SpreadsheetApp.openById(id); } catch (e) {
+      // Jangan buat spreadsheet baru otomatis jika ID ada tapi gagal dibuka —
+      // agar data lama tidak "hilang" karena property tertimpa.
+      throw new Error('Gagal membuka Spreadsheet ID: ' + id + ' — ' + e);
+    }
   }
   const ss = SpreadsheetApp.create('Tes Pintar SMA - Database');
   PROP.setProperty(SS_KEY, ss.getId());
-  initSheets_(ss);
+  bootstrapNewSpreadsheet_(ss);
   return ss;
 }
 
-function initSheets_(ss) {
-  let sh = ss.getSheetByName('Users') || ss.insertSheet('Users');
-  sh.clear();
-  sh.getRange(1, 1, 1, 7).setValues([['id', 'name', 'password', 'created_at', 'last_login', 'unlocked_paid', 'class_name']]);
-  sh.getRange(1, 1, 1, 7).setFontWeight('bold');
-
-  sh = ss.getSheetByName('Scores') || ss.insertSheet('Scores');
-  sh.clear();
-  sh.getRange(1, 1, 1, 9).setValues([['id', 'user_id', 'name', 'subject', 'score', 'correct', 'total', 'created_at', 'class_name']]);
-  sh.getRange(1, 1, 1, 9).setFontWeight('bold');
-
-  sh = ss.getSheetByName('HallOfFame') || ss.insertSheet('HallOfFame');
-  sh.clear();
-  sh.getRange(1, 1, 1, 6).setValues([['subject', 'name', 'score', 'user_id', 'achieved_at', 'note']]);
-  sh.getRange(1, 1, 1, 6).setFontWeight('bold');
-
-  sh = ss.getSheetByName('Classes') || ss.insertSheet('Classes');
-  sh.clear();
-  sh.getRange(1, 1, 1, 3).setValues([['id', 'name', 'created_at']]);
-  sh.getRange(1, 1, 1, 3).setFontWeight('bold');
-
-  sh = ss.getSheetByName('Config') || ss.insertSheet('Config');
-  sh.clear();
-  sh.getRange(1, 1, 1, 3).setValues([['key', 'value', 'updated_at']]);
-  sh.getRange(1, 1, 1, 3).setFontWeight('bold');
-  sh.appendRow(['paid_subjects', '[]', new Date().toISOString()]);
-  sh.appendRow(['payment_info', PROP.getProperty('PAYMENT_INFO') || 'Transfer ke Teddy Mulyana (hubungi admin)', new Date().toISOString()]);
-
+/** Hanya untuk spreadsheet BARU (kosong). Jangan dipanggil pada DB yang sudah ada. */
+function bootstrapNewSpreadsheet_(ss) {
+  ensureSheetHeaders_(ss, 'Users', ['id', 'name', 'password', 'created_at', 'last_login', 'unlocked_paid', 'class_name']);
+  ensureSheetHeaders_(ss, 'Scores', ['id', 'user_id', 'name', 'subject', 'score', 'correct', 'total', 'created_at', 'class_name']);
+  ensureSheetHeaders_(ss, 'HallOfFame', ['subject', 'name', 'score', 'user_id', 'achieved_at', 'note']);
+  ensureSheetHeaders_(ss, 'Classes', ['id', 'name', 'created_at']);
+  ensureSheetHeaders_(ss, 'Config', ['key', 'value', 'updated_at']);
+  ensureSheetHeaders_(ss, 'Questions', ['id', 'subject', 'topic', 'q', 'options_json', 'answer', 'explain', 'active', 'updated_at']);
+  const cfg = ss.getSheetByName('Config');
+  if (cfg.getLastRow() < 2) {
+    cfg.appendRow(['paid_subjects', '[]', new Date().toISOString()]);
+    cfg.appendRow(['payment_info', PROP.getProperty('PAYMENT_INFO') || 'Transfer ke rekening admin', new Date().toISOString()]);
+    cfg.appendRow(['question_mode', 'client_json', new Date().toISOString()]);
+  }
   const def = ss.getSheetByName('Sheet1');
   if (def && ss.getSheets().length > 1) ss.deleteSheet(def);
 }
 
-
-function ensureSchema_(ss) {
-  // Users: add class_name col if missing
-  const users = ss.getSheetByName('Users');
-  if (users) {
-    const headers = users.getRange(1, 1, 1, Math.max(7, users.getLastColumn())).getValues()[0];
-    if (headers.indexOf('class_name') === -1) {
-      const col = headers.filter(Boolean).length + 1;
-      users.getRange(1, col).setValue('class_name').setFontWeight('bold');
+/** Buat sheet jika belum ada; jika sudah ada, JANGAN clear. Tambah header kolom yang kurang. */
+function ensureSheetHeaders_(ss, name, headers) {
+  let sh = ss.getSheetByName(name);
+  if (!sh) {
+    sh = ss.insertSheet(name);
+    sh.getRange(1, 1, 1, headers.length).setValues([headers]);
+    sh.getRange(1, 1, 1, headers.length).setFontWeight('bold');
+    return sh;
+  }
+  // Sheet sudah ada — pastikan header baris 1 cukup kolom (tanpa menghapus data)
+  const lastCol = Math.max(sh.getLastColumn(), 1);
+  const existing = sh.getRange(1, 1, 1, Math.max(lastCol, headers.length)).getValues()[0];
+  for (let c = 0; c < headers.length; c++) {
+    const cur = existing[c];
+    if (cur === '' || cur == null) {
+      sh.getRange(1, c + 1).setValue(headers[c]).setFontWeight('bold');
     }
   }
-  // Scores: add class_name
-  const scores = ss.getSheetByName('Scores');
-  if (scores) {
-    const headers = scores.getRange(1, 1, 1, Math.max(9, scores.getLastColumn())).getValues()[0];
-    if (headers.indexOf('class_name') === -1) {
-      const col = headers.filter(Boolean).length + 1;
-      scores.getRange(1, col).setValue('class_name').setFontWeight('bold');
-    }
-  }
-  // Classes sheet
-  if (!ss.getSheetByName('Classes')) {
-    const sh = ss.insertSheet('Classes');
-    sh.getRange(1, 1, 1, 3).setValues([['id', 'name', 'created_at']]);
-    sh.getRange(1, 1, 1, 3).setFontWeight('bold');
-  }
+  return sh;
 }
 
 function ensureSheets() {
   const ss = getSS();
-  ['Users', 'Scores', 'HallOfFame', 'Config', 'Classes', 'Questions'].forEach(name => {
-    if (!ss.getSheetByName(name)) initSheets_(ss);
-  });
-  ensureSchema_(ss);
+  ensureSheetHeaders_(ss, 'Users', ['id', 'name', 'password', 'created_at', 'last_login', 'unlocked_paid', 'class_name']);
+  ensureSheetHeaders_(ss, 'Scores', ['id', 'user_id', 'name', 'subject', 'score', 'correct', 'total', 'created_at', 'class_name']);
+  ensureSheetHeaders_(ss, 'HallOfFame', ['subject', 'name', 'score', 'user_id', 'achieved_at', 'note']);
+  ensureSheetHeaders_(ss, 'Classes', ['id', 'name', 'created_at']);
+  ensureSheetHeaders_(ss, 'Config', ['key', 'value', 'updated_at']);
+  ensureSheetHeaders_(ss, 'Questions', ['id', 'subject', 'topic', 'q', 'options_json', 'answer', 'explain', 'active', 'updated_at']);
   return ss;
 }
+
+/** Kompatibilitas: jangan clear apapun */
+function initSheets_(ss) {
+  bootstrapNewSpreadsheet_(ss);
+}
+
 
 function hashPass(pw) {
   const raw = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, pw + 'tes-pintar-sma-salt');
@@ -840,15 +831,7 @@ function adminRekap_(body) {
 */
 
 function ensureQuestionsSheet_(ss) {
-  var sh = ss.getSheetByName('Questions');
-  if (!sh) {
-    sh = ss.insertSheet('Questions');
-    sh.getRange(1, 1, 1, 9).setValues([[
-      'id', 'subject', 'topic', 'q', 'options_json', 'answer', 'explain', 'active', 'updated_at'
-    ]]);
-    sh.getRange(1, 1, 1, 9).setFontWeight('bold');
-  }
-  return sh;
+  return ensureSheetHeaders_(ss, 'Questions', ['id', 'subject', 'topic', 'q', 'options_json', 'answer', 'explain', 'active', 'updated_at']);
 }
 
 function getQuestionMode_() {
