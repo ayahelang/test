@@ -997,3 +997,60 @@ th {
   content: ""; position: absolute; left: 4px; top: 1px; width: 5px; height: 9px;
   border: solid white; border-width: 0 2px 2px 0; transform: rotate(45deg);
 }
+
+/* ===== Collapsible / progressive disclosure ===== */
+.collapsible-section {
+  margin: 12px 0;
+  border: 1px solid var(--surface-2, #1e293b);
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(15, 23, 42, 0.35);
+}
+.collapse-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+.collapse-toggle:hover {
+  background: rgba(99, 102, 241, 0.08);
+}
+.collapse-chevron {
+  transition: transform 0.2s ease;
+  opacity: 0.7;
+}
+.collapse-toggle[aria-expanded="true"] .collapse-chevron {
+  transform: rotate(180deg);
+}
+.collapse-body {
+  padding: 0 14px 14px;
+  border-top: 1px solid var(--surface-2, #1e293b);
+}
+.collapse-body[hidden] {
+  display: none !important;
+}
+.hall-time {
+  display: inline-block;
+  margin-left: 4px;
+  opacity: 0.75;
+}
+.hall-list li {
+  line-height: 1.45;
+  margin: 6px 0;
+}
+#bulkPreviewTable {
+  font-size: 0.85rem;
+}
+#bulkText {
+  min-height: 140px;
+  resize: vertical;
+}

@@ -805,8 +805,21 @@ async function loadHall() {
     if (!list.length) return;
     html += `<div class="hall-group"><h4>${s.emoji} ${s.name}</h4><ol>`;
     list.forEach(h => {
-      const t = h.achieved_at ? new Date(h.achieved_at).toLocaleDateString("id-ID") : "";
-      html += `<li><b>${h.name}</b> — ${h.score} <small>${t}</small></li>`;
+      let t = "";
+      if (h.achieved_at) {
+        const d = new Date(h.achieved_at);
+        if (!isNaN(d)) {
+          t = d.toLocaleString("id-ID", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+        }
+      }
+      const correct = (h.correct != null && h.correct !== "") ? Number(h.correct) : null;
+      const total = (h.total != null && h.total !== "") ? Number(h.total) : null;
+      let detail = "";
+      if (total != null && total > 0 && correct != null) {
+        detail = ` · ${correct}/${total} benar`;
+      }
+      html += `<li><b>${esc(h.name)}</b> — skor <b>${h.score}</b>${detail}` +
+        (t ? ` <small class="hall-time">${t}</small>` : "") + `</li>`;
     });
     html += `</ol></div>`;
   });
@@ -1520,6 +1533,8 @@ function init() {
     };
   });
 
+  wireBulkAddUI();
+  initCollapseToggles();
   document.querySelectorAll(".admin-tabs .tab").forEach(tab => {
     tab.onclick = () => {
       document.querySelectorAll(".admin-tabs .tab").forEach(t => t.classList.remove("active"));
@@ -1533,6 +1548,272 @@ function init() {
       if (tab.dataset.tab === "config") { loadAdminUsers().then(refreshUnlockSelects); loadAdminConfig(); refreshQuestionModeFromServer().then(loadQModeRadios); setupUploadSubjectSelect(); refreshSheetCounts(); refreshQuestionModeFromServer().then(loadQModeRadios); setupUploadSubjectSelect(); refreshSheetCounts(); }
     };
   });
+}
+
+
+/* ===== Progressive disclosure: collapse toggles ===== */
+function initCollapseToggles(root) {
+  (root || document).querySelectorAll(".collapse-toggle").forEach(btn => {
+    if (btn._collapseBound) return;
+    btn._collapseBound = true;
+    btn.onclick = () => {
+      const id = btn.dataset.collapse;
+      const body = id ? document.getElementById(id) : btn.nextElementSibling;
+      if (!body) return;
+      const open = body.hasAttribute("hidden");
+      if (open) body.removeAttribute("hidden");
+      else body.setAttribute("hidden", "");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+  });
+}
+
+/* ===== Bulk add users ===== */
+function downloadTextFile(filename, content, mime) {
+  const blob = new Blob([content], { type: mime || "text/plain;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+
+function bulkTemplateCsv() {
+  return "nama,password,kelas\nAhmad Fauzi,pass1234,XII IPA 1\nSiti Aminah,pass1234,XII IPA 1\nBudi Santoso,belajar99,XII IPS 2\n";
+}
+function bulkTemplateJson() {
+  return JSON.stringify([
+    { "name": "Ahmad Fauzi", "password": "pass1234", "class_name": "XII IPA 1" },
+    { "name": "Siti Aminah", "password": "pass1234", "class_name": "XII IPA 1" },
+    { "name": "Budi Santoso", "password": "belajar99", "class_name": "XII IPS 2" }
+  ], null, 2);
+}
+function bulkTemplateText() {
+  return "nama,password,kelas\nAhmad Fauzi,pass1234,XII IPA 1\nSiti Aminah,pass1234,XII IPA 1\nBudi Santoso,belajar99,XII IPS 2";
+}
+
+function parseCsvLine(line) {
+  const out = [];
+  let cur = "", inQ = false;
+  for (let i = 0; i < line.length; i++) {
+    const c = line[i];
+    if (inQ) {
+      if (c === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+      else if (c === '"') inQ = false;
+      else cur += c;
+    } else {
+      if (c === '"') inQ = true;
+      else if (c === ',') { out.push(cur); cur = ""; }
+      else cur += c;
+    }
+  }
+  out.push(cur);
+  return out.map(s => s.trim());
+}
+
+function parseBulkUsers(raw) {
+  const text = String(raw || "").trim();
+  if (!text) return [];
+  // JSON array?
+  if (text.startsWith("[")) {
+    const arr = JSON.parse(text);
+    if (!Array.isArray(arr)) throw new Error("JSON harus berupa array");
+    return arr.map(u => ({
+      name: String(u.name || u.nama || "").trim(),
+      password: String(u.password || u.pass || u.kata_sandi || "").trim(),
+      class_name: String(u.class_name || u.className || u.kelas || u.class || "").trim()
+    })).filter(u => u.name);
+  }
+  // CSV / TSV / one-per-line
+  const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  if (!lines.length) return [];
+  let start = 0;
+  let headers = null;
+  const first = parseCsvLine(lines[0].replace(/\t/g, ","));
+  const lower = first.map(h => h.toLowerCase());
+  if (lower.includes("nama") || lower.includes("name") || lower.includes("password") || lower.includes("pass")) {
+    headers = lower;
+    start = 1;
+  }
+  const users = [];
+  for (let i = start; i < lines.length; i++) {
+    const cols = parseCsvLine(lines[i].replace(/\t/g, ","));
+    let name = "", password = "", class_name = "";
+    if (headers) {
+      const idx = (keys) => {
+        for (const k of keys) {
+          const j = headers.indexOf(k);
+          if (j >= 0) return j;
+        }
+        return -1;
+      };
+      const ni = idx(["nama", "name"]);
+      const pi = idx(["password", "pass", "kata_sandi"]);
+      const ci = idx(["kelas", "class_name", "classname", "class"]);
+      name = ni >= 0 ? cols[ni] || "" : (cols[0] || "");
+      password = pi >= 0 ? cols[pi] || "" : (cols[1] || "");
+      class_name = ci >= 0 ? cols[ci] || "" : (cols[2] || "");
+    } else {
+      name = cols[0] || "";
+      password = cols[1] || "";
+      class_name = cols[2] || "";
+    }
+    name = String(name).trim();
+    password = String(password).trim();
+    class_name = String(class_name).trim();
+    if (name) users.push({ name, password, class_name });
+  }
+  return users;
+}
+
+function showBulkPreview(users) {
+  const box = $("bulkPreview");
+  const tbody = $("bulkPreviewTable") && $("bulkPreviewTable").querySelector("tbody");
+  if (!box || !tbody) return;
+  if (!users.length) {
+    box.style.display = "none";
+    tbody.innerHTML = "";
+    return;
+  }
+  tbody.innerHTML = users.slice(0, 100).map((u, i) =>
+    `<tr><td>${i + 1}</td><td>${esc(u.name)}</td><td>${esc(u.password)}</td><td>${esc(u.class_name || "")}</td></tr>`
+  ).join("") + (users.length > 100 ? `<tr><td colspan="4">… dan ${users.length - 100} baris lagi</td></tr>` : "");
+  box.style.display = "block";
+}
+
+async function readBulkFile(file) {
+  const text = await file.text();
+  return text;
+}
+
+function sheetUrlToCsvExport(url) {
+  const u = String(url || "").trim();
+  if (!u) return "";
+  // already export
+  if (/export\?format=csv/i.test(u) || /output=csv/i.test(u)) return u;
+  // docs.google.com/spreadsheets/d/ID/...
+  const m = u.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+  if (m) {
+    const gidM = u.match(/[?#&]gid=([0-9]+)/);
+    const gid = gidM ? gidM[1] : "0";
+    return `https://docs.google.com/spreadsheets/d/${m[1]}/export?format=csv&gid=${gid}`;
+  }
+  return u;
+}
+
+async function getBulkUsersFromInputs() {
+  const fileEl = $("bulkFile");
+  if (fileEl && fileEl.files && fileEl.files[0]) {
+    const text = await readBulkFile(fileEl.files[0]);
+    return parseBulkUsers(text);
+  }
+  const text = ($("bulkText") && $("bulkText").value) || "";
+  return parseBulkUsers(text);
+}
+
+async function doBulkPreview() {
+  const msg = $("bulkMsg");
+  try {
+    if (msg) msg.textContent = "Memparse...";
+    const users = await getBulkUsersFromInputs();
+    showBulkPreview(users);
+    if (msg) msg.textContent = users.length ? `Preview ${users.length} user` : "Tidak ada data";
+  } catch (e) {
+    if (msg) msg.textContent = e.message || String(e);
+  }
+}
+
+async function doBulkAdd() {
+  const msg = $("bulkMsg");
+  if (!adminToken) {
+    if (msg) msg.textContent = "Login admin dulu";
+    return;
+  }
+  try {
+    const users = await getBulkUsersFromInputs();
+    if (!users.length) {
+      if (msg) msg.textContent = "Tidak ada data user";
+      return;
+    }
+    const invalid = users.filter(u => !u.password || u.password.length < 4);
+    if (invalid.length) {
+      if (msg) msg.textContent = `${invalid.length} baris password kosong/<4 karakter. Perbaiki dulu.`;
+      showBulkPreview(users);
+      return;
+    }
+    if (!confirm(`Tambah ${users.length} user sekarang?`)) return;
+    if (msg) msg.textContent = "Mengirim ke server...";
+    showLoading("Menambah user massal...");
+    const res = await api("adminBulkAddUsers", { token: adminToken, users });
+    hideLoading();
+    if (!res.ok) {
+      if (msg) msg.textContent = res.error || "Gagal";
+      return;
+    }
+    const d = res.details || {};
+    if (msg) {
+      msg.innerHTML = `Berhasil: <b>${res.added || 0}</b> ditambah, <b>${res.skipped || 0}</b> dilewati, <b>${res.errors || 0}</b> error.` +
+        (d.skipped && d.skipped.length ? `<br><small>Dilewati: ${d.skipped.slice(0, 5).map(s => esc(s.name)).join(", ")}${d.skipped.length > 5 ? "…" : ""}</small>` : "");
+    }
+    loadAdminUsers();
+  } catch (e) {
+    hideLoading();
+    if (msg) msg.textContent = e.message || String(e);
+  }
+}
+
+async function fetchBulkFromSheet() {
+  const msg = $("bulkMsg");
+  const raw = ($("bulkSheetUrl") && $("bulkSheetUrl").value) || "";
+  const url = sheetUrlToCsvExport(raw);
+  if (!url) {
+    if (msg) msg.textContent = "Isi URL Google Sheet dulu";
+    return;
+  }
+  try {
+    if (msg) msg.textContent = "Mengambil CSV dari Google Sheet...";
+    showLoading("Mengambil data Sheet...");
+    const resp = await fetch(url);
+    hideLoading();
+    if (!resp.ok) throw new Error("Gagal fetch (" + resp.status + "). Pastikan sheet di-share 'Anyone with the link'.");
+    const text = await resp.text();
+    if ($("bulkText")) $("bulkText").value = text;
+    const users = parseBulkUsers(text);
+    showBulkPreview(users);
+    if (msg) msg.textContent = `Sheet: ${users.length} baris user terdeteksi`;
+  } catch (e) {
+    hideLoading();
+    if (msg) msg.textContent = e.message || String(e);
+  }
+}
+
+function wireBulkAddUI() {
+  initCollapseToggles();
+  const dlCsv = $("btnDlTplCsv");
+  const dlJson = $("btnDlTplJson");
+  const fill = $("btnFillExample");
+  if (dlCsv) dlCsv.onclick = () => downloadTextFile("template-user-bulk.csv", bulkTemplateCsv(), "text/csv;charset=utf-8");
+  if (dlJson) dlJson.onclick = () => downloadTextFile("template-user-bulk.json", bulkTemplateJson(), "application/json");
+  if (fill) fill.onclick = () => {
+    if ($("bulkText")) $("bulkText").value = bulkTemplateText();
+    doBulkPreview();
+  };
+  const prev = $("btnBulkPreview");
+  const add = $("btnBulkAdd");
+  const fetchBtn = $("btnFetchSheet");
+  if (prev) prev.onclick = doBulkPreview;
+  if (add) add.onclick = doBulkAdd;
+  if (fetchBtn) fetchBtn.onclick = fetchBulkFromSheet;
+  const file = $("bulkFile");
+  if (file) file.onchange = async () => {
+    try {
+      const text = await readBulkFile(file.files[0]);
+      if ($("bulkText")) $("bulkText").value = text;
+      doBulkPreview();
+    } catch (e) {
+      if ($("bulkMsg")) $("bulkMsg").textContent = e.message || String(e);
+    }
+  };
 }
 
 document.addEventListener("DOMContentLoaded", init);

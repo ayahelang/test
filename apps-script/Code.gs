@@ -45,7 +45,7 @@ function getSS() {
 function bootstrapNewSpreadsheet_(ss) {
   ensureSheetHeaders_(ss, 'Users', ['id', 'name', 'password', 'created_at', 'last_login', 'unlocked_paid', 'class_name']);
   ensureSheetHeaders_(ss, 'Scores', ['id', 'user_id', 'name', 'subject', 'score', 'correct', 'total', 'created_at', 'class_name']);
-  ensureSheetHeaders_(ss, 'HallOfFame', ['subject', 'name', 'score', 'user_id', 'achieved_at', 'note']);
+  ensureSheetHeaders_(ss, 'HallOfFame', ['subject', 'name', 'score', 'user_id', 'achieved_at', 'note', 'correct', 'total']);
   ensureSheetHeaders_(ss, 'Classes', ['id', 'name', 'created_at']);
   ensureSheetHeaders_(ss, 'Config', ['key', 'value', 'updated_at']);
   ensureSheetHeaders_(ss, 'Questions', ['id', 'subject', 'topic', 'q', 'options_json', 'answer', 'explain', 'active', 'updated_at']);
@@ -84,7 +84,7 @@ function ensureSheets() {
   const ss = getSS();
   ensureSheetHeaders_(ss, 'Users', ['id', 'name', 'password', 'created_at', 'last_login', 'unlocked_paid', 'class_name']);
   ensureSheetHeaders_(ss, 'Scores', ['id', 'user_id', 'name', 'subject', 'score', 'correct', 'total', 'created_at', 'class_name']);
-  ensureSheetHeaders_(ss, 'HallOfFame', ['subject', 'name', 'score', 'user_id', 'achieved_at', 'note']);
+  ensureSheetHeaders_(ss, 'HallOfFame', ['subject', 'name', 'score', 'user_id', 'achieved_at', 'note', 'correct', 'total']);
   ensureSheetHeaders_(ss, 'Classes', ['id', 'name', 'created_at']);
   ensureSheetHeaders_(ss, 'Config', ['key', 'value', 'updated_at']);
   ensureSheetHeaders_(ss, 'Questions', ['id', 'subject', 'topic', 'q', 'options_json', 'answer', 'explain', 'active', 'updated_at']);
@@ -127,6 +127,7 @@ function normalizeAction_(raw) {
     adminlogin: 'adminLogin',
     adminsetpaid: 'adminSetPaid',
     adminlistusers: 'adminListUsers',
+    adminbulkaddusers: 'adminBulkAddUsers',
     adminunlock: 'adminUnlock',
     adminlock: 'adminLock',
     admindeleteuser: 'adminDeleteUser',
@@ -188,6 +189,7 @@ function handle_(e, method) {
       case 'adminLogin':         return adminLogin_(body);
       case 'adminSetPaid':       return adminSetPaid_(body);
       case 'adminListUsers':     return adminListUsers_(body);
+      case 'adminBulkAddUsers':  return adminBulkAddUsers_(body);
       case 'adminUnlock':        return adminUnlock_(body);
       case 'adminLock':          return adminLock_(body);
       case 'adminDeleteUser':    return adminDeleteUser_(body);
@@ -297,11 +299,11 @@ function submitScore_(body) {
   const id = Utilities.getUuid();
   const ts = nowISO();
   sh.appendRow([id, userId, name, subject, score, correct, total, ts, className]);
-  updateHallOfFame_(ss, subject, name, score, userId, ts);
+  updateHallOfFame_(ss, subject, name, score, userId, ts, correct, total);
   return jsonOut({ ok: true, msg: 'Skor tersimpan', id, score });
 }
 
-function updateHallOfFame_(ss, subject, name, score, userId, ts) {
+function updateHallOfFame_(ss, subject, name, score, userId, ts, correct, total) {
   const sh = ss.getSheetByName('HallOfFame');
   const data = sh.getDataRange().getValues();
   const rows = [];
@@ -310,6 +312,8 @@ function updateHallOfFame_(ss, subject, name, score, userId, ts) {
       rows.push({ row: i + 1, score: Number(data[i][2]) || 0 });
     }
   }
+  correct = Number(correct) || 0;
+  total = Number(total) || 0;
   if (rows.length) {
     rows.sort((a, b) => b.score - a.score);
     const best = rows[0].score;
@@ -320,16 +324,16 @@ function updateHallOfFame_(ss, subject, name, score, userId, ts) {
       const data2 = sh.getDataRange().getValues();
       for (let i = 1; i < data2.length; i++) {
         if (data2[i][0] === subject && String(data2[i][3]) === String(userId)) {
-          sh.getRange(i + 1, 2, i + 1, 5).setValues([[name, score, userId, ts]]);
+          // name, score, user_id, achieved_at, note, correct, total  (cols 2-8)
+          sh.getRange(i + 1, 2, i + 1, 8).setValues([[name, score, userId, ts, '', correct, total]]);
           break;
         }
       }
     }
   } else {
-    sh.appendRow([subject, name, score, userId, ts, '']);
+    sh.appendRow([subject, name, score, userId, ts, '', correct, total]);
   }
 }
-
 function hallOfFame_(body) {
   const subject = body.subject || '';
   const ss = getSS();
@@ -341,7 +345,9 @@ function hallOfFame_(body) {
     score: r[2],
     userId: r[3],
     achieved_at: r[4],
-    note: r[5]
+    note: r[5],
+    correct: r.length > 6 ? (Number(r[6]) || 0) : 0,
+    total: r.length > 7 ? (Number(r[7]) || 0) : 0
   }));
   if (subject) rows = rows.filter(r => r.subject === subject);
   rows.sort((a, b) => b.score - a.score || new Date(b.achieved_at) - new Date(a.achieved_at));
@@ -1047,3 +1053,62 @@ function adminCountQuestions_(body) {
   }
   return jsonOut({ ok: true, counts: counts, question_mode: getQuestionMode_() });
 }
+
+/* ========== ADMIN BULK ADD USERS ========== */
+function adminBulkAddUsers_(body) {
+  if (!requireAdmin_(body)) return jsonOut({ ok: false, error: 'Unauthorized' });
+  const users = body.users;
+  if (!Array.isArray(users) || !users.length) {
+    return jsonOut({ ok: false, error: 'Kirim array users (minimal 1)' });
+  }
+  if (users.length > 500) {
+    return jsonOut({ ok: false, error: 'Maksimal 500 user per batch' });
+  }
+
+  const ss = getSS();
+  const sh = ss.getSheetByName('Users');
+  const data = sh.getDataRange().getValues();
+  const existing = {};
+  for (let i = 1; i < data.length; i++) {
+    existing[String(data[i][1]).toLowerCase()] = true;
+  }
+
+  const added = [];
+  const skipped = [];
+  const errors = [];
+
+  users.forEach(function (u, idx) {
+    try {
+      const name = String((u && u.name) || '').trim();
+      const password = String((u && (u.password || u.pass)) || '').trim();
+      const className = String((u && (u.class_name || u.className || u.kelas)) || '').trim();
+      if (name.length < 2) {
+        errors.push({ index: idx, name: name, error: 'Nama minimal 2 karakter' });
+        return;
+      }
+      if (password.length < 4) {
+        errors.push({ index: idx, name: name, error: 'Password minimal 4 karakter' });
+        return;
+      }
+      if (existing[name.toLowerCase()]) {
+        skipped.push({ name: name, reason: 'Sudah terdaftar' });
+        return;
+      }
+      const id = Utilities.getUuid();
+      sh.appendRow([id, name, hashPass(password), nowISO(), '', '[]', className]);
+      existing[name.toLowerCase()] = true;
+      added.push({ id: id, name: name, class_name: className });
+    } catch (e) {
+      errors.push({ index: idx, error: String(e) });
+    }
+  });
+
+  return jsonOut({
+    ok: true,
+    added: added.length,
+    skipped: skipped.length,
+    errors: errors.length,
+    details: { added: added, skipped: skipped, errors: errors }
+  });
+}
+
