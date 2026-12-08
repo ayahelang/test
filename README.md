@@ -7,6 +7,9 @@ Aplikasi latihan soal multi mata pelajaran untuk siswa **SMA**.
 
 ## Mata Pelajaran
 
+0. **ASAS 2026** — 50 soal asesmen Web Design & literasi digital (≈50% analitik/berpikir kritis)
+
+
 1. **Web Design** — literasi digital, HTML/CSS/JS, GitHub Pages
 2. **Social Media Marketing** — copywriting, metrik, etika digital
 3. **Informatika** — dasar komputer, jaringan, keamanan digital

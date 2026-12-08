@@ -8,6 +8,13 @@ const CONFIG = {
   // Subject yang tersedia
   SUBJECTS: [
     {
+      id: "asas2026",
+      name: "ASAS 2026",
+      emoji: "🦅",
+      file: "data/questions-asas2026.json",
+      desc: "Asesmen Web Design & literasi digital 2026 — 50 soal, fokus berpikir kritis"
+    },
+    {
       id: "webdesign",
       name: "Web Design",
       emoji: "💻",

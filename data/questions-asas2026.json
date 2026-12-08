@@ -1,0 +1,652 @@
+[
+  {
+    "id": 1,
+    "topic": "AI & Prompt",
+    "q": "Prompt paling efektif untuk minta ChatGPT buat struktur portofolio web siswa adalah…",
+    "options": [
+      "\"Buat website\"",
+      "\"Tolong bantu\"",
+      "\"Buatkan struktur HTML+CSS portofolio SMA: beranda, tentang, proyek, kontak; gaya navy; responsif\"",
+      "\"Coding dong\""
+    ],
+    "answer": 2,
+    "explain": "Prompt spesifik (tujuan, struktur, gaya, responsif) menghasilkan keluaran lebih relevan."
+  },
+  {
+    "id": 2,
+    "topic": "Google Workspace",
+    "q": "Shortcut ke akhir dokumen Google Docs yang panjang…",
+    "options": [
+      "Ctrl + Home",
+      "Ctrl + End",
+      "Ctrl + S",
+      "Alt + F4"
+    ],
+    "answer": 1,
+    "explain": "Ctrl+End meloncat ke akhir dokumen/lembar."
+  },
+  {
+    "id": 3,
+    "topic": "Google Workspace",
+    "q": "Keunggulan Google Docs dibanding file hanya di laptop…",
+    "options": [
+      "Lebih sulit dibuka",
+      "Kolaborasi real-time, cloud, mudah dibagikan dengan izin",
+      "Hanya offline",
+      "Tidak bisa diedit"
+    ],
+    "answer": 1,
+    "explain": "Kolaborasi dan akses cloud adalah nilai utama Docs."
+  },
+  {
+    "id": 4,
+    "topic": "Google Workspace",
+    "q": "Fungsi utama Google Sheets dalam proyek kelas…",
+    "options": [
+      "Edit video",
+      "Mengolah data baris-kolom (nilai, daftar, rekap)",
+      "Beli domain",
+      "Upload Dailymotion"
+    ],
+    "answer": 1,
+    "explain": "Sheets untuk data tabular."
+  },
+  {
+    "id": 5,
+    "topic": "Produktivitas",
+    "q": "NaturalReader paling berguna untuk…",
+    "options": [
+      "Buat repo GitHub",
+      "Ubah teks jadi suara (TTS) agar materi bisa didengar ulang",
+      "Beli domain",
+      "Kunci file"
+    ],
+    "answer": 1,
+    "explain": "NaturalReader = text-to-speech."
+  },
+  {
+    "id": 6,
+    "topic": "Copywriting",
+    "q": "Copywriting baik untuk deskripsi video intro…",
+    "options": [
+      "Panjang bertele-tele",
+      "Singkat, jelas, menarik, gambarkan isi",
+      "Hanya emoji",
+      "Salin skrip penuh"
+    ],
+    "answer": 1,
+    "explain": "Copy efektif ringkas dan menarik klik."
+  },
+  {
+    "id": 7,
+    "topic": "Konten Digital",
+    "q": "Urutan publikasi video intro yang masuk akal…",
+    "options": [
+      "Upload dulu baru edit",
+      "Rancang → rekam/edit → unggah → judul/deskripsi/tag",
+      "Unggah mentah tanpa deskripsi",
+      "Simpan USB saja"
+    ],
+    "answer": 1,
+    "explain": "Alur: produksi → edit → publikasi → metadata."
+  },
+  {
+    "id": 8,
+    "topic": "Web Dasar",
+    "q": "HTML, CSS, JavaScript secara berurutan…",
+    "options": [
+      "Desain–struktur–server",
+      "Struktur–tampilan–interaktivitas",
+      "Hosting–domain–DNS",
+      "Prompt–AI–video"
+    ],
+    "answer": 1,
+    "explain": "HTML struktur, CSS gaya, JS perilaku."
+  },
+  {
+    "id": 9,
+    "topic": "GitHub",
+    "q": "GitHub Pages berguna untuk…",
+    "options": [
+      "Beli domain otomatis",
+      "Publikasi website statis dari repo agar online",
+      "Edit CapCut",
+      "Hapus file lokal"
+    ],
+    "answer": 1,
+    "explain": "Pages menyajikan situs statis dari repository."
+  },
+  {
+    "id": 10,
+    "topic": "Domain",
+    "q": "Domain berbeda dari URL default GitHub Pages karena…",
+    "options": [
+      "Domain alamat kustom yang bisa diarahkan ke Pages/hosting",
+      "Hanya untuk email",
+      "Sama dengan file HTML",
+      "Mengganti HTML"
+    ],
+    "answer": 0,
+    "explain": "Domain = nama alamat; bisa di-DNS-kan ke Pages."
+  },
+  {
+    "id": 11,
+    "topic": "Domain",
+    "q": "Contoh subdomain yang benar…",
+    "options": [
+      "google",
+      "blog.namamu.web.id",
+      "https://",
+      "index.html"
+    ],
+    "answer": 1,
+    "explain": "Subdomain prefiks di depan domain utama."
+  },
+  {
+    "id": 12,
+    "topic": "SEO & Share",
+    "q": "OG Image berfungsi untuk…",
+    "options": [
+      "Kompres CSS",
+      "Gambar pratinjau saat link dibagikan ke WA/sosial",
+      "Ganti favicon taskbar",
+      "Simpan password"
+    ],
+    "answer": 1,
+    "explain": "OG Image = thumbnail preview link."
+  },
+  {
+    "id": 13,
+    "topic": "SEO & Share",
+    "q": "Agar OG Image tampil, di HTML diatur lewat…",
+    "options": [
+      "Hanya <title>",
+      "Meta Open Graph (og:image, og:title, og:description)",
+      "Hanya robots.txt",
+      "Hanya CNAME"
+    ],
+    "answer": 1,
+    "explain": "Meta OG di head dibaca crawler sosial."
+  },
+  {
+    "id": 14,
+    "topic": "Hotlink",
+    "q": "Hotlink foto profil berarti…",
+    "options": [
+      "Foto jadi domain baru",
+      "Pakai URL gambar online (bukan file lokal repo)",
+      "Hapus CSS",
+      "Buat subdomain password"
+    ],
+    "answer": 1,
+    "explain": "Hotlink merujuk URL eksternal."
+  },
+  {
+    "id": 15,
+    "topic": "Keyboard",
+    "q": "Menyalin teks yang di-highlight…",
+    "options": [
+      "Ctrl + V",
+      "Ctrl + C",
+      "Ctrl + X membuka tab",
+      "Ctrl + P paste"
+    ],
+    "answer": 1,
+    "explain": "Ctrl+C copy."
+  },
+  {
+    "id": 16,
+    "topic": "Produktivitas",
+    "q": "Folder proyek bernama jelas bermanfaat karena…",
+    "options": [
+      "Perlambat PC",
+      "Organisasi rapi, file tidak tercecer",
+      "Ganti fungsi GitHub",
+      "Hapus butuh HTML"
+    ],
+    "answer": 1,
+    "explain": "Organisasi file fondasi kerja digital."
+  },
+  {
+    "id": 17,
+    "topic": "Web App",
+    "q": "Quiz/to-do di browser interaktif terutama karena…",
+    "options": [
+      "Warna cerah",
+      "JavaScript merespons aksi user",
+      "File besar",
+      "Di USB"
+    ],
+    "answer": 1,
+    "explain": "Interaktivitas dari event handling JS."
+  },
+  {
+    "id": 18,
+    "topic": "SMM",
+    "q": "Tag/hashtag relevan pada video berguna untuk…",
+    "options": [
+      "Perberat file",
+      "Membantu penemuan konten",
+      "Ganti judul",
+      "Kunci komentar"
+    ],
+    "answer": 1,
+    "explain": "Discoverability."
+  },
+  {
+    "id": 19,
+    "topic": "GitHub",
+    "q": "Agar perubahan lokal tampil di Pages…",
+    "options": [
+      "Tutup laptop",
+      "Commit & push ke branch Pages, lalu refresh",
+      "Ganti password WiFi",
+      "Hapus repo"
+    ],
+    "answer": 1,
+    "explain": "Pages menampilkan isi branch setelah push."
+  },
+  {
+    "id": 20,
+    "topic": "AI Tools",
+    "q": "LanguageTool membantu…",
+    "options": [
+      "Beli domain",
+      "Memeriksa tata bahasa/penulisan",
+      "Host video",
+      "Buat DNS"
+    ],
+    "answer": 1,
+    "explain": "LanguageTool = grammar/writing assistant."
+  },
+  {
+    "id": 21,
+    "topic": "Konten",
+    "q": "Dailymotion dalam konteks kelas dipakai untuk…",
+    "options": [
+      "Editor CSS",
+      "Mengunggah dan menayangkan video (intro/proyek)",
+      "Ganti HTML jadi PDF",
+      "Enkripsi repo"
+    ],
+    "answer": 1,
+    "explain": "Platform unggah/tonton video."
+  },
+  {
+    "id": 22,
+    "topic": "Web Dasar",
+    "q": "Favicon adalah…",
+    "options": [
+      "Domain berbayar",
+      "Ikon kecil identitas situs di tab browser",
+      "File password",
+      "Plugin CapCut"
+    ],
+    "answer": 1,
+    "explain": "Favicon = identitas tab browser."
+  },
+  {
+    "id": 23,
+    "topic": "AI Tools",
+    "q": "Pippit AI dalam pembelajaran kelas berkaitan dengan…",
+    "options": [
+      "DNS only",
+      "Membantu pembuatan konten digital/video",
+      "Ganti Git",
+      "Hapus Sheets"
+    ],
+    "answer": 1,
+    "explain": "AI pendukung konten."
+  },
+  {
+    "id": 24,
+    "topic": "GitHub",
+    "q": "Repository di GitHub secara sederhana adalah…",
+    "options": [
+      "Nama domain",
+      "Tempat menyimpan dan mengelola versi kode/proyek",
+      "Aplikasi CapCut",
+      "Keyboard shortcut"
+    ],
+    "answer": 1,
+    "explain": "Repo = storage + version control proyek."
+  },
+  {
+    "id": 25,
+    "topic": "Produktivitas",
+    "q": "Screenshot berguna saat belajar web terutama untuk…",
+    "options": [
+      "Menghapus CSS",
+      "Mendokumentasikan error/tampilan untuk ditanyakan atau diperbaiki",
+      "Membeli subdomain",
+      "Mengganti DNS"
+    ],
+    "answer": 1,
+    "explain": "Dokumentasi visual mempercepat troubleshooting."
+  },
+  {
+    "id": 26,
+    "topic": "Critical Thinking",
+    "q": "Menempel NIK/password ke ChatGPT publik…",
+    "options": [
+      "Web rusak",
+      "Data berisiko diproses/disimpan dan disalahgunakan",
+      "Laptop overheat",
+      "Pages mati"
+    ],
+    "answer": 1,
+    "explain": "Jangan kirim data sensitif ke AI publik."
+  },
+  {
+    "id": 27,
+    "topic": "Critical Thinking",
+    "q": "Klaim 100% karya sendiri dari output AI tanpa sunting…",
+    "options": [
+      "Sah",
+      "Kurang etis; AI asisten, siswa harus pahami & tanggung jawab",
+      "Wajib",
+      "Tidak berpengaruh"
+    ],
+    "answer": 1,
+    "explain": "Integritas akademik + pemahaman."
+  },
+  {
+    "id": 28,
+    "topic": "Critical Thinking",
+    "q": "Web lambat di HP kemungkinan karena…",
+    "options": [
+      "Domain pendek",
+      "Gambar besar, banyak request, aset tidak dioptimasi",
+      "Favicon biru",
+      "Title panjang"
+    ],
+    "answer": 1,
+    "explain": "Performa mobile: optimasi aset."
+  },
+  {
+    "id": 29,
+    "topic": "Critical Thinking",
+    "q": "Pages default vs domain kustom untuk usaha kecil…",
+    "options": [
+      "Domain wajib meski kosong",
+      "Uji ide di Pages dulu; domain saat butuh identitas profesional",
+      "Jangan pakai Pages",
+      "Domain tanpa web lebih penting"
+    ],
+    "answer": 1,
+    "explain": "Keputusan mengikuti tahap produk."
+  },
+  {
+    "id": 30,
+    "topic": "Critical Thinking",
+    "q": "og:image mengarah file hilang, efek di WhatsApp…",
+    "options": [
+      "Situs total mati",
+      "Preview tanpa/gambar rusak, CTR turun",
+      "WA diblokir",
+      "DNS hilang"
+    ],
+    "answer": 1,
+    "explain": "OG rusak = preview buruk."
+  },
+  {
+    "id": 31,
+    "topic": "Critical Thinking",
+    "q": "Dua AI beri HTML beda, sikap kritis…",
+    "options": [
+      "Ambil terpanjang",
+      "Bandingkan, uji di browser, adaptasi terbaik",
+      "Gabung buta",
+      "Buang semua"
+    ],
+    "answer": 1,
+    "explain": "Evaluasi dan uji, bukan copy buta."
+  },
+  {
+    "id": 32,
+    "topic": "Critical Thinking",
+    "q": "Password admin di JS publik GitHub…",
+    "options": [
+      "Aman tak terbaca",
+      "Siapa pun bisa baca dan menyalahgunakan",
+      "Hanya lambatkan CSS",
+      "GitHub enkripsi otomatis"
+    ],
+    "answer": 1,
+    "explain": "Secret dilarang di front-end publik."
+  },
+  {
+    "id": 33,
+    "topic": "Critical Thinking",
+    "q": "Jam sholat di web masjid butuh ketelitian karena…",
+    "options": [
+      "HTML tolak angka",
+      "Waktu bergantung lokasi/zona; data salah menyesatkan",
+      "CSS tanpa warna",
+      "Domain harus .id"
+    ],
+    "answer": 1,
+    "explain": "Akurasi data kritis di aplikasi nyata."
+  },
+  {
+    "id": 34,
+    "topic": "Critical Thinking",
+    "q": "Hotlink diputus sumbernya, akibatnya…",
+    "options": [
+      "Domain hangus",
+      "Gambar hilang; ketergantungan eksternal berisiko",
+      "GitHub ban",
+      "Laptop kunci"
+    ],
+    "answer": 1,
+    "explain": "Aset penting lebih aman di-host sendiri."
+  },
+  {
+    "id": 35,
+    "topic": "Critical Thinking",
+    "q": "Game web hanya jalan di laptop guru…",
+    "options": [
+      "Android tolak game",
+      "Asumsi desktop (ukuran/input/path) tidak universal",
+      "Nama Latin gagal di HP",
+      "Pages tolak mobile"
+    ],
+    "answer": 1,
+    "explain": "Uji lintas perangkat."
+  },
+  {
+    "id": 36,
+    "topic": "Critical Thinking",
+    "q": "Copy jasa desain paling etis & persuasif…",
+    "options": [
+      "Nomor 1 dunia dijamin viral",
+      "Desain feed UMKM pemula — revisi 2x, selesai 3 hari",
+      "Murah tanpa detail",
+      "Klik atau menyesal"
+    ],
+    "answer": 1,
+    "explain": "Spesifik, jujur, realistis."
+  },
+  {
+    "id": 37,
+    "topic": "Critical Thinking",
+    "q": "Kunci jawaban ujian di repo publik…",
+    "options": [
+      "Biarkan",
+      "Hapus/privasikan; pisahkan kunci dari materi publik",
+      "Share semua grup",
+      "Ganti nama repo saja"
+    ],
+    "answer": 1,
+    "explain": "Integritas akademik."
+  },
+  {
+    "id": 38,
+    "topic": "Critical Thinking",
+    "q": "1 jam sebelum presentasi, prioritas perbaikan…",
+    "options": [
+      "Ganti font eksotis",
+      "Perbaiki blocker (load, link, konten inti) dulu",
+      "10 animasi baru",
+      "Ganti domain 2x"
+    ],
+    "answer": 1,
+    "explain": "Triase fungsionalitas."
+  },
+  {
+    "id": 39,
+    "topic": "Critical Thinking",
+    "q": "Sheet siswa di-share Anyone with link…",
+    "options": [
+      "Aman total",
+      "Siapa pun dengan link bisa lihat; batasi akses & data",
+      "Expire tiap menit",
+      "Tak terbuka di HP"
+    ],
+    "answer": 1,
+    "explain": "Minimalkan paparan data pribadi."
+  },
+  {
+    "id": 40,
+    "topic": "Critical Thinking",
+    "q": "Pisah HTML/CSS/JS lebih baik karena…",
+    "options": [
+      "Biar file banyak",
+      "Mudah dirawat, kolaborasi, reuse, lacak error",
+      "Browser tolak file tunggal",
+      "Pages wajib 3 file"
+    ],
+    "answer": 1,
+    "explain": "Separation of concerns."
+  },
+  {
+    "id": 41,
+    "topic": "Critical Thinking",
+    "q": "Meniru layout teman hampir identik…",
+    "options": [
+      "Kreativitas maksimal",
+      "Boleh belajar, tapi adaptasi + orisinalitas lebih kuat untuk portofolio",
+      "Wajib jiplak",
+      "Tak perlu HTML"
+    ],
+    "answer": 1,
+    "explain": "Referensi ≠ plagiat total."
+  },
+  {
+    "id": 42,
+    "topic": "Critical Thinking",
+    "q": "Penilaian ujian di server lebih aman karena…",
+    "options": [
+      "Server offline",
+      "Kunci di client bisa dibaca DevTools",
+      "Browser tak bisa skor",
+      "HTML tak support kuis"
+    ],
+    "answer": 1,
+    "explain": "Logika sensitif di server."
+  },
+  {
+    "id": 43,
+    "topic": "Critical Thinking",
+    "q": "Metrik sukses web kelas yang bermakna…",
+    "options": [
+      "Follower palsu",
+      "Tujuan user tercapai + siswa paham proses",
+      "Jumlah animasi",
+      "Panjang kode"
+    ],
+    "answer": 1,
+    "explain": "Outcome + pemahaman."
+  },
+  {
+    "id": 44,
+    "topic": "Critical Thinking",
+    "q": "AI saran plugin berbayar tak perlu…",
+    "options": [
+      "Bayar semua",
+      "Evaluasi kebutuhan; pilih solusi paling sederhana",
+      "Abaikan AI selamanya",
+      "Install semua"
+    ],
+    "answer": 1,
+    "explain": "Hindari over-engineering."
+  },
+  {
+    "id": 45,
+    "topic": "Critical Thinking",
+    "q": "Domain ke Pages gagal resolve, cek sistematis…",
+    "options": [
+      "Beli domain baru terus",
+      "Cek DNS A/CNAME, propagasi, setting Pages, baru debug dalam",
+      "Hapus repo",
+      "Ganti WiFi saja"
+    ],
+    "answer": 1,
+    "explain": "DNS: konfigurasi → propagasi → verifikasi."
+  },
+  {
+    "id": 46,
+    "topic": "Critical Thinking",
+    "q": "Klaim kesehatan berlebihan tanpa sumber di web…",
+    "options": [
+      "Tak apa latihan",
+      "Saring klaim; hindari misinformasi, sertakan sumber",
+      "Makin bombastis makin SEO",
+      "Serah AI"
+    ],
+    "answer": 1,
+    "explain": "Tanggung jawab informasi publik."
+  },
+  {
+    "id": 47,
+    "topic": "Critical Thinking",
+    "q": "Tim: kerja teman tertimpa tanpa bicara…",
+    "options": [
+      "Terus timpa",
+      "Branch/PR, kesepakatan ownership, komunikasi",
+      "Matikan net teman",
+      "USB pribadi saja"
+    ],
+    "answer": 1,
+    "explain": "Kolaborasi butuh konvensi."
+  },
+  {
+    "id": 48,
+    "topic": "Critical Thinking",
+    "q": "Indikator paham sejati setelah 9 minggu…",
+    "options": [
+      "Ulang tutorial identik",
+      "Jelaskan error, perbaiki bernalar, buat variasi fitur baru",
+      "Hanya screenshot",
+      "Hanya stiker Canva"
+    ],
+    "answer": 1,
+    "explain": "Transfer belajar + troubleshooting."
+  },
+  {
+    "id": 49,
+    "topic": "Critical Thinking",
+    "q": "Memilih warna tema web sekolah…",
+    "options": [
+      "Favorit pribadi saja",
+      "Identitas sekolah, kontras, aksesibilitas, konsistensi",
+      "Neon sebanyak mungkin",
+      "Default tanpa keputusan"
+    ],
+    "answer": 1,
+    "explain": "Desain berbasis konteks & aksesibilitas."
+  },
+  {
+    "id": 50,
+    "topic": "Critical Thinking",
+    "q": "Foto di web tidak tampil, analisis awal…",
+    "options": [
+      "Browser benci foto",
+      "Path/URL salah, belum di-push, atau beda huruf besar-kecil nama file",
+      "HTML tak support gambar",
+      "CSS hapus semua gambar"
+    ],
+    "answer": 1,
+    "explain": "Broken image = path/case/deploy."
+  }
+]
