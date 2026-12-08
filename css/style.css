@@ -507,13 +507,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
   to { transform: translateY(105vh) rotate(280deg); opacity: 0; }
 }
 
-footer {
-  text-align: center;
-  padding: 24px;
-  font-size: 0.8rem;
-  color: var(--muted);
-  font-weight: 500;
-}
+
 
 /* Donate */
 .donate-card {
@@ -1245,4 +1239,38 @@ th {
   .bulk-preview {
     max-height: 200px;
   }
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 28px 16px 36px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 8px;
+}
+.footer-sep { opacity: 0.5; }
+.footer-powered {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.footer-powered:hover {
+  color: #67e8f9;
+  border-bottom-color: rgba(34, 211, 238, 0.5);
+}
+@media (max-width: 600px) {
+  footer {
+    padding: 22px 14px 30px;
+    font-size: 0.8rem;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .footer-sep { display: none; }
 }
