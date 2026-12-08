@@ -1,0 +1,1008 @@
+/* Tes Pintar SMA v2.2 - Mode Hati-hati + Selebrasi + Score fix */
+let bank = [], set = [], pos = 0, last = [], soundOn = true;
+let currentUser = null;
+let currentSubject = null;
+let paidSubjects = [];
+let paymentInfo = CONFIG.PAYMENT_INFO_FALLBACK;
+let adminToken = null;
+let audio;
+
+/* Mode Hati-hati & Selebrasi (persist di localStorage) */
+let carefulMode = localStorage.getItem("tps_careful") === "1";
+let celebrateMode = localStorage.getItem("tps_celebrate") !== "0"; // default ON
+let pendingAnswer = null;      // index jawaban yang sedang di-countdown
+let countdownTimer = null;
+let countdownLeft = 0;
+let lastTappedIndex = null;    // untuk deteksi double-tap jawaban yang sama
+
+const $ = id => document.getElementById(id);
+
+async function api(action, body = {}) {
+  if (!CONFIG.GAS_URL || CONFIG.GAS_URL.includes("YOUR_DEPLOYMENT")) {
+    return { ok: false, offline: true, error: "Layanan sementara belum siap. Coba lagi nanti." };
+  }
+  try {
+    const res = await fetch(CONFIG.GAS_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action, ...body })
+    });
+    return await res.json();
+  } catch (e) {
+    return { ok: false, error: String(e) };
+  }
+}
+
+function page(id) {
+  document.querySelectorAll(".screen").forEach(x => x.classList.remove("active"));
+  $(id).classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+
+function showLoading(msg) {
+  const el = $("loadingOverlay");
+  if (!el) return;
+  $("loadingText").textContent = msg || "Mohon tunggu sebentar...";
+  el.hidden = false;
+  el.classList.add("show");
+}
+function hideLoading() {
+  const el = $("loadingOverlay");
+  if (!el) return;
+  el.classList.remove("show");
+  el.hidden = true;
+}
+
+function mix(a) {
+  a = [...a];
+  for (let i = a.length - 1; i > 0; i--) {
+    let j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function showAuth(mode = "login") {
+  $("authTitle").textContent = mode === "login" ? "Masuk" : "Daftar Baru";
+  $("authBtn").textContent = mode === "login" ? "Masuk" : "Daftar";
+  $("authSwitch").innerHTML = mode === "login"
+    ? `Belum punya akun? <a href="#" id="toRegister">Daftar di sini</a>`
+    : `Sudah punya akun? <a href="#" id="toLogin">Masuk di sini</a>`;
+  $("authError").textContent = "";
+  $("authName").value = localStorage.getItem("tps_last_name") || "";
+  $("authPass").value = "";
+  page("auth");
+  $("toRegister") && ($("toRegister").onclick = e => { e.preventDefault(); showAuth("register"); });
+  $("toLogin") && ($("toLogin").onclick = e => { e.preventDefault(); showAuth("login"); });
+  $("authBtn").onclick = () => doAuth(mode);
+
+  // Chip akun terakhir di HP ini (teman bergantian)
+  let box = document.getElementById("recentAccounts");
+  if (!box) {
+    box = document.createElement("div");
+    box.id = "recentAccounts";
+    box.className = "recent-accounts";
+    const card = document.querySelector(".auth-card");
+    if (card) card.insertBefore(box, $("authSwitch"));
+  }
+  try {
+    const rec = JSON.parse(localStorage.getItem("tps_recent_accounts") || "[]");
+    if (rec.length && mode === "login") {
+      box.innerHTML = `<small>Akun di HP ini:</small><div class="chips">` +
+        rec.map(r => `<button type="button" class="chip" data-n="${r.name.replace(/"/g,"")}">${r.name}</button>`).join("") +
+        `</div>`;
+      box.querySelectorAll(".chip").forEach(c => {
+        c.onclick = () => { $("authName").value = c.dataset.n; $("authPass").focus(); };
+      });
+      box.style.display = "block";
+    } else {
+      box.innerHTML = "";
+      box.style.display = "none";
+    }
+  } catch (e) { box.innerHTML = ""; }
+}
+
+async function doAuth(mode) {
+  const name = $("authName").value.trim();
+  const password = $("authPass").value.trim();
+  $("authError").textContent = "";
+  if (name.length < 2) { $("authError").textContent = "Nama minimal 2 karakter"; return; }
+  if (password.length < 4) { $("authError").textContent = "Password minimal 4 karakter"; return; }
+
+  $("authBtn").disabled = true;
+  $("authBtn").textContent = "Memproses...";
+
+  const action = mode === "login" ? "login" : "register";
+  const res = await api(action, { name, password });
+
+  $("authBtn").disabled = false;
+  $("authBtn").textContent = mode === "login" ? "Masuk" : "Daftar";
+
+  if (res.offline) {
+    currentUser = {
+      id: "local-" + name.toLowerCase().replace(/\s+/g, "-"),
+      name,
+      unlocked_paid: JSON.parse(localStorage.getItem("tps_unlocked_" + name) || "[]")
+    };
+    localStorage.setItem("tps_last_name", name);
+    localStorage.setItem("tps_user", JSON.stringify(currentUser));
+    try {
+      let rec = JSON.parse(localStorage.getItem("tps_recent_accounts") || "[]");
+      rec = rec.filter(x => x.name.toLowerCase() !== name.toLowerCase());
+      rec.unshift({ name });
+      localStorage.setItem("tps_recent_accounts", JSON.stringify(rec.slice(0, 8)));
+    } catch (e) {}
+    enterApp();
+    return;
+  }
+
+  if (!res.ok) {
+    $("authError").textContent = res.error || "Gagal";
+    return;
+  }
+
+  currentUser = res.user;
+  localStorage.setItem("tps_last_name", name);
+  localStorage.setItem("tps_user", JSON.stringify(currentUser));
+  // Simpan daftar akun terakhir di HP ini (untuk teman bergantian)
+  try {
+    let rec = JSON.parse(localStorage.getItem("tps_recent_accounts") || "[]");
+    rec = rec.filter(x => x.name.toLowerCase() !== name.toLowerCase());
+    rec.unshift({ name });
+    localStorage.setItem("tps_recent_accounts", JSON.stringify(rec.slice(0, 8)));
+  } catch (e) {}
+  enterApp();
+}
+
+function logout() {
+  currentUser = null;
+  localStorage.removeItem("tps_user");
+  showAuth("login");
+}
+
+function enterApp() {
+  $("userName").textContent = currentUser.name;
+  $("brandName").textContent = currentUser.name;
+  loadConfig();
+  renderSubjects();
+  page("home");
+  loadHall();
+}
+
+async function loadConfig() {
+  const res = await api("getConfig");
+  if (res.ok) {
+    paidSubjects = res.paid_subjects || [];
+    paymentInfo = res.payment_info || CONFIG.PAYMENT_INFO_FALLBACK;
+  }
+}
+
+function isPaid(subjectId) { return paidSubjects.includes(subjectId); }
+function isUnlocked(subjectId) {
+  if (!isPaid(subjectId)) return true;
+  return (currentUser.unlocked_paid || []).includes(subjectId);
+}
+
+function renderSubjects() {
+  const box = $("subjects");
+  box.innerHTML = CONFIG.SUBJECTS.map(s => {
+    const locked = isPaid(s.id) && !isUnlocked(s.id);
+    return `<button class="subject-card ${locked ? "locked" : ""}" data-id="${s.id}">
+      <span class="emoji">${s.emoji}</span>
+      <strong>${s.name}</strong>
+      <small>${s.desc}</small>
+      ${locked ? '<span class="lock-badge">🔒 Berbayar</span>' : ''}
+    </button>`;
+  }).join("");
+  box.querySelectorAll(".subject-card").forEach(btn => {
+    btn.onclick = () => selectSubject(btn.dataset.id);
+  });
+}
+
+async function selectSubject(id) {
+  const sub = CONFIG.SUBJECTS.find(s => s.id === id);
+  if (!sub) return;
+  if (isPaid(id) && !isUnlocked(id)) { showPaidModal(sub); return; }
+  currentSubject = sub;
+  try {
+    const r = await fetch(sub.file);
+    if (!r.ok) throw 0;
+    bank = await r.json();
+    $("subjectTitle").textContent = sub.emoji + " " + sub.name;
+    $("bankCount").textContent = bank.length + " soal";
+    const topics = [...new Set(bank.map(q => q.topic))];
+    $("topics").innerHTML = topics.map(t => {
+      const count = bank.filter(q => q.topic === t).length;
+      return `<button class="topic" data-t="${t}"><strong>${t}</strong><small>${count} soal</small></button>`;
+    }).join("");
+    document.querySelectorAll(".topic").forEach(b => {
+      b.onclick = () => start(bank.filter(q => q.topic === b.dataset.t), b.dataset.t);
+    });
+    page("subjectHome");
+  } catch (e) {
+    alert("Gagal memuat soal.");
+  }
+}
+
+function showPaidModal(sub) {
+  $("paidTitle").textContent = sub.name + " adalah materi berbayar";
+  $("paidInfo").textContent = paymentInfo;
+  $("paidModal").classList.add("show");
+  $("paidClose").onclick = () => $("paidModal").classList.remove("show");
+}
+
+function shuffleOptions(q) {
+  // Acak posisi pilihan jawaban setiap kali soal dimuat
+  const pairs = q.options.map((text, i) => ({ text, correct: i === q.answer }));
+  for (let i = pairs.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
+  }
+  return {
+    ...q,
+    options: pairs.map(p => p.text),
+    answer: pairs.findIndex(p => p.correct)
+  };
+}
+
+function start(list, label) {
+  if (!list.length) return;
+  // Acak urutan soal + acak posisi jawaban tiap soal
+  set = mix(list).map(shuffleOptions);
+  pos = 0; last = [];
+  $("topic").textContent = label || currentSubject.name;
+  page("quiz"); draw();
+}
+
+function clearCountdown() {
+  if (countdownTimer) {
+    clearInterval(countdownTimer);
+    countdownTimer = null;
+  }
+  pendingAnswer = null;
+  countdownLeft = 0;
+  lastTappedIndex = null;
+  const bar = $("countdownBar");
+  if (bar) {
+    bar.hidden = true;
+    bar.classList.remove("show");
+  }
+}
+
+function draw() {
+  clearCountdown();
+  const q = set[pos];
+  $("counter").textContent = `${pos + 1} / ${set.length}`;
+  $("number").textContent = `PERTANYAAN ${pos + 1}`;
+  $("question").textContent = q.q;
+  $("fill").style.width = (pos / set.length * 100) + "%";
+  $("choices").innerHTML = q.options.map((v, i) =>
+    `<button class="choice" data-i="${i}"><span class="letter">${"ABCD"[i]}</span>${v}</button>`
+  ).join("");
+  $("feedback").className = "feedback";
+  $("feedback").textContent = "";
+  $("next").disabled = true;
+  $("next").textContent = "Pilih jawaban terlebih dahulu";
+  document.querySelectorAll(".choice").forEach(b => b.onclick = () => onChoiceTap(+b.dataset.i));
+}
+
+/** Saat user menekan pilihan jawaban */
+function onChoiceTap(i) {
+  // Jika mode hati-hati OFF → langsung jawab
+  if (!carefulMode) {
+    revealAnswer(i);
+    return;
+  }
+
+  // Double-tap jawaban yang sama → skip countdown, langsung reveal
+  if (pendingAnswer === i && lastTappedIndex === i) {
+    clearCountdown();
+    revealAnswer(i);
+    return;
+  }
+
+  // Jika sedang countdown untuk jawaban lain, batalkan & ganti
+  if (pendingAnswer !== null && pendingAnswer !== i) {
+    clearCountdown();
+  }
+
+  // Mulai / restart countdown 5 detik
+  pendingAnswer = i;
+  lastTappedIndex = i;
+  countdownLeft = 5;
+
+  // Highlight pilihan yang dipilih (sementara, tanpa benar/salah)
+  document.querySelectorAll(".choice").forEach(b => {
+    b.classList.remove("selected", "correct", "wrong");
+    if (+b.dataset.i === i) b.classList.add("selected");
+  });
+
+  const bar = $("countdownBar");
+  const num = $("countdownNum");
+  if (bar && num) {
+    num.textContent = countdownLeft;
+    bar.hidden = false;
+    bar.classList.add("show");
+  }
+  $("feedback").className = "feedback";
+  $("feedback").textContent = "";
+  $("next").disabled = true;
+  $("next").textContent = "Menunggu konfirmasi…";
+
+  clearInterval(countdownTimer);
+  countdownTimer = setInterval(() => {
+    countdownLeft--;
+    if (num) num.textContent = countdownLeft;
+    if (countdownLeft <= 0) {
+      clearCountdown();
+      revealAnswer(i);
+    }
+  }, 1000);
+}
+
+/** Tampilkan kunci + feedback + selebrasi/penyemangat */
+function revealAnswer(i) {
+  clearCountdown();
+  const q = set[pos];
+  const ok = i === q.answer;
+  last.push({ q, choice: i, ok });
+
+  document.querySelectorAll(".choice").forEach(b => {
+    b.disabled = true;
+    b.classList.remove("selected");
+    const idx = +b.dataset.i;
+    if (idx === q.answer) b.classList.add("correct");
+    else if (idx === i) b.classList.add("wrong");
+  });
+
+  $("feedback").className = "feedback " + (ok ? "ok" : "no");
+  $("feedback").textContent = ok ? "Benar. " + q.explain : "Belum tepat. " + q.explain;
+  $("next").disabled = false;
+  $("next").textContent = pos + 1 < set.length ? "Lanjutkan →" : "Lihat Hasil";
+
+  // Suara dasar (selalu, kalau soundOn)
+  tone(ok ? "yes" : "no");
+
+  // Selebrasi / penyemangat meriah (jika toggle ON)
+  if (celebrateMode) {
+    if (ok) playCelebration();
+    else playEncouragement();
+  }
+}
+
+function playCelebration() {
+  // Confetti mini + overlay emoji meriah
+  miniConfetti(true);
+  showReactOverlay("🎉", "Hebat sekali!", "correct");
+  // Nada ekstra meriah
+  setTimeout(() => tone("win"), 180);
+}
+
+function playEncouragement() {
+  miniConfetti(false);
+  showReactOverlay("💪", "Semangat! Coba lagi nanti ya", "encourage");
+}
+
+function showReactOverlay(emoji, text, kind) {
+  let el = $("reactOverlay");
+  if (!el) return;
+  el.innerHTML = `<div class="react-bubble ${kind}"><span class="react-emoji">${emoji}</span><span class="react-text">${text}</span></div>`;
+  el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 1800);
+}
+
+function miniConfetti(isWin) {
+  const box = $("confetti");
+  if (!box) return;
+  box.innerHTML = "";
+  const icons = isWin
+    ? ["🎉", "⭐", "✨", "🌟", "💚", "🏆", "🎈"]
+    : ["💪", "🌱", "✨", "💚", "🌟", "🙌"];
+  const count = isWin ? 36 : 22;
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement("span");
+    s.className = "piece";
+    s.textContent = icons[Math.random() * icons.length | 0];
+    s.style.left = Math.random() * 100 + "%";
+    s.style.animationDelay = (Math.random() * 0.6) + "s";
+    s.style.fontSize = 14 + Math.random() * 16 + "px";
+    box.appendChild(s);
+  }
+  setTimeout(() => { if (box) box.innerHTML = ""; }, 2800);
+}
+
+function next() {
+  if (pos + 1 < set.length) { pos++; draw(); }
+  else finish();
+}
+
+async function finish() {
+  const good = last.filter(x => x.ok).length;
+  const bad = last.length - good;
+  const score = Math.round(good / last.length * 100);
+  const star = score === 100 ? 5 : score >= 80 ? 4 : score >= 60 ? 3 : score >= 40 ? 2 : 1;
+
+  $("score").textContent = score;
+  $("right").textContent = good;
+  $("wrong").textContent = bad;
+  $("earned").textContent = "⭐".repeat(star);
+  $("resultTitle").textContent = score === 100 ? `Sempurna, ${currentUser.name}`
+    : score >= 80 ? `Sangat baik, ${currentUser.name}`
+    : score >= 60 ? `Cukup baik, ${currentUser.name}`
+    : `Terus tingkatkan, ${currentUser.name}`;
+  $("message").textContent = score === 100 ? "Semua jawaban benar. Pertahankan konsistensi belajarmu."
+    : score >= 80 ? "Hasil yang solid. Sedikit lagi menuju nilai sempurna."
+    : score >= 60 ? "Sudah menguasai sebagian besar materi. Perbaiki bagian yang kurang."
+    : "Gunakan pembahasan untuk memperbaiki pemahaman. Kamu bisa lebih baik.";
+
+  $("retry").textContent = bad ? `Ulangi ${bad} soal yang kurang tepat` : "Semua benar — Mulai lagi";
+  $("retry").disabled = !bad;
+
+  const keyBest = `tps_best_${currentUser.id}_${currentSubject.id}`;
+  if (score > +(localStorage.getItem(keyBest) || 0)) localStorage.setItem(keyBest, score);
+
+  // Tampilkan loading supaya tidak terasa lag
+  showLoading("Sedang menghitung & menyimpan hasilmu...");
+  // Beri sedikit jeda visual agar anak melihat animasi
+  await new Promise(r => setTimeout(r, 400));
+  try {
+    await api("submitScore", {
+      userId: currentUser.id, name: currentUser.name, subject: currentSubject.id,
+      score, correct: good, total: last.length
+    });
+  } catch (e) {}
+  hideLoading();
+
+  page("result");
+  if (score >= 80) { confetti(); tone("win"); } else tone("finish");
+  loadHall();
+}
+
+function review() {
+  $("reviews").innerHTML = last.map((a, i) => `
+    <article class="review ${a.ok ? "ok" : ""}">
+      <span class="tag">${a.ok ? "BENAR" : "PERLU DIPERBAIKI"} • ${a.q.topic}</span>
+      <h3>${i + 1}. ${a.q.q}</h3>
+      <p><b>Jawaban ${currentUser.name}:</b> ${a.q.options[a.choice]}</p>
+      ${a.ok ? "" : `<p><b>Jawaban benar:</b> <b style="color:#176b55">${a.q.options[a.q.answer]}</b></p>`}
+      <p>${a.q.explain}</p>
+    </article>`).join("");
+  page("reviewPage");
+}
+
+async function loadHall() {
+  const res = await api("hallOfFame", {});
+  const box = $("hallList");
+  if (!res.ok || !res.hall || !res.hall.length) {
+    box.innerHTML = "<p class='muted'>Belum ada rekor. Jadilah yang pertama mencatatkan skor.</p>";
+    return;
+  }
+  const bySub = {};
+  res.hall.forEach(h => {
+    if (!bySub[h.subject]) bySub[h.subject] = [];
+    bySub[h.subject].push(h);
+  });
+  let html = "";
+  CONFIG.SUBJECTS.forEach(s => {
+    const list = (bySub[s.id] || []).slice(0, 5);
+    if (!list.length) return;
+    html += `<div class="hall-group"><h4>${s.emoji} ${s.name}</h4><ol>`;
+    list.forEach(h => {
+      const t = h.achieved_at ? new Date(h.achieved_at).toLocaleDateString("id-ID") : "";
+      html += `<li><b>${h.name}</b> — ${h.score} <small>${t}</small></li>`;
+    });
+    html += `</ol></div>`;
+  });
+  box.innerHTML = html || "<p class='muted'>Belum ada rekor.</p>";
+}
+
+function shareWA() {
+  const text = encodeURIComponent(
+    `Halo! Aku baru saja latihan di *Tes Pintar SMA*\nNama: ${currentUser ? currentUser.name : ""}\nYuk ikut belajar juga!\n👉 https://tes.silverhawk.web.id`
+  );
+  window.open(`https://wa.me/?text=${text}`, "_blank");
+}
+
+function tone(kind) {
+  if (!soundOn) return;
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    if (audio.state === "suspended") audio.resume();
+    // Volume lebih besar + pola selebrasi lebih jelas
+    let seq, peak, gap, dur;
+    if (kind === "yes") {
+      seq = [523, 659, 784]; peak = 0.28; gap = 0.11; dur = 0.22;
+    } else if (kind === "win") {
+      seq = [523, 659, 784, 1046, 784, 1046]; peak = 0.32; gap = 0.13; dur = 0.25;
+    } else if (kind === "no") {
+      seq = [392, 330]; peak = 0.22; gap = 0.14; dur = 0.2;
+    } else {
+      seq = [440, 554]; peak = 0.2; gap = 0.12; dur = 0.18;
+    }
+    seq.forEach((f, i) => {
+      const o = audio.createOscillator(), g = audio.createGain();
+      const t = audio.currentTime + i * gap;
+      o.frequency.value = f;
+      o.type = kind === "no" ? "triangle" : "sine";
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.exponentialRampToValueAtTime(peak, t + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.connect(g); g.connect(audio.destination);
+      o.start(t); o.stop(t + dur + 0.02);
+    });
+  } catch (e) {}
+}
+
+function confetti() {
+  const box = $("confetti");
+  box.innerHTML = "";
+  const icons = ["🎉", "⭐", "✨", "🌟", "💚", "🏆"];
+  for (let i = 0; i < 55; i++) {
+    const s = document.createElement("span");
+    s.className = "piece";
+    s.textContent = icons[Math.random() * icons.length | 0];
+    s.style.left = Math.random() * 100 + "%";
+    s.style.animationDelay = Math.random() + "s";
+    s.style.fontSize = 15 + Math.random() * 17 + "px";
+    box.appendChild(s);
+  }
+  setTimeout(() => box.innerHTML = "", 3500);
+}
+
+/* ADMIN */
+function showAdmin() {
+  adminToken = sessionStorage.getItem("tps_admin_token") || null;
+  $("adminLoginBox").style.display = adminToken ? "none" : "block";
+  $("adminDash").style.display = adminToken ? "block" : "none";
+  page("admin");
+  if (adminToken) { loadAdminUsers(); loadAdminConfig(); }
+}
+
+async function doAdminLogin() {
+  const pw = $("adminPass").value;
+  $("adminError").textContent = "";
+  const res = await api("adminLogin", { password: pw });
+  if (!res.ok) { $("adminError").textContent = res.error || "Gagal login"; return; }
+  adminToken = res.token;
+  sessionStorage.setItem("tps_admin_token", adminToken);
+  $("adminLoginBox").style.display = "none";
+  $("adminDash").style.display = "block";
+  loadAdminUsers(); loadAdminConfig();
+}
+
+function adminLogout() {
+  adminToken = null;
+  sessionStorage.removeItem("tps_admin_token");
+  showAuth("login");
+}
+
+function esc(s) {
+  const d = document.createElement("div");
+  d.textContent = s || "";
+  return d.innerHTML;
+}
+
+function unlockedText(u) {
+  let arr = u.unlocked_paid;
+  if (typeof arr === "string") {
+    try { arr = JSON.parse(arr || "[]"); } catch (e) { arr = []; }
+  }
+  if (!Array.isArray(arr)) arr = [];
+  return arr.length ? arr.join(", ") : "-";
+}
+
+function syncBulkBtn(tableId, btnId, checkAllId) {
+  const boxes = document.querySelectorAll(`#${tableId} tbody .row-check`);
+  const n = [...boxes].filter(c => c.checked).length;
+  const btn = $(btnId);
+  if (btn) {
+    btn.disabled = n === 0;
+    btn.textContent = n ? `🗑️ Hapus terpilih (${n})` : "🗑️ Hapus terpilih";
+  }
+  const all = $(checkAllId);
+  if (all && boxes.length) {
+    all.checked = n === boxes.length;
+    all.indeterminate = n > 0 && n < boxes.length;
+  } else if (all) {
+    all.checked = false;
+    all.indeterminate = false;
+  }
+}
+
+function wireRowChecks(tableId, btnId, checkAllId) {
+  const tbody = $(tableId).querySelector("tbody");
+  tbody.querySelectorAll(".row-check").forEach(c => {
+    c.onchange = () => syncBulkBtn(tableId, btnId, checkAllId);
+  });
+  const all = $(checkAllId);
+  if (all) {
+    all.checked = false;
+    all.indeterminate = false;
+    all.onchange = () => {
+      tbody.querySelectorAll(".row-check").forEach(c => { c.checked = all.checked; });
+      syncBulkBtn(tableId, btnId, checkAllId);
+    };
+  }
+  syncBulkBtn(tableId, btnId, checkAllId);
+}
+
+async function loadAdminUsers() {
+  const tbody = $("usersTable").querySelector("tbody");
+  const msg = $("usersMsg");
+  if (msg) msg.textContent = "Memuat…";
+  const res = await api("adminListUsers", { token: adminToken });
+  if (!res.ok) {
+    if (msg) msg.textContent = "";
+    tbody.innerHTML = `<tr><td colspan="6"><b style="color:#c0392b">${esc(res.error || "Gagal memuat")}</b><br><small>Deploy ulang apps-script/Code.gs, pastikan ADMIN_PASSWORD, lalu login admin lagi.</small></td></tr>`;
+    syncBulkBtn("usersTable", "btnDeleteUsers", "checkAllUsers");
+    return;
+  }
+  if (msg) msg.textContent = (res.users || []).length + " user";
+  const q = ($("userSearch").value || "").toLowerCase();
+  const users = (res.users || []).filter(u => !q || (u.name || "").toLowerCase().includes(q));
+  tbody.innerHTML = users.map(u => {
+    const created = u.created_at ? new Date(u.created_at).toLocaleDateString("id-ID") : "-";
+    const last = u.last_login ? new Date(u.last_login).toLocaleDateString("id-ID") : "-";
+    return `<tr data-uid="${esc(u.id)}">
+      <td class="td-check"><input type="checkbox" class="row-check" value="${esc(u.id)}"></td>
+      <td><b>${esc(u.name)}</b><br><small class="mono">${esc((u.id || "").slice(0, 8))}…</small></td>
+      <td>${created}</td>
+      <td>${last}</td>
+      <td>${esc(unlockedText(u))}</td>
+      <td class="aksi-cell">
+        <button class="mini" data-unlock="${esc(u.id)}" title="Unlock mapel">🔓</button>
+        <button class="mini" data-rename="${esc(u.id)}" data-name="${esc(u.name)}" title="Ubah nama">✏️</button>
+        <button class="mini" data-resetpw="${esc(u.id)}" data-name="${esc(u.name)}" title="Reset password">🔑</button>
+        <button class="mini danger" data-deluser="${esc(u.id)}" data-name="${esc(u.name)}" title="Hapus user">🗑️</button>
+      </td>
+    </tr>`;
+  }).join("") || `<tr><td colspan="6">Belum ada user</td></tr>`;
+
+  wireRowChecks("usersTable", "btnDeleteUsers", "checkAllUsers");
+
+  tbody.querySelectorAll("[data-unlock]").forEach(b => {
+    b.onclick = () => {
+      $("unlockUserId").value = b.dataset.unlock;
+      document.querySelector('.tab[data-tab="config"]').click();
+    };
+  });
+  tbody.querySelectorAll("[data-rename]").forEach(b => {
+    b.onclick = async () => {
+      const name = prompt("Nama baru untuk " + b.dataset.name + ":", b.dataset.name);
+      if (!name || name.trim().length < 2) return;
+      const r = await api("adminUpdateUser", { token: adminToken, userId: b.dataset.rename, name: name.trim() });
+      alert(r.ok ? "✅ Nama diperbarui" : (r.error || "Gagal"));
+      if (r.ok) loadAdminUsers();
+    };
+  });
+  tbody.querySelectorAll("[data-resetpw]").forEach(b => {
+    b.onclick = async () => {
+      const pw = prompt("Password baru untuk " + b.dataset.name + " (min 4 karakter):");
+      if (!pw || pw.length < 4) return;
+      const r = await api("adminResetPassword", { token: adminToken, userId: b.dataset.resetpw, password: pw });
+      alert(r.ok ? "✅ Password direset" : (r.error || "Gagal"));
+    };
+  });
+  tbody.querySelectorAll("[data-deluser]").forEach(b => {
+    b.onclick = async () => {
+      if (!confirm("Hapus user \"" + b.dataset.name + "\"? Tidak bisa dibatalkan.")) return;
+      const r = await api("adminDeleteUser", { token: adminToken, userId: b.dataset.deluser });
+      alert(r.ok ? "✅ User dihapus" : (r.error || "Gagal"));
+      if (r.ok) loadAdminUsers();
+    };
+  });
+}
+
+async function bulkDeleteUsers() {
+  const ids = [...document.querySelectorAll("#usersTable tbody .row-check:checked")].map(c => c.value);
+  if (!ids.length) return;
+  if (!confirm(`Hapus ${ids.length} user terpilih? Tidak bisa dibatalkan.`)) return;
+  const btn = $("btnDeleteUsers");
+  if (btn) { btn.disabled = true; btn.textContent = "Menghapus…"; }
+  const res = await api("adminDeleteUsers", { token: adminToken, userIds: ids });
+  if (res.ok) {
+    alert(`✅ ${res.deleted || ids.length} user dihapus`);
+    loadAdminUsers();
+  } else {
+    // fallback: hapus satu per satu
+    let ok = 0;
+    for (const id of ids) {
+      const r = await api("adminDeleteUser", { token: adminToken, userId: id });
+      if (r.ok) ok++;
+    }
+    alert(ok ? `✅ ${ok}/${ids.length} user dihapus` : (res.error || "Gagal"));
+    loadAdminUsers();
+  }
+}
+
+async function loadAdminScores() {
+  const tbody = $("scoresTable").querySelector("tbody");
+  const msg = $("scoresMsg");
+  if (msg) msg.textContent = "Memuat…";
+  const res = await api("listScores", { token: adminToken });
+  if (!res.ok) {
+    if (msg) msg.textContent = "";
+    const h = await api("hallOfFame", {});
+    if (!h.ok) {
+      tbody.innerHTML = `<tr><td colspan="7"><b style="color:#c0392b">${esc(res.error || "Gagal")}</b><br><small>Deploy ulang Code.gs & login admin lagi.</small></td></tr>`;
+      syncBulkBtn("scoresTable", "btnDeleteScores", "checkAllScores");
+      return;
+    }
+    if (msg) msg.textContent = "Fallback Hall of Fame (listScores gagal: " + (res.error || "") + ")";
+    const rows = (h.hall || []).slice(0, 50);
+    tbody.innerHTML = rows.map(r => {
+      const t = r.achieved_at ? new Date(r.achieved_at).toLocaleString("id-ID") : "-";
+      return `<tr><td></td><td>${esc(r.name)}</td><td>${esc(r.subject)}</td><td><b>${r.score}</b></td><td>-</td><td>${t}</td><td>-</td></tr>`;
+    }).join("") || `<tr><td colspan="7">Belum ada data</td></tr>`;
+    syncBulkBtn("scoresTable", "btnDeleteScores", "checkAllScores");
+    return;
+  }
+  const rows = (res.scores || []).slice(0, 300);
+  if (msg) msg.textContent = rows.length + " skor";
+  tbody.innerHTML = rows.map(r => {
+    const t = r.created_at ? new Date(r.created_at).toLocaleString("id-ID") : "-";
+    return `<tr data-sid="${esc(r.id)}">
+      <td class="td-check"><input type="checkbox" class="row-check" value="${esc(r.id)}"></td>
+      <td>${esc(r.name)}</td>
+      <td>${esc(r.subject)}</td>
+      <td><b>${r.score}</b></td>
+      <td>${r.correct}/${r.total}</td>
+      <td>${t}</td>
+      <td class="aksi-cell">
+        <button class="mini" data-editscore="${esc(r.id)}" data-score="${r.score}" data-correct="${r.correct}" data-total="${r.total}" title="Ubah skor">✏️</button>
+        <button class="mini danger" data-delscore="${esc(r.id)}" data-name="${esc(r.name)}" title="Hapus skor">🗑️</button>
+      </td>
+    </tr>`;
+  }).join("") || `<tr><td colspan="7">Belum ada data</td></tr>`;
+
+  wireRowChecks("scoresTable", "btnDeleteScores", "checkAllScores");
+
+  tbody.querySelectorAll("[data-editscore]").forEach(b => {
+    b.onclick = async () => {
+      const score = prompt("Skor baru (0–100):", b.dataset.score);
+      if (score == null || score === "") return;
+      const n = Number(score);
+      if (isNaN(n) || n < 0 || n > 100) { alert("Skor tidak valid"); return; }
+      const r = await api("adminUpdateScore", {
+        token: adminToken, id: b.dataset.editscore, score: n
+      });
+      alert(r.ok ? "✅ Skor diperbarui" : (r.error || "Gagal"));
+      if (r.ok) loadAdminScores();
+    };
+  });
+  tbody.querySelectorAll("[data-delscore]").forEach(b => {
+    b.onclick = async () => {
+      if (!confirm("Hapus skor " + b.dataset.name + "?")) return;
+      const r = await api("adminDeleteScore", { token: adminToken, id: b.dataset.delscore });
+      alert(r.ok ? "✅ Skor dihapus" : (r.error || "Gagal"));
+      if (r.ok) loadAdminScores();
+    };
+  });
+}
+
+async function bulkDeleteScores() {
+  const ids = [...document.querySelectorAll("#scoresTable tbody .row-check:checked")].map(c => c.value);
+  if (!ids.length) return;
+  if (!confirm(`Hapus ${ids.length} skor terpilih? Tidak bisa dibatalkan.`)) return;
+  const btn = $("btnDeleteScores");
+  if (btn) { btn.disabled = true; btn.textContent = "Menghapus…"; }
+  const res = await api("adminDeleteScores", { token: adminToken, ids: ids });
+  if (res.ok) {
+    alert(`✅ ${res.deleted || ids.length} skor dihapus`);
+    loadAdminScores();
+  } else {
+    let ok = 0;
+    for (const id of ids) {
+      const r = await api("adminDeleteScore", { token: adminToken, id });
+      if (r.ok) ok++;
+    }
+    alert(ok ? `✅ ${ok}/${ids.length} skor dihapus` : (res.error || "Gagal"));
+    loadAdminScores();
+  }
+}
+
+async function loadAdminConfig() {
+  const res = await api("getConfig");
+  if (res.ok) {
+    const paid = res.paid_subjects || [];
+    if ($("paid-webdesign")) $("paid-webdesign").checked = paid.includes("webdesign");
+    if ($("paid-smm")) $("paid-smm").checked = paid.includes("smm");
+    if ($("paid-informatika")) $("paid-informatika").checked = paid.includes("informatika");
+  }
+}
+
+async function savePaid() {
+  const paid = [];
+  if ($("paid-webdesign") && $("paid-webdesign").checked) paid.push("webdesign");
+  if ($("paid-smm") && $("paid-smm").checked) paid.push("smm");
+  if ($("paid-informatika") && $("paid-informatika").checked) paid.push("informatika");
+  const res = await api("adminSetPaid", { token: adminToken, paid_subjects: paid });
+  $("configMsg").textContent = res.ok ? "✅ Tersimpan" : (res.error || "Gagal");
+  if (res.ok) paidSubjects = paid;
+}
+
+async function doUnlock() {
+  const userId = $("unlockUserId").value.trim();
+  const subject = $("unlockSubject").value;
+  if (!userId) { $("unlockMsg").textContent = "Isi User ID"; return; }
+  const res = await api("adminUnlock", { token: adminToken, userId, subject });
+  $("unlockMsg").textContent = res.ok ? "✅ Unlocked: " + (res.unlocked || []).join(", ") : (res.error || "Gagal");
+  if (res.ok) loadAdminUsers();
+}
+
+function makeDraggable(el) {
+  if (!el) return;
+  let startX, startY, origX, origY, dragging = false, moved = false;
+  const THRESH = 8; // px — di bawah ini dianggap klik, bukan drag
+
+  const onStart = (e) => {
+    // Hanya mulai drag dari area tombol, biarkan klik tetap jalan
+    const t = e.touches ? e.touches[0] : e;
+    dragging = true;
+    moved = false;
+    startX = t.clientX;
+    startY = t.clientY;
+    const rect = el.getBoundingClientRect();
+    origX = rect.left;
+    origY = rect.top;
+    el.style.transition = "none";
+  };
+  const onMove = (e) => {
+    if (!dragging) return;
+    const t = e.touches ? e.touches[0] : e;
+    const dx = t.clientX - startX;
+    const dy = t.clientY - startY;
+    if (!moved && Math.abs(dx) < THRESH && Math.abs(dy) < THRESH) return;
+    moved = true;
+    el.dataset.wasDragged = "1";
+    e.preventDefault();
+    let nx = origX + dx;
+    let ny = origY + dy;
+    nx = Math.max(4, Math.min(window.innerWidth - el.offsetWidth - 4, nx));
+    ny = Math.max(4, Math.min(window.innerHeight - el.offsetHeight - 4, ny));
+    el.style.left = nx + "px";
+    el.style.top = ny + "px";
+    el.style.right = "auto";
+    el.style.bottom = "auto";
+  };
+  const onEnd = () => {
+    if (!dragging) return;
+    dragging = false;
+    el.style.transition = "";
+    if (moved) {
+      try {
+        localStorage.setItem("tps_float_v2_" + el.id, JSON.stringify({
+          left: el.style.left, top: el.style.top
+        }));
+      } catch (err) {}
+      // Cegah click setelah drag
+      setTimeout(() => { delete el.dataset.wasDragged; }, 50);
+    }
+  };
+  el.addEventListener("mousedown", onStart);
+  el.addEventListener("touchstart", onStart, { passive: true });
+  window.addEventListener("mousemove", onMove);
+  window.addEventListener("touchmove", onMove, { passive: false });
+  window.addEventListener("mouseup", onEnd);
+  window.addEventListener("touchend", onEnd);
+
+  try {
+    const saved = JSON.parse(localStorage.getItem("tps_float_v2_" + el.id) || "null");
+    if (saved && saved.left && saved.top) {
+      el.style.left = saved.left;
+      el.style.top = saved.top;
+      el.style.right = "auto";
+      el.style.bottom = "auto";
+    }
+  } catch (err) {}
+}
+
+function updateToggleUI() {
+  const cBtn = $("toggleCareful");
+  const sBtn = $("toggleCelebrate");
+  if (cBtn) {
+    cBtn.classList.toggle("on", carefulMode);
+    cBtn.setAttribute("aria-pressed", carefulMode ? "true" : "false");
+    cBtn.querySelector(".tg-label").textContent = carefulMode ? "Hati-hati ON" : "Hati-hati OFF";
+  }
+  if (sBtn) {
+    sBtn.classList.toggle("on", celebrateMode);
+    sBtn.setAttribute("aria-pressed", celebrateMode ? "true" : "false");
+    sBtn.querySelector(".tg-label").textContent = celebrateMode ? "Selebrasi ON" : "Selebrasi OFF";
+  }
+}
+
+function init() {
+  try {
+    const saved = localStorage.getItem("tps_user");
+    if (saved) { currentUser = JSON.parse(saved); enterApp(); }
+    else showAuth("login");
+  } catch (e) { showAuth("login"); }
+
+  // Floating toggles
+  updateToggleUI();
+  makeDraggable($("floatCareful"));
+  makeDraggable($("floatCelebrate"));
+
+  $("toggleCareful") && ($("toggleCareful").onclick = (e) => {
+    if ($("floatCareful") && $("floatCareful").dataset.wasDragged) return;
+    carefulMode = !carefulMode;
+    localStorage.setItem("tps_careful", carefulMode ? "1" : "0");
+    updateToggleUI();
+    if (!carefulMode) clearCountdown();
+  });
+  $("toggleCelebrate") && ($("toggleCelebrate").onclick = () => {
+    if ($("floatCelebrate") && $("floatCelebrate").dataset.wasDragged) return;
+    celebrateMode = !celebrateMode;
+    localStorage.setItem("tps_celebrate", celebrateMode ? "1" : "0");
+    updateToggleUI();
+  });
+
+  $("sound").onclick = () => {
+    soundOn = !soundOn;
+    $("sound").textContent = soundOn ? "🔊" : "🔇";
+    if (soundOn) tone("yes");
+  };
+  $("btnShare").onclick = shareWA;
+  $("btnLogout").onclick = logout;
+  $("btnGuide").onclick = () => page("guide");
+  $("btnGuideBack").onclick = () => currentUser ? page("home") : showAuth("login");
+
+  $("btnHall").onclick = () => { loadHall(); page("hall"); };
+  $("btnHallBack").onclick = () => page("home");
+  $("btnDonate").onclick = () => page("donate");
+  $("btnDonateBack").onclick = () => page("home");
+
+  $("btnAll").onclick = () => start(bank, "Semua Materi " + currentSubject.name);
+  $("btnTen").onclick = () => start(mix(bank).slice(0, 10), "Tantangan 10 Soal");
+  $("btnBackSubject").onclick = () => page("home");
+  $("homeBtn").onclick = () => {
+    if (confirm("Kembali ke beranda? Latihan ini akan diakhiri.")) page("subjectHome");
+  };
+
+  $("next").onclick = next;
+  $("review").onclick = review;
+  $("retry").onclick = () => start(last.filter(x => !x.ok).map(x => x.q), "Ulangi Soal yang Salah");
+  $("again").onclick = () => start(bank, "Semua Materi");
+  $("back").onclick = () => page("result");
+  $("return").onclick = () => page("subjectHome");
+
+  $("btnAdminEntry").onclick = showAdmin;
+  $("btnAdminLogin").onclick = doAdminLogin;
+  $("btnAdminCancel").onclick = () => showAuth("login");
+  $("btnAdminLogout").onclick = adminLogout;
+  $("btnRefreshUsers").onclick = loadAdminUsers;
+  $("btnRefreshScores").onclick = loadAdminScores;
+  $("btnDeleteUsers") && ($("btnDeleteUsers").onclick = bulkDeleteUsers);
+  $("btnDeleteScores") && ($("btnDeleteScores").onclick = bulkDeleteScores);
+  $("btnSavePaid").onclick = savePaid;
+  $("btnUnlock").onclick = doUnlock;
+  $("userSearch") && ($("userSearch").oninput = () => loadAdminUsers());
+
+  
+  // Toggle mata password
+  document.querySelectorAll(".eye-btn").forEach(btn => {
+    btn.onclick = () => {
+      const inp = $(btn.dataset.target);
+      if (!inp) return;
+      const show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      btn.textContent = show ? "🙈" : "👁️";
+      btn.setAttribute("aria-label", show ? "Sembunyikan password" : "Tampilkan password");
+    };
+  });
+
+  document.querySelectorAll(".admin-tabs .tab").forEach(tab => {
+    tab.onclick = () => {
+      document.querySelectorAll(".admin-tabs .tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      tab.classList.add("active");
+      $("tab-" + tab.dataset.tab).classList.add("active");
+      if (tab.dataset.tab === "scores") loadAdminScores();
+      if (tab.dataset.tab === "users") loadAdminUsers();
+    };
+  });
+}
+
+document.addEventListener("DOMContentLoaded", init);

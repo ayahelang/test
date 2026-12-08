@@ -1,0 +1,41 @@
+[
+  {
+    "id": 1,
+    "topic": "Keamanan Digital",
+    "q": "Praktik terbaik untuk melindungi akun digital adalah…",
+    "options": [
+      "Menggunakan password unik + autentikasi dua faktor (2FA)",
+      "Menggunakan password yang sama di semua akun",
+      "Membagikan password ke teman dekat",
+      "Menyimpan password di catatan kertas di meja"
+    ],
+    "answer": 0,
+    "explain": "Password unik dan 2FA secara signifikan mengurangi risiko peretasan."
+  },
+  {
+    "id": 2,
+    "topic": "Jaringan",
+    "q": "Fungsi utama router dalam jaringan rumah adalah…",
+    "options": [
+      "Menghubungkan perangkat ke internet dan mengelola lalu lintas data lokal",
+      "Menyimpan file secara permanen",
+      "Mencetak dokumen secara wireless",
+      "Mengganti fungsi monitor"
+    ],
+    "answer": 0,
+    "explain": "Router menghubungkan LAN ke internet dan mengatur paket data."
+  },
+  {
+    "id": 3,
+    "topic": "Perangkat Keras",
+    "q": "Komponen yang berfungsi sebagai 'otak' komputer adalah…",
+    "options": [
+      "CPU (Central Processing Unit)",
+      "Hard Disk / SSD",
+      "RAM",
+      "GPU"
+    ],
+    "answer": 0,
+    "explain": "CPU menjalankan instruksi program dan mengolah data."
+  }
+]

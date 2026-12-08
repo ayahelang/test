@@ -1,0 +1,41 @@
+[
+  {
+    "id": 1,
+    "topic": "Dasar SMM",
+    "q": "Apa tujuan utama Social Media Marketing?",
+    "options": [
+      "Membangun brand awareness, engagement, dan konversi melalui platform media sosial",
+      "Hanya mengumpulkan sebanyak mungkin followers",
+      "Mengganti iklan televisi sepenuhnya",
+      "Menyebarkan konten tanpa strategi"
+    ],
+    "answer": 0,
+    "explain": "SMM bertujuan membangun kesadaran merek, interaksi, dan mendorong tindakan (konversi)."
+  },
+  {
+    "id": 2,
+    "topic": "Copywriting",
+    "q": "Ciri copywriting yang efektif di media sosial adalah…",
+    "options": [
+      "Judul menarik, pesan jelas, call-to-action yang kuat, dan sesuai audiens",
+      "Teks sangat panjang tanpa paragraf",
+      "Hanya menggunakan emoji tanpa kata-kata",
+      "Menyalin caption dari akun lain tanpa penyesuaian"
+    ],
+    "answer": 0,
+    "explain": "Copy yang baik memperhatikan audiens, tujuan, dan mendorong tindakan."
+  },
+  {
+    "id": 3,
+    "topic": "Etika Digital",
+    "q": "Praktik etika digital yang paling penting saat membuat konten adalah…",
+    "options": [
+      "Menghormati hak cipta, tidak menyebarkan informasi palsu, dan menjaga privasi",
+      "Menggunakan foto orang lain tanpa izin selama viral",
+      "Menyebarkan berita sebelum diverifikasi agar cepat",
+      "Mengomentari negatif untuk meningkatkan engagement"
+    ],
+    "answer": 0,
+    "explain": "Etika digital melindungi diri sendiri dan orang lain di ruang online."
+  }
+]

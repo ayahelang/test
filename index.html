@@ -1,1 +1,321 @@
-hello
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Tes Pintar SMA - Latihan soal Web Design, SMM, dan Informatika. Multi-user, Hall of Fame, siap ujian.">
+  <meta name="author" content="Teddy Mulyana - Silverhawk Network">
+  <title>Tes Pintar SMA</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/favicon.svg">
+
+  <!-- Open Graph / WhatsApp Thumbnail -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://test.silverhawk.web.id/">
+  <meta property="og:title" content="Tes Pintar SMA">
+  <meta property="og:description" content="Latihan soal Web Design • SMM • Informatika. Multi-user & Hall of Fame.">
+  <meta property="og:image" content="https://test.silverhawk.web.id/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="Tes Pintar SMA">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tes Pintar SMA">
+  <meta name="twitter:description" content="Latihan soal Web Design • SMM • Informatika. Multi-user & Hall of Fame.">
+  <meta name="twitter:image" content="https://test.silverhawk.web.id/assets/og-image.png">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://silverhawk.web.id/lock/lock.css">
+</head>
+<body
+  data-shlock-mode="ultimate"
+  data-shlock-domain="test.silverhawk.web.id,localhost,127.0.0.1"
+  data-shlock-brand="Tes Pintar SMA"
+  data-shlock-social="https://instagram.com/teddyskom63">
+
+<header class="top">
+  <div class="brand">Tes Pintar SMA · <b id="brandName">Siswa</b></div>
+  <div class="top-actions">
+    <button id="sound" class="light" aria-label="Suara">🔊</button>
+    <button id="btnShare" class="light" title="Bagikan ke WhatsApp">📲</button>
+    <button id="btnGuide" class="light" title="Panduan">❓</button>
+    <button id="btnLogout" class="light">Keluar</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- AUTH -->
+  <section id="auth" class="screen">
+    <div class="auth-card">
+      <div class="mascot">🎓</div>
+      <h1 id="authTitle">Masuk</h1>
+      <p>Platform latihan soal untuk siswa SMA. Daftar dengan nama dan password sederhana.</p>
+      <label for="authName">Nama</label>
+      <input id="authName" type="text" placeholder="Contoh: Andi Pratama" maxlength="40" autocomplete="username">
+      <label for="authPass">Password (min. 4 karakter)</label>
+      <div class="pass-wrap">
+        <input id="authPass" type="password" placeholder="••••" maxlength="30" autocomplete="current-password">
+        <button type="button" class="eye-btn" data-target="authPass" aria-label="Tampilkan password">👁️</button>
+      </div>
+      <p id="authError" class="error" role="alert"></p>
+      <button id="authBtn" class="primary">Masuk</button>
+      <p id="authSwitch" class="switch"></p>
+      <p class="fine">Satu perangkat dapat digunakan bergantian oleh beberapa siswa.</p>
+      <button id="btnAdminEntry" class="link-btn">Panel Admin</button>
+    </div>
+  </section>
+
+  <!-- HOME -->
+  <section id="home" class="screen">
+    <div class="hero">
+      <div>
+        <small>LATIHAN SOAL MULTI MAPEL · SMA</small>
+        <h1>Halo, <span id="userName">Siswa</span>.<br><em>Siap mengerjakan?</em></h1>
+        <p>Pilih mata pelajaran di bawah. Kerjakan dengan fokus, lalu tinjau pembahasan untuk memperkuat pemahaman.</p>
+        <div class="hero-btns">
+          <button class="light" id="btnHall">🏆 Hall of Fame</button>
+          <button class="light" id="btnDonate">☕ Support</button>
+        </div>
+      </div>
+      <div class="mascot">🎓<small>Fokus & konsisten</small></div>
+    </div>
+
+    <div class="panel">
+      <h2>Mata Pelajaran</h2>
+      <div id="subjects" class="subjects"></div>
+    </div>
+
+    <div class="note">Gunakan hasil latihan untuk mengukur kesiapan ujian. Cocokkan dengan materi dari guru.</div>
+    <p class="fine">Aplikasi latihan gratis · Share ke WhatsApp · Multi-user</p>
+  </section>
+
+  <!-- SUBJECT HOME -->
+  <section id="subjectHome" class="screen">
+    <button class="light" id="btnBackSubject">← Semua Mapel</button>
+    <div class="hero small">
+      <div>
+        <h1 id="subjectTitle">Mapel</h1>
+        <p id="bankCount">0 soal</p>
+        <div class="hero-btns">
+          <button class="primary" id="btnAll">Mulai Semua Soal</button>
+          <button class="light" id="btnTen">Tantangan 10 Soal</button>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Pilih topik</h2>
+      <div id="topics" class="topics"></div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="screen">
+    <div class="quizbar">
+      <button class="light" id="homeBtn">← Beranda</button>
+      <b id="counter">1 / 10</b>
+    </div>
+    <div class="track"><div id="fill"></div></div>
+    <article class="qcard">
+      <div class="pills">
+        <span id="topic"></span>
+        <span>+ poin</span>
+      </div>
+      <small id="number">PERTANYAAN 1</small>
+      <h2 id="question"></h2>
+      <div id="choices" class="choices"></div>
+      <div id="feedback" class="feedback"></div>
+      <button id="next" class="primary next" disabled>Pilih jawaban terlebih dahulu</button>
+    </article>
+    <p class="hint">Baca soal dengan teliti sebelum memilih jawaban.</p>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="screen">
+    <article class="result">
+      <div id="party" class="party">✓</div>
+      <small>SELESAI</small>
+      <h1 id="resultTitle">Hasil</h1>
+      <p id="message"></p>
+      <div class="score"><b id="score">100</b><small>NILAI</small></div>
+      <div class="summary">
+        <div><b id="right">0</b> Benar</div>
+        <div><b id="wrong">0</b> Kurang tepat</div>
+        <div><b id="earned">0</b> Bintang</div>
+      </div>
+      <div class="actions">
+        <button class="light" id="review">Lihat Pembahasan</button>
+        <button class="primary" id="retry">Ulangi Soal yang Kurang Tepat</button>
+        <button class="outline" id="again">Mulai Lagi</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- REVIEW -->
+  <section id="reviewPage" class="screen">
+    <button class="light" id="back">← Hasil</button>
+    <h2>Pembahasan Soal</h2>
+    <div id="reviews" class="reviews"></div>
+    <button class="primary next" id="return">Kembali</button>
+  </section>
+
+  <!-- HALL OF FAME -->
+  <section id="hall" class="screen">
+    <button class="light" id="btnHallBack">← Beranda</button>
+    <h2>🏆 Hall of Fame</h2>
+    <p class="muted">Skor tertinggi yang pernah dicapai oleh setiap peserta</p>
+    <div id="hallList" class="hall-list"></div>
+  </section>
+
+  <!-- DONATE / QRIS -->
+  <section id="donate" class="screen">
+    <button class="light" id="btnDonateBack">← Beranda</button>
+    <div class="donate-card">
+      <h2>Support Pengembangan</h2>
+      <p>Jika merasa terbantu dengan platform ini, Anda dapat memberikan dukungan sukarela. Terima kasih.</p>
+      <p class="merchant">Elang n Brili Homeshop<br><small>NMID: ID1021060745093</small></p>
+      <img src="assets/qris.jpg" alt="QRIS Elang n Brili Homeshop" class="qris-img" loading="lazy">
+      <p class="fine">Scan dengan aplikasi e-wallet / mobile banking berlogo QRIS</p>
+      <p class="fine">SATU QRIS UNTUK SEMUA • www.aspi-qris.id</p>
+    </div>
+  </section>
+
+  <!-- GUIDE -->
+  <section id="guide" class="screen">
+    <button class="light" id="btnGuideBack">← Kembali</button>
+    <div class="guide-card">
+      <h2>Panduan Penggunaan</h2>
+      <ol class="guide-list">
+        <li><b>Daftar / Masuk</b> — Isi nama dan password (minimal 4 karakter). Satu perangkat dapat digunakan bergantian.</li>
+        <li><b>Pilih Mapel</b> — Tersedia Web Design, SMM, dan Informatika (dapat ditambah).</li>
+        <li><b>Mulai Latihan</b> — Semua soal, tantangan 10 soal acak, atau per topik.</li>
+        <li><b>Jawab Soal</b> — Pilih opsi. Langsung mendapat feedback + pembahasan.</li>
+        <li><b>Lihat Hasil</b> — Nilai 0–100 dan opsi mengulang soal yang kurang tepat.</li>
+        <li><b>Hall of Fame</b> — Skor tertinggi setiap peserta ditampilkan.</li>
+        <li><b>Share WA</b> — Tekan tombol 📲 untuk bagikan tautan.</li>
+        <li><b>Materi Berbayar</b> — Jika ada mapel berbayar, transfer lalu hubungi admin untuk dibuka.</li>
+        <li><b>Support</b> — Dukungan sukarela melalui QRIS di menu Support.</li>
+      </ol>
+      <p class="fine">Platform ini adalah alat latihan. Sesuaikan dengan materi dan penilaian dari guru.</p>
+    </div>
+  </section>
+
+  <!-- ADMIN PANEL -->
+  <section id="admin" class="screen">
+    <div class="admin-header">
+      <h2>Panel Admin</h2>
+      <button class="light" id="btnAdminLogout">Keluar Admin</button>
+    </div>
+
+    <!-- Admin Login -->
+    <div id="adminLoginBox" class="auth-card">
+      <label for="adminPass">Password Admin</label>
+      <div class="pass-wrap">
+        <input id="adminPass" type="password" placeholder="Password admin">
+        <button type="button" class="eye-btn" data-target="adminPass" aria-label="Tampilkan password">👁️</button>
+      </div>
+      <p id="adminError" class="error"></p>
+      <button id="btnAdminLogin" class="primary">Masuk Admin</button>
+      <button id="btnAdminCancel" class="light">Batal</button>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDash" class="admin-dash" style="display:none">
+      <div class="admin-tabs">
+        <button class="tab active" data-tab="users">Users</button>
+        <button class="tab" data-tab="scores">Scores</button>
+        <button class="tab" data-tab="config">Config</button>
+      </div>
+
+      <div id="tab-users" class="tab-panel active">
+        <div class="admin-toolbar">
+          <input id="userSearch" type="search" placeholder="Cari nama...">
+          <button id="btnRefreshUsers" class="light">Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table id="usersTable">
+            <thead>
+              <tr><th>Nama</th><th>Daftar</th><th>Last Login</th><th>Unlocked</th><th>Aksi</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="tab-scores" class="tab-panel">
+        <div class="admin-toolbar">
+          <button id="btnRefreshScores" class="light">Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table id="scoresTable">
+            <thead>
+              <tr><th>Nama</th><th>Mapel</th><th>Skor</th><th>Benar/Total</th><th>Waktu</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="tab-config" class="tab-panel">
+        <div class="panel">
+          <h3>Materi Berbayar</h3>
+          <p>Centang mapel yang ingin dijadikan berbayar:</p>
+          <label class="check"><input type="checkbox" id="paid-webdesign" value="webdesign"> Web Design</label>
+          <label class="check"><input type="checkbox" id="paid-smm" value="smm"> SMM</label>
+          <label class="check"><input type="checkbox" id="paid-informatika" value="informatika"> Informatika</label>
+          <button id="btnSavePaid" class="primary">Simpan</button>
+          <p id="configMsg" class="fine"></p>
+        </div>
+        <div class="panel">
+          <h3>Unlock User Manual</h3>
+          <label>User ID</label>
+          <input id="unlockUserId" type="text" placeholder="UUID user">
+          <label>Mapel</label>
+          <select id="unlockSubject">
+            <option value="webdesign">Web Design</option>
+            <option value="smm">SMM</option>
+            <option value="informatika">Informatika</option>
+          </select>
+          <button id="btnUnlock" class="primary">Unlock</button>
+          <p id="unlockMsg" class="fine"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Paid Modal -->
+<div id="paidModal" class="modal">
+  <div class="modal-card">
+    <h3 id="paidTitle">Materi Berbayar</h3>
+    <p id="paidInfo"></p>
+    <p>Setelah transfer, hubungi admin (Teddy Mulyana) agar akses dibuka.</p>
+    <button id="paidClose" class="primary">Mengerti</button>
+  </div>
+</div>
+
+<!-- Loading overlay -->
+<div id="loadingOverlay" class="loading-overlay" hidden>
+  <div class="loading-box">
+    <div class="loading-mascot">🎓</div>
+    <div class="loading-spinner"></div>
+    <p id="loadingText">Sedang menyimpan hasil...</p>
+  </div>
+</div>
+
+<footer>
+  Silverhawk Network · Tes Pintar SMA · Teddy Mulyana
+<div id="confetti"></div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+<script src="https://silverhawk.web.id/lock/lock.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+// ========== KONFIGURASI - Tes Pintar SMA ==========
+// Ganti GAS_URL dengan URL Web App hasil deploy Apps Script kamu
+// Contoh: https://script.google.com/macros/s/AKfycb.../exec
+
+const CONFIG = {
+  GAS_URL: "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec",  // <-- GANTI INI setelah deploy
+
+  // Subject yang tersedia
+  SUBJECTS: [
+    {
+      id: "webdesign",
+      name: "Web Design",
+      emoji: "💻",
+      file: "data/questions-webdesign.json",
+      desc: "Literasi digital, AI tools, HTML/CSS/JS, GitHub Pages"
+    },
+    {
+      id: "smm",
+      name: "Social Media Marketing",
+      emoji: "📱",
+      file: "data/questions-smm.json",
+      desc: "Copywriting, hashtag, metrik, content calendar, etika digital"
+    },
+    {
+      id: "informatika",
+      name: "Informatika",
+      emoji: "🖥️",
+      file: "data/questions-informatika.json",
+      desc: "Dasar komputer, jaringan, keamanan digital"
+    }
+  ],
+
+  // Info pembayaran (fallback jika GAS belum siap)
+  PAYMENT_INFO_FALLBACK: "Transfer ke Teddy Mulyana (Silverhawk Network). Hubungi admin setelah transfer untuk dibuka aksesnya.",
+
+  // Versi
+  VERSION: "1.0.0-sma"
+};
