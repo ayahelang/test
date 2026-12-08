@@ -146,6 +146,13 @@ function normalizeAction_(raw) {
     adminsetquestionmode: 'adminSetQuestionMode',
     admincountquestions: 'adminCountQuestions',
     listclasses: 'listClasses',
+    listnamesbyclass: 'listNamesByClass',
+    changepassword: 'changePassword',
+    adminbulkresetpassword: 'adminBulkResetPassword',
+    adminlistquestions: 'adminListQuestions',
+    admindeletequestions: 'adminDeleteQuestions',
+    adminsetclasssubjects: 'adminSetClassSubjects',
+    adminsetusersubjects: 'adminSetUserSubjects',
     adminlistclasses: 'adminListClasses',
     adminaddclass: 'adminAddClass',
     admindeleteclass: 'adminDeleteClass',
@@ -207,6 +214,13 @@ function handle_(e, method) {
       case 'adminSetQuestionMode': return adminSetQuestionMode_(body);
       case 'adminCountQuestions':  return adminCountQuestions_(body);
       case 'listClasses':        return listClasses_(body);
+      case 'listNamesByClass':   return listNamesByClass_(body);
+      case 'changePassword':     return changePassword_(body);
+      case 'adminBulkResetPassword': return adminBulkResetPassword_(body);
+      case 'adminListQuestions': return adminListQuestions_(body);
+      case 'adminDeleteQuestions': return adminDeleteQuestions_(body);
+      case 'adminSetClassSubjects': return adminSetClassSubjects_(body);
+      case 'adminSetUserSubjects': return adminSetUserSubjects_(body);
       case 'adminListClasses':   return adminListClasses_(body);
       case 'adminAddClass':      return adminAddClass_(body);
       case 'adminDeleteClass':   return adminDeleteClass_(body);
@@ -377,9 +391,11 @@ function getConfig_() {
   const cfg = {};
   data.slice(1).forEach(r => { cfg[r[0]] = r[1]; });
   const paid = safeParseJson(cfg.paid_subjects, []);
+  const classSubjects = safeParseJson(cfg.class_subjects, {});
   return jsonOut({
     ok: true,
     paid_subjects: paid,
+    class_subjects: classSubjects,
     question_mode: getQuestionMode_(),
     payment_info: cfg.payment_info || PROP.getProperty('PAYMENT_INFO') || 'Hubungi admin untuk pembayaran'
   });
@@ -1056,7 +1072,8 @@ function adminCountQuestions_(body) {
 
 /* ========== ADMIN BULK ADD USERS ========== */
 function adminBulkAddUsers_(body) {
-  if (!requireAdmin_(body)) return jsonOut({ ok: false, error: 'Unauthorized' });
+  const denyBulk = requireAdmin_(body);
+  if (denyBulk) return denyBulk;
   const users = body.users;
   if (!Array.isArray(users) || !users.length) {
     return jsonOut({ ok: false, error: 'Kirim array users (minimal 1)' });
@@ -1096,6 +1113,7 @@ function adminBulkAddUsers_(body) {
       }
       const id = Utilities.getUuid();
       sh.appendRow([id, name, hashPass(password), nowISO(), '', '[]', className]);
+      if (className) ensureClassExists_(ss, className);
       existing[name.toLowerCase()] = true;
       added.push({ id: id, name: name, class_name: className });
     } catch (e) {
@@ -1112,3 +1130,200 @@ function adminBulkAddUsers_(body) {
   });
 }
 
+/* ========== LIST NAMES BY CLASS (public for login) ========== */
+function listNamesByClass_(body) {
+  const className = String(body.className || body.class_name || '').trim();
+  if (!className) return jsonOut({ ok: false, error: 'Kelas wajib' });
+  const ss = getSS();
+  const sh = ss.getSheetByName('Users');
+  const data = sh.getDataRange().getValues();
+  const names = [];
+  for (let i = 1; i < data.length; i++) {
+    const cn = data[i].length > 6 ? String(data[i][6] || '') : '';
+    if (cn === className) {
+      names.push({ id: data[i][0], name: String(data[i][1] || '') });
+    }
+  }
+  names.sort((a, b) => a.name.localeCompare(b.name, 'id'));
+  return jsonOut({ ok: true, class_name: className, names: names });
+}
+
+/* ========== CHANGE PASSWORD (siswa) ========== */
+function changePassword_(body) {
+  const userId = body.userId;
+  const oldPassword = String(body.oldPassword || body.password || '').trim();
+  const newPassword = String(body.newPassword || '').trim();
+  if (!userId) return jsonOut({ ok: false, error: 'userId wajib' });
+  if (newPassword.length < 4) return jsonOut({ ok: false, error: 'Password baru minimal 4 karakter' });
+  const ss = getSS();
+  const sh = ss.getSheetByName('Users');
+  const data = sh.getDataRange().getValues();
+  const hOld = hashPass(oldPassword);
+  for (let i = 1; i < data.length; i++) {
+    if (String(data[i][0]) === String(userId)) {
+      if (String(data[i][2]) !== hOld) {
+        return jsonOut({ ok: false, error: 'Password lama salah' });
+      }
+      sh.getRange(i + 1, 3).setValue(hashPass(newPassword));
+      return jsonOut({ ok: true, msg: 'Password berhasil diubah' });
+    }
+  }
+  return jsonOut({ ok: false, error: 'User tidak ditemukan' });
+}
+
+/* ========== ADMIN BULK RESET PASSWORD ========== */
+function adminBulkResetPassword_(body) {
+  const deny = requireAdmin_(body);
+  if (deny) return deny;
+  const newPassword = String(body.password || body.newPassword || '').trim();
+  if (newPassword.length < 4) return jsonOut({ ok: false, error: 'Password baru minimal 4 karakter' });
+  let ids = Array.isArray(body.userIds) ? body.userIds.map(String) : [];
+  const className = String(body.className || body.class_name || '').trim();
+  const ss = getSS();
+  const sh = ss.getSheetByName('Users');
+  const data = sh.getDataRange().getValues();
+  const h = hashPass(newPassword);
+  let updated = 0;
+  if (className && !ids.length) {
+    // reset all in class
+    for (let i = 1; i < data.length; i++) {
+      const cn = data[i].length > 6 ? String(data[i][6] || '') : '';
+      if (cn === className) {
+        sh.getRange(i + 1, 3).setValue(h);
+        updated++;
+      }
+    }
+  } else {
+    if (!ids.length) return jsonOut({ ok: false, error: 'userIds atau className wajib' });
+    const set = {};
+    ids.forEach(id => { set[id] = true; });
+    for (let i = 1; i < data.length; i++) {
+      if (set[String(data[i][0])]) {
+        sh.getRange(i + 1, 3).setValue(h);
+        updated++;
+      }
+    }
+  }
+  return jsonOut({ ok: true, updated: updated, msg: updated + ' password direset' });
+}
+
+/* ========== ADMIN LIST / DELETE QUESTIONS ========== */
+function adminListQuestions_(body) {
+  const deny = requireAdmin_(body);
+  if (deny) return deny;
+  const subject = String(body.subject || '').trim();
+  const ss = getSS();
+  ensureQuestionsSheet_(ss);
+  const sh = ss.getSheetByName('Questions');
+  const data = sh.getDataRange().getValues();
+  const list = [];
+  for (let i = 1; i < data.length; i++) {
+    if (subject && String(data[i][1]) !== subject) continue;
+    list.push({
+      id: data[i][0],
+      subject: String(data[i][1] || ''),
+      topic: String(data[i][2] || ''),
+      q: String(data[i][3] || '').slice(0, 160),
+      options_count: (safeParseJson(data[i][4], []) || []).length,
+      answer: data[i][5],
+      active: data[i][7] !== false && data[i][7] !== 'FALSE' && data[i][7] !== 0,
+      updated_at: data[i][8] || ''
+    });
+  }
+  // summary by subject
+  const counts = {};
+  for (let i = 1; i < data.length; i++) {
+    const sub = String(data[i][1] || '');
+    if (!sub) continue;
+    counts[sub] = (counts[sub] || 0) + 1;
+  }
+  return jsonOut({ ok: true, questions: list.slice(0, 500), counts: counts, total: list.length });
+}
+
+function adminDeleteQuestions_(body) {
+  const deny = requireAdmin_(body);
+  if (deny) return deny;
+  const ids = Array.isArray(body.ids) ? body.ids.map(String) : [];
+  const subject = String(body.subject || '').trim();
+  const ss = getSS();
+  ensureQuestionsSheet_(ss);
+  const sh = ss.getSheetByName('Questions');
+  const data = sh.getDataRange().getValues();
+  let deleted = 0;
+  if (ids.length) {
+    const set = {};
+    ids.forEach(id => { set[id] = true; });
+    for (let i = data.length - 1; i >= 1; i--) {
+      if (set[String(data[i][0])]) {
+        sh.deleteRow(i + 1);
+        deleted++;
+      }
+    }
+  } else if (subject) {
+    for (let i = data.length - 1; i >= 1; i--) {
+      if (String(data[i][1]) === subject) {
+        sh.deleteRow(i + 1);
+        deleted++;
+      }
+    }
+  } else {
+    return jsonOut({ ok: false, error: 'ids atau subject wajib' });
+  }
+  return jsonOut({ ok: true, deleted: deleted });
+}
+
+/* ========== CLASS / USER SUBJECT ACCESS ========== */
+function adminSetClassSubjects_(body) {
+  const deny = requireAdmin_(body);
+  if (deny) return deny;
+  // body.class_subjects = { "51": ["asas2026","webdesign"], "52": ["asas2026"] }
+  // empty array or missing class = semua mapel non-paid terbuka
+  const map = body.class_subjects && typeof body.class_subjects === 'object' ? body.class_subjects : null;
+  if (!map) return jsonOut({ ok: false, error: 'class_subjects objek wajib' });
+  const ss = getSS();
+  const sh = ss.getSheetByName('Config');
+  const data = sh.getDataRange().getValues();
+  let row = -1;
+  for (let i = 1; i < data.length; i++) {
+    if (data[i][0] === 'class_subjects') { row = i + 1; break; }
+  }
+  const val = JSON.stringify(map);
+  if (row > 0) {
+    sh.getRange(row, 2).setValue(val);
+    sh.getRange(row, 3).setValue(nowISO());
+  } else {
+    sh.appendRow(['class_subjects', val, nowISO()]);
+  }
+  return jsonOut({ ok: true, class_subjects: map });
+}
+
+function adminSetUserSubjects_(body) {
+  const deny = requireAdmin_(body);
+  if (deny) return deny;
+  const userId = body.userId;
+  // subjects = array of subject ids the user may open (also used as unlocked_paid)
+  const subjects = Array.isArray(body.subjects) ? body.subjects : null;
+  if (!userId || !subjects) return jsonOut({ ok: false, error: 'userId & subjects (array) wajib' });
+  const ss = getSS();
+  const sh = ss.getSheetByName('Users');
+  const data = sh.getDataRange().getValues();
+  for (let i = 1; i < data.length; i++) {
+    if (String(data[i][0]) === String(userId)) {
+      sh.getRange(i + 1, 6).setValue(JSON.stringify(subjects));
+      return jsonOut({ ok: true, unlocked_paid: subjects });
+    }
+  }
+  return jsonOut({ ok: false, error: 'User tidak ditemukan' });
+}
+
+function ensureClassExists_(ss, className) {
+  className = String(className || '').trim();
+  if (!className) return;
+  const sh = ss.getSheetByName('Classes');
+  if (!sh) return;
+  const data = sh.getDataRange().getValues();
+  for (let i = 1; i < data.length; i++) {
+    if (String(data[i][1]).toLowerCase() === className.toLowerCase()) return;
+  }
+  sh.appendRow([Utilities.getUuid(), className, nowISO()]);
+}

@@ -54,19 +54,24 @@
 
   <!-- AUTH -->
   <section id="auth" class="screen">
-    <div class="auth-card">
-      <div class="mascot">🎓</div>
-      <h1 id="authTitle">Masuk</h1>
-      <p>Platform latihan soal untuk siswa SMA. Daftar dengan nama dan password sederhana.</p>
-      <label for="authName">Nama</label>
-      <input id="authName" type="text" placeholder="Contoh: Andi Pratama" maxlength="40" autocomplete="username">
+        <div class="auth-card">
+      <h2 id="authTitle">Masuk</h2>
+      <p class="fine">Platform latihan soal untuk siswa SMA. Pilih kelas dulu, lalu nama dan password.</p>
+
+      <label id="authClassLabel" for="authClassSelect">Kelas</label>
+      <div id="authClassSelect" class="cselect" data-placeholder="Pilih kelas..."></div>
+
+      <div id="authNameWrap">
+        <label id="authNameLabel" for="authName">Nama</label>
+        <input id="authName" type="text" placeholder="Ketik nama lengkap" maxlength="40" autocomplete="username">
+        <div id="authNameSelect" class="cselect" data-placeholder="Pilih nama di kelas..." style="display:none"></div>
+      </div>
+
       <label for="authPass">Password (min. 4 karakter)</label>
       <div class="pass-wrap">
         <input id="authPass" type="password" placeholder="••••" maxlength="30" autocomplete="current-password">
         <button type="button" class="eye-btn" data-target="authPass" aria-label="Tampilkan password">👁️</button>
       </div>
-      <label id="authClassLabel">Kelas <small style="color:var(--muted);font-weight:500">(opsional)</small></label>
-      <div id="authClassSelect" class="cselect" data-placeholder="Tanpa kelas / pilih kelas"></div>
       <p id="authError" class="error" role="alert"></p>
       <button id="authBtn" class="primary">Masuk</button>
       <p id="authSwitch" class="switch"></p>
@@ -85,6 +90,7 @@
         <div class="hero-btns">
           <button class="light" id="btnHall">🏆 Hall of Fame</button>
           <button class="light" id="btnDonate">☕ Support</button>
+          <button class="light" id="btnChangePw">🔑 Ubah Password</button>
         </div>
       </div>
       <div class="mascot">🎓<small>Fokus & konsisten</small></div>
@@ -240,6 +246,7 @@
       </div>
 
       <div id="tab-users" class="tab-panel active">
+        <p id="usersMsg" class="fine" style="text-align:left;margin:0 0 8px"></p>
         <div class="admin-toolbar">
           <input id="userSearch" type="search" placeholder="Cari nama...">
           <button id="btnRefreshUsers" class="light">Refresh</button>
@@ -309,6 +316,7 @@
           </table>
           <div class="admin-actions-row" style="margin-top:10px">
             <button id="btnDeleteUsers" class="light" disabled>Hapus terpilih</button>
+            <button id="btnBulkResetPw" class="light" disabled>🔑 Reset password terpilih</button>
           </div>
         </div>
       </div>
@@ -390,11 +398,7 @@
             <div id="cfg-paid" class="collapse-body" hidden>
               <div class="collapse-inner">
                 <p class="fine">Centang mapel yang ingin dijadikan berbayar:</p>
-                <div class="check-list">
-                  <label class="check"><input type="checkbox" id="paid-webdesign" value="webdesign"> Web Design</label>
-                  <label class="check"><input type="checkbox" id="paid-smm" value="smm"> SMM</label>
-                  <label class="check"><input type="checkbox" id="paid-informatika" value="informatika"> Informatika</label>
-                </div>
+                <div class="check-list" id="paidSubjectsList"></div>
                 <div class="admin-actions-row">
                   <button id="btnSavePaid" class="primary">Simpan</button>
                 </div>
@@ -444,9 +448,12 @@
                 <label class="check"><input type="checkbox" id="uploadReplace" checked> Ganti soal mapel ini (bukan append)</label>
                 <div class="admin-actions-row">
                   <button id="btnUploadQuestions" class="primary">Upload ke Sheet</button>
+                <button id="btnImportGithubJson" class="light">Ambil dari file JSON GitHub (repo)</button>
+                <button id="btnRefreshQList" class="light">Refresh daftar soal Sheet</button>
                 </div>
                 <p id="uploadMsg" class="fine"></p>
                 <p id="sheetCounts" class="fine"></p>
+                <div id="sheetQuestionList" class="table-wrap bulk-preview" style="margin-top:10px"></div>
               </div>
             </div>
           </div>
@@ -474,6 +481,23 @@
             </div>
           </div>
 
+          <div class="collapsible-section">
+            <button type="button" class="collapse-toggle" data-collapse="cfg-access" aria-expanded="false">
+              <span class="collapse-title">🎯 Akses Mapel per Kelas</span>
+              <span class="collapse-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div id="cfg-access" class="collapse-body" hidden>
+              <div class="collapse-inner">
+                <p class="fine">Centang mapel yang boleh dibuka siswa di kelas tersebut. Jika tidak ada centang sama sekali untuk suatu kelas, artinya semua mapel tersedia (tetap tunduk aturan berbayar/unlock).</p>
+                <div id="classAccessEditor"></div>
+                <div class="admin-actions-row">
+                  <button id="btnSaveClassAccess" class="primary">Simpan Akses Kelas</button>
+                </div>
+                <p id="classAccessMsg" class="fine"></p>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
 
@@ -481,6 +505,28 @@
   </section>
 
 </main>
+
+<!-- Change Password Modal -->
+<div id="pwModal" class="modal">
+  <div class="modal-card">
+    <h3>Ubah Password</h3>
+    <label>Password lama</label>
+    <div class="pass-wrap">
+      <input id="pwOld" type="password" placeholder="Password saat ini">
+      <button type="button" class="eye-btn" data-target="pwOld" aria-label="Tampilkan">👁️</button>
+    </div>
+    <label style="margin-top:10px;display:block">Password baru (min. 4)</label>
+    <div class="pass-wrap">
+      <input id="pwNew" type="password" placeholder="Password baru">
+      <button type="button" class="eye-btn" data-target="pwNew" aria-label="Tampilkan">👁️</button>
+    </div>
+    <p id="pwMsg" class="fine"></p>
+    <div class="admin-actions-row" style="margin-top:12px">
+      <button id="pwSave" class="primary">Simpan</button>
+      <button id="pwCancel" class="light">Batal</button>
+    </div>
+  </div>
+</div>
 
 <!-- Paid Modal -->
 <div id="paidModal" class="modal">

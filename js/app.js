@@ -183,6 +183,9 @@ function getCSelect(id) {
   return cselectInstances[id] || null;
 }
 
+
+let authMode = "login";
+
 async function loadPublicClasses() {
   const res = await api('listClasses', {});
   if (res.ok && Array.isArray(res.classes)) {
@@ -190,36 +193,105 @@ async function loadPublicClasses() {
   } else {
     classList = [];
   }
-  const opts = [{ value: '', label: 'Tanpa kelas' }].concat(
+  const opts = [{ value: '', label: '— Pilih kelas —' }].concat(
     classList.map(c => ({ value: c.name, label: c.name }))
   );
-  const cs = getCSelect('authClassSelect');
+  let cs = getCSelect('authClassSelect');
   if (cs) cs.setOptions(opts);
-  else initCSelect('authClassSelect', { options: opts, placeholder: 'Tanpa kelas / pilih kelas' });
+  else cs = initCSelect('authClassSelect', { options: opts, placeholder: 'Pilih kelas...' });
+  if (cs && cs.onChange) { /* keep */ }
+  // wire change
+  const root = $('authClassSelect');
+  if (root && !root._authClassWired) {
+    root._authClassWired = true;
+    // poll cselect value changes via click on options
+    root.addEventListener('click', (e) => {
+      if (e.target.closest('.cselect-option')) {
+        setTimeout(() => onAuthClassChanged(), 30);
+      }
+    });
+  }
 }
 
+async function onAuthClassChanged() {
+  const cs = getCSelect('authClassSelect');
+  const className = cs ? (cs.getValue() || '') : '';
+  $("authError").textContent = "";
+  if (authMode === 'login') {
+    await loadNamesForLoginClass(className);
+  }
+}
+
+async function loadNamesForLoginClass(className) {
+  const nameInput = $('authName');
+  const nameSelect = $('authNameSelect');
+  if (!className) {
+    if (nameSelect) nameSelect.style.display = 'none';
+    if (nameInput) { nameInput.style.display = 'block'; nameInput.value = ''; nameInput.placeholder = 'Pilih kelas dulu'; nameInput.disabled = true; }
+    return;
+  }
+  if (authMode !== 'login') return;
+  if (nameInput) nameInput.style.display = 'none';
+  if (nameSelect) nameSelect.style.display = 'block';
+  const res = await api('listNamesByClass', { className });
+  const names = (res.ok && res.names) ? res.names : [];
+  const opts = [{ value: '', label: names.length ? '— Pilih nama —' : 'Belum ada siswa di kelas ini' }].concat(
+    names.map(n => ({ value: n.name, label: n.name }))
+  );
+  let ns = getCSelect('authNameSelect');
+  if (ns) ns.setOptions(opts);
+  else ns = initCSelect('authNameSelect', { options: opts, placeholder: 'Pilih nama di kelas...' });
+}
+
+function setAuthNameMode(mode) {
+  const nameInput = $('authName');
+  const nameSelect = $('authNameSelect');
+  if (mode === 'login') {
+    if (nameInput) { nameInput.style.display = 'none'; nameInput.disabled = false; }
+    if (nameSelect) nameSelect.style.display = 'block';
+    if ($('authNameLabel')) $('authNameLabel').textContent = 'Nama (pilih dari kelas)';
+  } else {
+    if (nameSelect) nameSelect.style.display = 'none';
+    if (nameInput) {
+      nameInput.style.display = 'block';
+      nameInput.disabled = false;
+      nameInput.placeholder = 'Ketik nama lengkap untuk daftar';
+      nameInput.value = '';
+    }
+    if ($('authNameLabel')) $('authNameLabel').textContent = 'Nama (ketik untuk daftar)';
+  }
+}
+
+function getAuthNameValue() {
+  if (authMode === 'login') {
+    const ns = getCSelect('authNameSelect');
+    return ns ? (ns.getValue() || '') : '';
+  }
+  return ($('authName') && $('authName').value || '').trim();
+}
 
 function showAuth(mode = "login") {
-  $("authTitle").textContent = mode === "login" ? "Masuk" : "Daftar Baru";
-  $("authBtn").textContent = mode === "login" ? "Masuk" : "Daftar";
-  const classWrap = $("authClassSelect");
-  const classLabel = $("authClassLabel");
-  if (classWrap && classLabel) {
-    // Kelas hanya relevan saat daftar; tetap tampil tapi opsional
-    classWrap.style.display = 'block';
-    classLabel.style.display = 'block';
-    loadPublicClasses();
-  }
-  $("authSwitch").innerHTML = mode === "login"
+  authMode = mode === "register" ? "register" : "login";
+  $("authTitle").textContent = authMode === "login" ? "Masuk" : "Daftar Baru";
+  $("authBtn").textContent = authMode === "login" ? "Masuk" : "Daftar";
+  setAuthNameMode(authMode);
+  loadPublicClasses().then(() => {
+    const cs = getCSelect('authClassSelect');
+    if (cs) {
+      // reset class selection visual if needed
+    }
+    onAuthClassChanged();
+  });
+  $("authSwitch").innerHTML = authMode === "login"
     ? `Belum punya akun? <a href="#" id="toRegister">Daftar di sini</a>`
     : `Sudah punya akun? <a href="#" id="toLogin">Masuk di sini</a>`;
   $("authError").textContent = "";
-  $("authName").value = localStorage.getItem("tps_last_name") || "";
   $("authPass").value = "";
   page("auth");
   $("toRegister") && ($("toRegister").onclick = e => { e.preventDefault(); showAuth("register"); });
   $("toLogin") && ($("toLogin").onclick = e => { e.preventDefault(); showAuth("login"); });
-  $("authBtn").onclick = () => doAuth(mode);
+  $("authBtn").onclick = () => doAuth(authMode);
+
 
   // Chip akun terakhir di HP ini (teman bergantian)
   let box = document.getElementById("recentAccounts");
@@ -248,20 +320,20 @@ function showAuth(mode = "login") {
 }
 
 async function doAuth(mode) {
-  const name = $("authName").value.trim();
+  const classSel = getCSelect('authClassSelect');
+  const className = classSel ? (classSel.getValue() || '') : '';
+  const name = getAuthNameValue();
   const password = $("authPass").value.trim();
   $("authError").textContent = "";
-  if (name.length < 2) { $("authError").textContent = "Nama minimal 2 karakter"; return; }
+  if (!className) { $("authError").textContent = "Pilih kelas terlebih dahulu"; return; }
+  if (name.length < 2) { $("authError").textContent = mode === "login" ? "Pilih nama dari daftar kelas" : "Nama minimal 2 karakter"; return; }
   if (password.length < 4) { $("authError").textContent = "Password minimal 4 karakter"; return; }
 
   $("authBtn").disabled = true;
   $("authBtn").textContent = "Memproses...";
 
   const action = mode === "login" ? "login" : "register";
-  const classSel = getCSelect('authClassSelect');
-  const className = classSel ? (classSel.getValue() || '') : '';
-  const payload = { name, password };
-  if (action === 'register') payload.className = className;
+  const payload = { name, password, className };
   const res = await api(action, payload);
 
   $("authBtn").disabled = false;
@@ -454,6 +526,7 @@ async function uploadQuestionsToSheet() {
     if (res.ok) {
       $('uploadMsg').textContent = 'Berhasil upload ' + res.added + ' soal ke mapel ' + subject;
       refreshSheetCounts();
+      loadSheetQuestionList();
     } else {
       $('uploadMsg').textContent = res.error || 'Gagal upload';
     }
@@ -480,6 +553,7 @@ async function loadConfig() {
   const res = await api("getConfig");
   if (res.ok) {
     paidSubjects = res.paid_subjects || [];
+    window._runtimeClassSubjects = res.class_subjects || {};
     paymentInfo = res.payment_info || CONFIG.PAYMENT_INFO_FALLBACK;
     if (res.question_mode) questionMode = res.question_mode;
     updateExamButtonVisibility();
@@ -492,15 +566,39 @@ function isUnlocked(subjectId) {
   return (currentUser.unlocked_paid || []).includes(subjectId);
 }
 
+
+function subjectAllowedForUser(subjectId) {
+  if (!currentUser) return false;
+  const map = window._runtimeClassSubjects || {};
+  const cn = currentUser.class_name || "";
+  if (cn && Array.isArray(map[cn]) && map[cn].length) {
+    if (!map[cn].includes(subjectId)) return false;
+  }
+  // paid gate
+  const paid = paidSubjects || [];
+  if (paid.includes(subjectId)) {
+    const unlocked = currentUser.unlocked_paid || [];
+    if (!unlocked.includes(subjectId)) return false;
+  }
+  return true;
+}
+
 function renderSubjects() {
   const box = $("subjects");
   box.innerHTML = CONFIG.SUBJECTS.map(s => {
-    const locked = isPaid(s.id) && !isUnlocked(s.id);
+    const map = window._runtimeClassSubjects || {};
+    const cn = (currentUser && currentUser.class_name) || "";
+    const classBlocked = cn && Array.isArray(map[cn]) && map[cn].length && !map[cn].includes(s.id);
+    const paidLocked = isPaid(s.id) && !isUnlocked(s.id);
+    const locked = classBlocked || paidLocked;
+    let badge = "";
+    if (classBlocked) badge = '<span class="lock-badge">🚫 Tidak untuk kelas ini</span>';
+    else if (paidLocked) badge = '<span class="lock-badge">🔒 Berbayar</span>';
     return `<button class="subject-card ${locked ? "locked" : ""}" data-id="${s.id}">
       <span class="emoji">${s.emoji}</span>
       <strong>${s.name}</strong>
       <small>${s.desc}</small>
-      ${locked ? '<span class="lock-badge">🔒 Berbayar</span>' : ''}
+      ${badge}
     </button>`;
   }).join("");
   box.querySelectorAll(".subject-card").forEach(btn => {
@@ -509,6 +607,14 @@ function renderSubjects() {
 }
 
 async function selectSubject(id) {
+  const sub0 = CONFIG.SUBJECTS.find(s => s.id === id);
+  if (!sub0) return;
+  const map = window._runtimeClassSubjects || {};
+  const cn = (currentUser && currentUser.class_name) || "";
+  if (cn && Array.isArray(map[cn]) && map[cn].length && !map[cn].includes(id)) {
+    alert("Mapel ini belum dibuka untuk kelas " + cn + ". Hubungi admin.");
+    return;
+  }
   const sub = CONFIG.SUBJECTS.find(s => s.id === id);
   if (!sub) return;
   if (isPaid(id) && !isUnlocked(id)) { showPaidModal(sub); return; }
@@ -962,8 +1068,18 @@ async function loadAdminUsers() {
   if (msg) msg.textContent = "Memuat…";
   const res = await api("adminListUsers", { token: adminToken });
   if (!res.ok) {
-    if (msg) msg.textContent = "";
-    tbody.innerHTML = `<tr><td colspan="6"><b style="color:#c0392b">${esc(res.error || "Gagal memuat")}</b><br><small>Deploy ulang apps-script/Code.gs, pastikan ADMIN_PASSWORD, lalu login admin lagi.</small></td></tr>`;
+    const err = res.error || "Gagal memuat";
+    if (msg) msg.innerHTML = `<span style="color:#ef4444">${esc(err)}</span>`;
+    const isUnauth = /unauthor/i.test(err);
+    tbody.innerHTML = `<tr><td colspan="7"><b style="color:#ef4444">${esc(err)}</b><br><small>${
+      isUnauth
+        ? "Sesi admin habis atau Code.gs belum di-deploy versi terbaru. Klik <b>Keluar Admin</b> lalu login admin lagi. Pastikan Apps Script sudah Deploy → New version."
+        : "Cek koneksi / deploy ulang apps-script/Code.gs."
+    }</small></td></tr>`;
+    if (isUnauth) {
+      adminToken = null;
+      sessionStorage.removeItem("tps_admin_token");
+    }
     syncBulkBtn("usersTable", "btnDeleteUsers", "checkAllUsers");
     return;
   }
@@ -993,6 +1109,18 @@ async function loadAdminUsers() {
   }).join("") || `<tr><td colspan="7">Belum ada user</td></tr>`;
 
   wireRowChecks("usersTable", "btnDeleteUsers", "checkAllUsers");
+  // also enable bulk reset when selection changes
+  const syncReset = () => {
+    const n = document.querySelectorAll("#usersTable tbody .row-check:checked").length;
+    const br = $("btnBulkResetPw");
+    if (br) { br.disabled = n === 0; br.textContent = n ? `🔑 Reset password terpilih (${n})` : "🔑 Reset password terpilih"; }
+  };
+  document.querySelectorAll("#usersTable tbody .row-check").forEach(c => {
+    c.addEventListener("change", syncReset);
+  });
+  const ca = $("checkAllUsers");
+  if (ca) ca.addEventListener("change", () => setTimeout(syncReset, 0));
+  syncReset();
 
   tbody.querySelectorAll("[data-unlock]").forEach(b => {
     b.onclick = () => {
@@ -1318,22 +1446,57 @@ function setupRekapFilters() {
 
 async function loadAdminConfig() {
   const res = await api("getConfig");
-  if (res.ok) {
-    const paid = res.paid_subjects || [];
-    if ($("paid-webdesign")) $("paid-webdesign").checked = paid.includes("webdesign");
-    if ($("paid-smm")) $("paid-smm").checked = paid.includes("smm");
-    if ($("paid-informatika")) $("paid-informatika").checked = paid.includes("informatika");
+  const paid = (res.ok && res.paid_subjects) ? res.paid_subjects : [];
+  paidSubjects = paid;
+  const box = $("paidSubjectsList");
+  if (box) {
+    box.innerHTML = (CONFIG.SUBJECTS || []).map(s =>
+      `<label class="check"><input type="checkbox" class="paid-sub-cb" value="${esc(s.id)}" ${paid.includes(s.id) ? "checked" : ""}> ${esc(s.emoji || "")} ${esc(s.name)} <small class="mono">(${esc(s.id)})</small></label>`
+    ).join("") || "<p class='fine'>Belum ada mapel di config.</p>";
   }
+  // class access map
+  window._classSubjectsMap = (res.ok && res.class_subjects) ? res.class_subjects : {};
+  renderClassAccessEditor();
 }
 
 async function savePaid() {
-  const paid = [];
-  if ($("paid-webdesign") && $("paid-webdesign").checked) paid.push("webdesign");
-  if ($("paid-smm") && $("paid-smm").checked) paid.push("smm");
-  if ($("paid-informatika") && $("paid-informatika").checked) paid.push("informatika");
+  const paid = [...document.querySelectorAll(".paid-sub-cb:checked")].map(el => el.value);
   const res = await api("adminSetPaid", { token: adminToken, paid_subjects: paid });
-  $("configMsg").textContent = res.ok ? "✅ Tersimpan" : (res.error || "Gagal");
+  if ($("configMsg")) $("configMsg").textContent = res.ok ? "✅ Tersimpan" : (res.error || "Gagal");
   if (res.ok) paidSubjects = paid;
+}
+
+function renderClassAccessEditor() {
+  const ed = $("classAccessEditor");
+  if (!ed) return;
+  const map = window._classSubjectsMap || {};
+  const classes = (classList && classList.length) ? classList : [];
+  // also collect classes from users cache
+  const fromUsers = [...new Set((adminUsersCache || []).map(u => u.class_name).filter(Boolean))];
+  const allC = [...new Set(classes.map(c => c.name || c).concat(fromUsers))].filter(Boolean).sort();
+  if (!allC.length) {
+    ed.innerHTML = "<p class='fine'>Belum ada kelas. Tambah kelas di tab Kelas atau bulk user dulu.</p>";
+    return;
+  }
+  ed.innerHTML = allC.map(cn => {
+    const selected = Array.isArray(map[cn]) ? map[cn] : [];
+    const checks = (CONFIG.SUBJECTS || []).map(s =>
+      `<label class="check"><input type="checkbox" data-class-access="${esc(cn)}" value="${esc(s.id)}" ${selected.includes(s.id) ? "checked" : ""}> ${esc(s.name)}</label>`
+    ).join("");
+    return `<div class="panel" style="margin:0 0 10px;padding:12px"><b>Kelas ${esc(cn)}</b><div class="check-list" style="margin-top:8px">${checks}</div></div>`;
+  }).join("");
+}
+
+async function saveClassAccess() {
+  const map = {};
+  document.querySelectorAll("[data-class-access]").forEach(cb => {
+    const cn = cb.getAttribute("data-class-access");
+    if (!map[cn]) map[cn] = [];
+    if (cb.checked) map[cn].push(cb.value);
+  });
+  const res = await api("adminSetClassSubjects", { token: adminToken, class_subjects: map });
+  if ($("classAccessMsg")) $("classAccessMsg").textContent = res.ok ? "✅ Akses kelas tersimpan" : (res.error || "Gagal — deploy Code.gs terbaru");
+  if (res.ok) window._classSubjectsMap = map;
 }
 
 async function doUnlock() {
@@ -1535,6 +1698,15 @@ function init() {
 
   wireBulkAddUI();
   initCollapseToggles();
+
+  $("btnChangePw") && ($("btnChangePw").onclick = openChangePw);
+  $("pwSave") && ($("pwSave").onclick = saveChangePw);
+  $("pwCancel") && ($("pwCancel").onclick = closeChangePw);
+  $("btnBulkResetPw") && ($("btnBulkResetPw").onclick = bulkResetPasswords);
+  $("btnSaveClassAccess") && ($("btnSaveClassAccess").onclick = saveClassAccess);
+  $("btnImportGithubJson") && ($("btnImportGithubJson").onclick = importGithubJsonToSheet);
+  $("btnRefreshQList") && ($("btnRefreshQList").onclick = loadSheetQuestionList);
+
   document.querySelectorAll(".admin-tabs .tab").forEach(tab => {
     tab.onclick = () => {
       document.querySelectorAll(".admin-tabs .tab").forEach(t => t.classList.remove("active"));
@@ -1545,7 +1717,7 @@ function init() {
       if (tab.dataset.tab === "users") loadAdminUsers();
       if (tab.dataset.tab === "classes") loadAdminClasses();
       if (tab.dataset.tab === "rekap") { loadAdminClasses().then(setupRekapFilters); }
-      if (tab.dataset.tab === "config") { loadAdminUsers().then(refreshUnlockSelects); loadAdminConfig(); refreshQuestionModeFromServer().then(loadQModeRadios); setupUploadSubjectSelect(); refreshSheetCounts(); refreshQuestionModeFromServer().then(loadQModeRadios); setupUploadSubjectSelect(); refreshSheetCounts(); }
+      if (tab.dataset.tab === "config") { loadAdminUsers().then(() => { refreshUnlockSelects(); loadAdminClasses().then(() => { loadAdminConfig(); renderClassAccessEditor(); }); }); refreshQuestionModeFromServer().then(loadQModeRadios); setupUploadSubjectSelect(); refreshSheetCounts(); loadSheetQuestionList(); }
     };
   });
 }
@@ -1752,7 +1924,7 @@ async function doBulkAdd() {
     }
     const d = res.details || {};
     if (msg) {
-      msg.innerHTML = `Berhasil: <b>${res.added || 0}</b> ditambah, <b>${res.skipped || 0}</b> dilewati, <b>${res.errors || 0}</b> error.` +
+      msg.innerHTML = `Berhasil: <b>${res.added || 0}</b> ditambah, <b>${res.skipped || 0}</b> dilewati, <b>${res.errors || 0}</b> error. ` +
         (d.skipped && d.skipped.length ? `<br><small>Dilewati: ${d.skipped.slice(0, 5).map(s => esc(s.name)).join(", ")}${d.skipped.length > 5 ? "…" : ""}</small>` : "");
     }
     loadAdminUsers();
@@ -1786,6 +1958,145 @@ async function fetchBulkFromSheet() {
     if (msg) msg.textContent = e.message || String(e);
   }
 }
+
+
+/* ===== Student change password ===== */
+function openChangePw() {
+  if (!currentUser) return;
+  const m = $("pwModal");
+  if (!m) return;
+  $("pwOld").value = "";
+  $("pwNew").value = "";
+  $("pwMsg").textContent = "";
+  m.classList.add("show");
+}
+function closeChangePw() {
+  const m = $("pwModal");
+  if (m) m.classList.remove("show");
+}
+async function saveChangePw() {
+  const oldP = ($("pwOld").value || "").trim();
+  const newP = ($("pwNew").value || "").trim();
+  if (newP.length < 4) { $("pwMsg").textContent = "Password baru minimal 4 karakter"; return; }
+  showLoading("Mengubah password...");
+  const res = await api("changePassword", {
+    userId: currentUser.id,
+    name: currentUser.name,
+    oldPassword: oldP,
+    newPassword: newP
+  });
+  hideLoading();
+  if (!res.ok) { $("pwMsg").textContent = res.error || "Gagal"; return; }
+  $("pwMsg").textContent = "✅ Password berhasil diubah";
+  setTimeout(closeChangePw, 800);
+}
+
+/* ===== Admin bulk reset password ===== */
+async function bulkResetPasswords() {
+  const boxes = [...document.querySelectorAll("#usersTable tbody .row-check:checked")];
+  if (!boxes.length) return;
+  const pw = prompt("Password baru seragam untuk " + boxes.length + " user terpilih (min. 4 karakter):", "belajar2026");
+  if (pw == null) return;
+  if (String(pw).trim().length < 4) { alert("Password minimal 4 karakter"); return; }
+  if (!confirm("Reset password " + boxes.length + " user menjadi \"" + pw + "\"?")) return;
+  showLoading("Reset password massal...");
+  const ids = boxes.map(b => b.value);
+  const res = await api("adminBulkResetPassword", { token: adminToken, userIds: ids, password: String(pw).trim() });
+  hideLoading();
+  if (!res.ok) {
+    alert(res.error || "Gagal. Deploy Code.gs terbaru jika action belum ada.");
+    if (/unauthor/i.test(res.error || "")) { adminToken = null; sessionStorage.removeItem("tps_admin_token"); }
+    return;
+  }
+  alert("✅ " + (res.updated || ids.length) + " password direset.");
+  loadAdminUsers();
+}
+
+/* ===== Sheet questions list + GitHub import ===== */
+async function loadSheetQuestionList() {
+  const box = $("sheetQuestionList");
+  if (!box) return;
+  const us = getCSelect("uploadSubjectSelect");
+  const subject = us ? us.getValue() : "";
+  box.innerHTML = "<p class='fine'>Memuat daftar soal di Sheet...</p>";
+  const res = await api("adminListQuestions", { token: adminToken, subject: subject || "" });
+  if (!res.ok) {
+    box.innerHTML = `<p class="fine" style="color:#ef4444">${esc(res.error || "Gagal memuat")}. Deploy Code.gs jika endpoint belum ada.</p>`;
+    return;
+  }
+  const rows = res.questions || [];
+  const bySub = {};
+  rows.forEach(q => {
+    const s = q.subject || "(tanpa mapel)";
+    if (!bySub[s]) bySub[s] = [];
+    bySub[s].push(q);
+  });
+  let html = "";
+  Object.keys(bySub).sort().forEach(s => {
+    const list = bySub[s];
+    const subMeta = (CONFIG.SUBJECTS || []).find(x => x.id === s);
+    const label = subMeta ? `${subMeta.emoji || ""} ${subMeta.name}` : s;
+    html += `<div style="margin-bottom:12px"><b>${esc(label)}</b> <small class="mono">(${esc(s)})</small> — ${list.length} soal
+      <button type="button" class="mini danger" data-del-sub-q="${esc(s)}" style="margin-left:8px">Hapus semua mapel ini</button>
+      <table style="margin-top:6px;width:100%;font-size:0.82rem"><thead><tr><th>#</th><th>Topik</th><th>Pertanyaan</th><th></th></tr></thead><tbody>`;
+    list.slice(0, 80).forEach((q, i) => {
+      html += `<tr><td>${i + 1}</td><td>${esc(q.topic || "")}</td><td>${esc((q.q || "").slice(0, 80))}${(q.q || "").length > 80 ? "…" : ""}</td>
+        <td><button type="button" class="mini danger" data-del-qid="${esc(q.id)}" data-del-qsub="${esc(s)}">🗑️</button></td></tr>`;
+    });
+    if (list.length > 80) html += `<tr><td colspan="4">… ${list.length - 80} soal lagi</td></tr>`;
+    html += `</tbody></table></div>`;
+  });
+  box.innerHTML = html || "<p class='fine'>Belum ada soal di Google Sheet. Upload JSON mapel dulu.</p>";
+  box.querySelectorAll("[data-del-sub-q]").forEach(b => {
+    b.onclick = async () => {
+      if (!confirm("Hapus SEMUA soal mapel " + b.dataset.delSubQ + " di Sheet?")) return;
+      const r = await api("adminDeleteQuestions", { token: adminToken, subject: b.dataset.delSubQ });
+      alert(r.ok ? "Terhapus" : (r.error || "Gagal"));
+      loadSheetQuestionList(); refreshSheetCounts();
+    };
+  });
+  box.querySelectorAll("[data-del-qid]").forEach(b => {
+    b.onclick = async () => {
+      if (!confirm("Hapus soal ini?")) return;
+      const r = await api("adminDeleteQuestions", { token: adminToken, ids: [b.dataset.delQid] });
+      alert(r.ok ? "Terhapus" : (r.error || "Gagal"));
+      loadSheetQuestionList(); refreshSheetCounts();
+    };
+  });
+}
+
+async function importGithubJsonToSheet() {
+  const us = getCSelect("uploadSubjectSelect");
+  const subject = us ? us.getValue() : "";
+  if (!subject) { if ($("uploadMsg")) $("uploadMsg").textContent = "Pilih mapel tujuan dulu"; return; }
+  const sub = (CONFIG.SUBJECTS || []).find(s => s.id === subject);
+  if (!sub || !sub.file) { if ($("uploadMsg")) $("uploadMsg").textContent = "Mapel ini tidak punya file JSON di config"; return; }
+  try {
+    if ($("uploadMsg")) $("uploadMsg").textContent = "Mengambil " + sub.file + " ...";
+    showLoading("Mengambil JSON dari GitHub Pages...");
+    const resp = await fetch(sub.file + "?t=" + Date.now());
+    hideLoading();
+    if (!resp.ok) throw new Error("Gagal fetch " + sub.file + " (" + resp.status + ")");
+    const questions = await resp.json();
+    if (!Array.isArray(questions) || !questions.length) throw new Error("JSON kosong / bukan array");
+    showLoading("Mengunggah ke Sheet...");
+    const res = await api("adminUploadQuestions", {
+      token: adminToken,
+      subject,
+      questions,
+      replace: ($("uploadReplace") ? $("uploadReplace").checked : true)
+    });
+    hideLoading();
+    if ($("uploadMsg")) $("uploadMsg").textContent = res.ok
+      ? `✅ ${res.added || questions.length} soal diunggah ke mapel ${subject}`
+      : (res.error || "Gagal");
+    if (res.ok) { refreshSheetCounts(); loadSheetQuestionList(); }
+  } catch (e) {
+    hideLoading();
+    if ($("uploadMsg")) $("uploadMsg").textContent = e.message || String(e);
+  }
+}
+
 
 function wireBulkAddUI() {
   initCollapseToggles();
