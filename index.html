@@ -106,6 +106,7 @@
         <p id="bankCount">0 soal</p>
         <div class="hero-btns">
           <button class="primary" id="btnAll">Mulai Semua Soal</button>
+          <button class="light" id="btnExam" style="display:none">Mode Ujian (Aman)</button>
           <button class="light" id="btnTen">Tantangan 10 Soal</button>
         </div>
       </div>
@@ -333,6 +334,30 @@
           <button id="btnSavePaid" class="primary">Simpan</button>
           <p id="configMsg" class="fine"></p>
         </div>
+        
+        <div class="panel">
+          <h3>Metode Soal (Keamanan vs Kecepatan)</h3>
+          <p class="fine" style="text-align:left">Pilih metode aktif. Berlaku untuk semua siswa setelah disimpan.</p>
+          <label class="radio"><input type="radio" name="qmode" value="client_json"> <b>JSON GitHub</b> — paling cepat, kunci di browser (cocok latihan)</label>
+          <label class="radio"><input type="radio" name="qmode" value="sheet_full"> <b>Sheet + kunci</b> — soal di Google Sheet, kunci tetap ke browser</label>
+          <label class="radio"><input type="radio" name="qmode" value="sheet_secure"> <b>Sheet aman</b> — tanpa kunci di browser, nilai di server (ujian)</label>
+          <label class="radio"><input type="radio" name="qmode" value="hybrid"> <b>Hybrid</b> — latihan cepat; tombol “Mode Ujian” pakai Sheet aman</label>
+          <button id="btnSaveQMode" class="primary" style="margin-top:10px">Simpan Metode</button>
+          <p id="qmodeMsg" class="fine"></p>
+        </div>
+        <div class="panel">
+          <h3>Upload Soal JSON → Google Sheet</h3>
+          <p class="fine" style="text-align:left">Format sama seperti file di folder data/. Default: ganti semua soal mapel tersebut di Sheet.</p>
+          <label>Mapel tujuan</label>
+          <div id="uploadSubjectSelect" class="cselect" data-placeholder="Pilih mapel..."></div>
+          <label style="margin-top:10px;display:block">File JSON</label>
+          <input type="file" id="uploadJsonFile" accept=".json,application/json" style="margin:8px 0;width:100%">
+          <label class="check"><input type="checkbox" id="uploadReplace" checked> Ganti soal mapel ini (bukan append)</label>
+          <button id="btnUploadQuestions" class="primary">Upload ke Sheet</button>
+          <p id="uploadMsg" class="fine"></p>
+          <p id="sheetCounts" class="fine" style="text-align:left"></p>
+        </div>
+
         <div class="panel">
           <h3>Unlock User Manual</h3>
           <div class="admin-field">

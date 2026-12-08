@@ -99,7 +99,7 @@ function ensureSchema_(ss) {
 
 function ensureSheets() {
   const ss = getSS();
-  ['Users', 'Scores', 'HallOfFame', 'Config', 'Classes'].forEach(name => {
+  ['Users', 'Scores', 'HallOfFame', 'Config', 'Classes', 'Questions'].forEach(name => {
     if (!ss.getSheetByName(name)) initSheets_(ss);
   });
   ensureSchema_(ss);
@@ -148,6 +148,11 @@ function normalizeAction_(raw) {
     admindeletescores: 'adminDeleteScores',
     adminupdatescore: 'adminUpdateScore',
     admindeletehall: 'adminDeleteHall',
+    getquestions: 'getQuestions',
+    scoreanswers: 'scoreAnswers',
+    adminuploadquestions: 'adminUploadQuestions',
+    adminsetquestionmode: 'adminSetQuestionMode',
+    admincountquestions: 'adminCountQuestions',
     listclasses: 'listClasses',
     adminlistclasses: 'adminListClasses',
     adminaddclass: 'adminAddClass',
@@ -203,6 +208,11 @@ function handle_(e, method) {
       case 'adminDeleteScores':  return adminDeleteScores_(body);
       case 'adminUpdateScore':   return adminUpdateScore_(body);
       case 'adminDeleteHall':    return adminDeleteHall_(body);
+      case 'getQuestions':         return getQuestions_(body);
+      case 'scoreAnswers':         return scoreAnswers_(body);
+      case 'adminUploadQuestions': return adminUploadQuestions_(body);
+      case 'adminSetQuestionMode': return adminSetQuestionMode_(body);
+      case 'adminCountQuestions':  return adminCountQuestions_(body);
       case 'listClasses':        return listClasses_(body);
       case 'adminListClasses':   return adminListClasses_(body);
       case 'adminAddClass':      return adminAddClass_(body);
@@ -373,6 +383,7 @@ function getConfig_() {
   return jsonOut({
     ok: true,
     paid_subjects: paid,
+    question_mode: getQuestionMode_(),
     payment_info: cfg.payment_info || PROP.getProperty('PAYMENT_INFO') || 'Hubungi admin untuk pembayaran'
   });
 }
@@ -816,4 +827,240 @@ function adminRekap_(body) {
       filter_subject: filterSubject
     }
   });
+}
+
+
+/* ========== QUESTION BANK & MODE ========== */
+/*
+  Modes (Config key: question_mode):
+  - client_json   : soal dari file JSON di GitHub Pages (cepat, kunci di client)
+  - sheet_full    : soal dari Sheet, kunci ikut dikirim, nilai di client
+  - sheet_secure  : soal dari Sheet TANPA kunci, nilai di server (GAS)
+  - hybrid        : Latihan = sheet_full/json; Ujian = sheet_secure
+*/
+
+function ensureQuestionsSheet_(ss) {
+  var sh = ss.getSheetByName('Questions');
+  if (!sh) {
+    sh = ss.insertSheet('Questions');
+    sh.getRange(1, 1, 1, 9).setValues([[
+      'id', 'subject', 'topic', 'q', 'options_json', 'answer', 'explain', 'active', 'updated_at'
+    ]]);
+    sh.getRange(1, 1, 1, 9).setFontWeight('bold');
+  }
+  return sh;
+}
+
+function getQuestionMode_() {
+  var ss = getSS();
+  var sh = ss.getSheetByName('Config');
+  if (!sh) return 'client_json';
+  var data = sh.getDataRange().getValues();
+  for (var i = 1; i < data.length; i++) {
+    if (data[i][0] === 'question_mode') {
+      var m = String(data[i][1] || 'client_json').trim();
+      if (['client_json', 'sheet_full', 'sheet_secure', 'hybrid'].indexOf(m) >= 0) return m;
+      return 'client_json';
+    }
+  }
+  return 'client_json';
+}
+
+function setConfigValue_(key, value) {
+  var ss = getSS();
+  var sh = ss.getSheetByName('Config');
+  var data = sh.getDataRange().getValues();
+  for (var i = 1; i < data.length; i++) {
+    if (data[i][0] === key) {
+      sh.getRange(i + 1, 2, i + 1, 3).setValues([[String(value), nowISO()]]);
+      return;
+    }
+  }
+  sh.appendRow([key, String(value), nowISO()]);
+}
+
+function adminSetQuestionMode_(body) {
+  if (typeof checkAdmin_ === 'function') {
+    if (!checkAdmin_(body.token)) return jsonOut({ ok: false, error: 'Unauthorized' });
+  } else if (typeof requireAdmin_ === 'function') {
+    var deny = requireAdmin_(body);
+    if (deny) return deny;
+  } else {
+    return jsonOut({ ok: false, error: 'Admin auth tidak tersedia' });
+  }
+  var mode = String(body.mode || '').trim();
+  if (['client_json', 'sheet_full', 'sheet_secure', 'hybrid'].indexOf(mode) < 0) {
+    return jsonOut({ ok: false, error: 'Mode tidak valid' });
+  }
+  setConfigValue_('question_mode', mode);
+  return jsonOut({ ok: true, question_mode: mode });
+}
+
+function getQuestions_(body) {
+  var subject = String(body.subject || '').trim();
+  if (!subject) return jsonOut({ ok: false, error: 'subject wajib' });
+  var mode = getQuestionMode_();
+  var wantSecure = !!body.secure || body.exam === true || body.exam === 'true';
+  // hybrid: secure only when exam flag
+  var stripAnswers = (mode === 'sheet_secure') || (mode === 'hybrid' && wantSecure);
+  // client_json should not use this endpoint for normal flow, but if called:
+  if (mode === 'client_json' && !body.forceSheet) {
+    return jsonOut({
+      ok: true,
+      source: 'client_json',
+      question_mode: mode,
+      message: 'Gunakan file JSON lokal',
+      questions: []
+    });
+  }
+
+  var ss = getSS();
+  ensureQuestionsSheet_(ss);
+  var sh = ss.getSheetByName('Questions');
+  var data = sh.getDataRange().getValues();
+  var list = [];
+  for (var i = 1; i < data.length; i++) {
+    if (String(data[i][1]) !== subject) continue;
+    if (data[i][7] === false || data[i][7] === 'FALSE' || data[i][7] === 0) continue;
+    var opts = safeParseJson(data[i][4], []);
+    if (!Array.isArray(opts)) opts = [];
+    var item = {
+      id: data[i][0],
+      topic: String(data[i][2] || ''),
+      q: String(data[i][3] || ''),
+      options: opts
+    };
+    if (!stripAnswers) {
+      item.answer = Number(data[i][5]);
+      if (isNaN(item.answer)) item.answer = 0;
+      item.explain = String(data[i][6] || '');
+    }
+    list.push(item);
+  }
+  return jsonOut({
+    ok: true,
+    source: 'sheet',
+    question_mode: mode,
+    secure: stripAnswers,
+    count: list.length,
+    questions: list
+  });
+}
+
+function scoreAnswers_(body) {
+  // Server-side scoring for sheet_secure / hybrid exam
+  var subject = String(body.subject || '').trim();
+  var answers = body.answers; // [{ id, choice }] choice = index
+  if (!subject || !Array.isArray(answers)) {
+    return jsonOut({ ok: false, error: 'subject & answers wajib' });
+  }
+  var ss = getSS();
+  ensureQuestionsSheet_(ss);
+  var sh = ss.getSheetByName('Questions');
+  var data = sh.getDataRange().getValues();
+  var keyMap = {};
+  for (var i = 1; i < data.length; i++) {
+    if (String(data[i][1]) !== subject) continue;
+    keyMap[String(data[i][0])] = {
+      answer: Number(data[i][5]) || 0,
+      explain: String(data[i][6] || ''),
+      q: String(data[i][3] || ''),
+      options: safeParseJson(data[i][4], []),
+      topic: String(data[i][2] || '')
+    };
+  }
+  var details = [];
+  var correct = 0;
+  for (var j = 0; j < answers.length; j++) {
+    var a = answers[j];
+    var meta = keyMap[String(a.id)];
+    if (!meta) {
+      details.push({ id: a.id, ok: false, missing: true });
+      continue;
+    }
+    var ok = Number(a.choice) === meta.answer;
+    if (ok) correct++;
+    details.push({
+      id: a.id,
+      ok: ok,
+      choice: Number(a.choice),
+      answer: meta.answer,
+      explain: meta.explain,
+      q: meta.q,
+      options: meta.options,
+      topic: meta.topic
+    });
+  }
+  var total = answers.length;
+  var score = total ? Math.round(correct / total * 100) : 0;
+  return jsonOut({
+    ok: true,
+    score: score,
+    correct: correct,
+    total: total,
+    details: details
+  });
+}
+
+function adminUploadQuestions_(body) {
+  if (typeof checkAdmin_ === 'function') {
+    if (!checkAdmin_(body.token)) return jsonOut({ ok: false, error: 'Unauthorized' });
+  } else if (typeof requireAdmin_ === 'function') {
+    var deny = requireAdmin_(body);
+    if (deny) return deny;
+  } else {
+    return jsonOut({ ok: false, error: 'Admin auth tidak tersedia' });
+  }
+  var subject = String(body.subject || '').trim();
+  var questions = body.questions;
+  var replace = body.replace !== false; // default replace subject
+  if (!subject) return jsonOut({ ok: false, error: 'subject wajib' });
+  if (!Array.isArray(questions) || !questions.length) {
+    return jsonOut({ ok: false, error: 'questions harus array tidak kosong' });
+  }
+  var ss = getSS();
+  var sh = ensureQuestionsSheet_(ss);
+  if (replace) {
+    var data = sh.getDataRange().getValues();
+    // delete from bottom
+    for (var i = data.length - 1; i >= 1; i--) {
+      if (String(data[i][1]) === subject) sh.deleteRow(i + 1);
+    }
+  }
+  var added = 0;
+  var ts = nowISO();
+  for (var k = 0; k < questions.length; k++) {
+    var q = questions[k];
+    var opts = q.options;
+    if (!Array.isArray(opts)) continue;
+    var id = q.id != null ? String(q.id) : Utilities.getUuid();
+    var topic = String(q.topic || '');
+    var text = String(q.q || q.question || '');
+    var answer = Number(q.answer);
+    if (isNaN(answer)) answer = 0;
+    var explain = String(q.explain || '');
+    sh.appendRow([id, subject, topic, text, JSON.stringify(opts), answer, explain, true, ts]);
+    added++;
+  }
+  return jsonOut({ ok: true, added: added, subject: subject, replace: replace });
+}
+
+function adminCountQuestions_(body) {
+  if (typeof checkAdmin_ === 'function') {
+    if (!checkAdmin_(body.token)) return jsonOut({ ok: false, error: 'Unauthorized' });
+  } else if (typeof requireAdmin_ === 'function') {
+    var deny = requireAdmin_(body);
+    if (deny) return deny;
+  }
+  var ss = getSS();
+  ensureQuestionsSheet_(ss);
+  var sh = ss.getSheetByName('Questions');
+  var data = sh.getDataRange().getValues();
+  var counts = {};
+  for (var i = 1; i < data.length; i++) {
+    var sub = String(data[i][1] || '');
+    if (!sub) continue;
+    counts[sub] = (counts[sub] || 0) + 1;
+  }
+  return jsonOut({ ok: true, counts: counts, question_mode: getQuestionMode_() });
 }

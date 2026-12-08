@@ -3,7 +3,7 @@
 // Contoh: https://script.google.com/macros/s/AKfycb.../exec
 
 const CONFIG = {
-  GAS_URL: "https://script.google.com/macros/s/AKfycbyewEqWG4a_kjnn1LR-sc7KYU4zGGHopxuX3avYlXVWUlSp0ILmGwjL0N0_IWVQC4mUVg/exec",  // <-- GANTI INI setelah deploy
+  GAS_URL: "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec",  // <-- GANTI INI setelah deploy
 
   // Subject yang tersedia
   SUBJECTS: [
@@ -35,4 +35,12 @@ const CONFIG = {
 
   // Versi
   VERSION: "1.0.0-sma"
+,
+
+  // Metode penyimpanan/penyajian soal (bisa diubah admin lewat panel → tersimpan di Sheet Config)
+  // client_json  = file JSON di GitHub Pages (paling cepat, kunci di client)
+  // sheet_full   = Google Sheet, kunci ikut ke browser, nilai di client
+  // sheet_secure = Google Sheet, tanpa kunci di browser, nilai di server
+  // hybrid       = Latihan cepat (json/sheet+kunci); tombol Ujian pakai sheet_secure
+  QUESTION_MODE_DEFAULT: "client_json",
 };

@@ -320,11 +320,169 @@ function enterApp() {
   loadHall();
 }
 
+
+/* ========== Question source modes ========== */
+let questionMode = (typeof CONFIG !== 'undefined' && CONFIG.QUESTION_MODE_DEFAULT) ? CONFIG.QUESTION_MODE_DEFAULT : 'client_json';
+let examModeActive = false; // hybrid: true when user chose Mode Ujian
+let secureBankMeta = []; // for server scoring: [{id, choice}]
+
+async function refreshQuestionModeFromServer() {
+  const res = await api('getConfig');
+  if (res.ok && res.question_mode) questionMode = res.question_mode;
+  else if (CONFIG.QUESTION_MODE_DEFAULT) questionMode = CONFIG.QUESTION_MODE_DEFAULT;
+  updateExamButtonVisibility();
+  return questionMode;
+}
+
+function updateExamButtonVisibility() {
+  const btn = $('btnExam');
+  if (!btn) return;
+  btn.style.display = (questionMode === 'hybrid') ? '' : 'none';
+}
+
+function usesSheetSource(forExam) {
+  if (questionMode === 'sheet_full' || questionMode === 'sheet_secure') return true;
+  if (questionMode === 'hybrid') return !!forExam; // exam -> sheet secure; practice can try sheet first then json
+  return false;
+}
+
+function isSecureScoring(forExam) {
+  if (questionMode === 'sheet_secure') return true;
+  if (questionMode === 'hybrid' && forExam) return true;
+  return false;
+}
+
+async function loadQuestionBank(subjectId, forExam) {
+  examModeActive = !!forExam;
+  secureBankMeta = [];
+  // Prefer sheet when mode requires it
+  if (usesSheetSource(forExam) || questionMode === 'hybrid' || questionMode === 'sheet_full') {
+    const res = await api('getQuestions', {
+      subject: subjectId,
+      exam: !!forExam,
+      secure: isSecureScoring(forExam),
+      forceSheet: questionMode !== 'client_json'
+    });
+    if (res.ok && Array.isArray(res.questions) && res.questions.length) {
+      // Normalize field names
+      const list = res.questions.map(q => ({
+        id: q.id,
+        topic: q.topic || '',
+        q: q.q || q.question || '',
+        options: q.options || [],
+        answer: q.answer,
+        explain: q.explain || ''
+      }));
+      return { list, secure: !!res.secure, source: res.source || 'sheet' };
+    }
+    // hybrid practice fallback to JSON if sheet empty
+    if (questionMode === 'hybrid' && !forExam) {
+      /* fall through to JSON */
+    } else if (questionMode === 'sheet_full' || questionMode === 'sheet_secure') {
+      throw new Error(res.error || 'Soal di Sheet kosong. Upload dulu lewat panel admin.');
+    }
+  }
+  // client_json or hybrid fallback
+  const sub = CONFIG.SUBJECTS.find(s => s.id === subjectId);
+  if (!sub) throw new Error('Mapel tidak ditemukan');
+  const r = await fetch(sub.file);
+  if (!r.ok) throw new Error('Gagal memuat JSON soal');
+  const list = await r.json();
+  return { list, secure: false, source: 'client_json' };
+}
+
+async function finishSecureIfNeeded() {
+  if (!isSecureScoring(examModeActive)) return null;
+  // last[] entries may not have answer; send choices to server
+  const answers = last.map((item, idx) => ({
+    id: item.q.id != null ? item.q.id : idx,
+    choice: item.choice
+  }));
+  const res = await api('scoreAnswers', {
+    subject: currentSubject.id,
+    answers
+  });
+  return res;
+}
+
+async function saveQuestionMode() {
+  const el = document.querySelector('input[name="qmode"]:checked');
+  if (!el) { $('qmodeMsg').textContent = 'Pilih metode dulu'; return; }
+  const res = await api('adminSetQuestionMode', { token: adminToken, mode: el.value });
+  $('qmodeMsg').textContent = res.ok ? 'Metode disimpan: ' + el.value : (res.error || 'Gagal');
+  if (res.ok) {
+    questionMode = el.value;
+    updateExamButtonVisibility();
+  }
+}
+
+function loadQModeRadios() {
+  document.querySelectorAll('input[name="qmode"]').forEach(r => {
+    r.checked = (r.value === questionMode);
+  });
+}
+
+function setupUploadSubjectSelect() {
+  const opts = (CONFIG.SUBJECTS || []).map(s => ({ value: s.id, label: (s.emoji ? s.emoji + ' ' : '') + s.name }));
+  let cs = typeof getCSelect === 'function' ? getCSelect('uploadSubjectSelect') : null;
+  if (cs) cs.setOptions(opts);
+  else if (typeof initCSelect === 'function') initCSelect('uploadSubjectSelect', { options: opts, placeholder: 'Pilih mapel...' });
+}
+
+async function uploadQuestionsToSheet() {
+  const cs = typeof getCSelect === 'function' ? getCSelect('uploadSubjectSelect') : null;
+  const subject = cs ? cs.getValue() : '';
+  const fileInput = $('uploadJsonFile');
+  if (!subject) { $('uploadMsg').textContent = 'Pilih mapel tujuan'; return; }
+  if (!fileInput || !fileInput.files || !fileInput.files[0]) {
+    $('uploadMsg').textContent = 'Pilih file JSON';
+    return;
+  }
+  $('uploadMsg').textContent = 'Membaca file...';
+  try {
+    const text = await fileInput.files[0].text();
+    const questions = JSON.parse(text);
+    if (!Array.isArray(questions)) throw new Error('JSON harus berupa array soal');
+    const replace = $('uploadReplace') ? $('uploadReplace').checked : true;
+    $('uploadMsg').textContent = 'Mengunggah ' + questions.length + ' soal...';
+    const res = await api('adminUploadQuestions', {
+      token: adminToken,
+      subject,
+      questions,
+      replace
+    });
+    if (res.ok) {
+      $('uploadMsg').textContent = 'Berhasil upload ' + res.added + ' soal ke mapel ' + subject;
+      refreshSheetCounts();
+    } else {
+      $('uploadMsg').textContent = res.error || 'Gagal upload';
+    }
+  } catch (e) {
+    $('uploadMsg').textContent = 'Error: ' + e.message;
+  }
+}
+
+async function refreshSheetCounts() {
+  const res = await api('adminCountQuestions', { token: adminToken });
+  const el = $('sheetCounts');
+  if (!el) return;
+  if (!res.ok) { el.textContent = ''; return; }
+  const counts = res.counts || {};
+  const parts = Object.keys(counts).map(k => k + ': ' + counts[k]);
+  el.textContent = parts.length ? ('Isi Sheet → ' + parts.join(' · ')) : 'Sheet Questions masih kosong';
+  if (res.question_mode) {
+    questionMode = res.question_mode;
+    loadQModeRadios();
+  }
+}
+
 async function loadConfig() {
   const res = await api("getConfig");
   if (res.ok) {
     paidSubjects = res.paid_subjects || [];
     paymentInfo = res.payment_info || CONFIG.PAYMENT_INFO_FALLBACK;
+    if (res.question_mode) questionMode = res.question_mode;
+    updateExamButtonVisibility();
   }
 }
 
@@ -355,23 +513,30 @@ async function selectSubject(id) {
   if (!sub) return;
   if (isPaid(id) && !isUnlocked(id)) { showPaidModal(sub); return; }
   currentSubject = sub;
+  examModeActive = false;
   try {
-    const r = await fetch(sub.file);
-    if (!r.ok) throw 0;
-    bank = await r.json();
-    $("subjectTitle").textContent = sub.emoji + " " + sub.name;
-    $("bankCount").textContent = bank.length + " soal";
-    const topics = [...new Set(bank.map(q => q.topic))];
+    showLoading('Memuat soal...');
+    await refreshQuestionModeFromServer();
+    const pack = await loadQuestionBank(id, false);
+    hideLoading();
+    bank = pack.list;
+    bank._secure = pack.secure;
+    bank._source = pack.source;
+    $("subjectTitle").textContent = (sub.emoji ? sub.emoji + " " : "") + sub.name;
+    $("bankCount").textContent = bank.length + " soal · sumber: " + (pack.source || "?");
+    const topics = [...new Set(bank.map(q => q.topic).filter(Boolean))];
     $("topics").innerHTML = topics.map(t => {
       const count = bank.filter(q => q.topic === t).length;
       return `<button class="topic" data-t="${t}"><strong>${t}</strong><small>${count} soal</small></button>`;
-    }).join("");
+    }).join("") || "<p class='muted'>Tidak ada topik — mulai semua soal saja.</p>";
     document.querySelectorAll(".topic").forEach(b => {
       b.onclick = () => start(bank.filter(q => q.topic === b.dataset.t), b.dataset.t);
     });
+    updateExamButtonVisibility();
     page("subjectHome");
   } catch (e) {
-    alert("Gagal memuat soal.");
+    hideLoading();
+    alert(e.message || "Gagal memuat soal.");
   }
 }
 
@@ -495,7 +660,7 @@ function onChoiceTap(i) {
 function revealAnswer(i) {
   clearCountdown();
   const q = set[pos];
-  const ok = i === q.answer;
+  const ok = (typeof q.answer === "number") ? (i === q.answer) : false;
   last.push({ q, choice: i, ok });
 
   document.querySelectorAll(".choice").forEach(b => {
@@ -707,7 +872,7 @@ function showAdmin() {
   $("adminLoginBox").style.display = adminToken ? "none" : "block";
   $("adminDash").style.display = adminToken ? "block" : "none";
   page("admin");
-  if (adminToken) { loadAdminUsers().then(refreshUnlockSelects); loadAdminConfig(); loadAdminClasses(); }
+  if (adminToken) { loadAdminUsers().then(refreshUnlockSelects); loadAdminConfig(); refreshQuestionModeFromServer().then(loadQModeRadios); setupUploadSubjectSelect(); refreshSheetCounts(); loadAdminClasses(); }
 }
 
 async function doAdminLogin() {
@@ -719,7 +884,7 @@ async function doAdminLogin() {
   sessionStorage.setItem("tps_admin_token", adminToken);
   $("adminLoginBox").style.display = "none";
   $("adminDash").style.display = "block";
-  loadAdminUsers().then(refreshUnlockSelects); loadAdminConfig(); loadAdminClasses();
+  loadAdminUsers().then(refreshUnlockSelects); loadAdminConfig(); refreshQuestionModeFromServer().then(loadQModeRadios); setupUploadSubjectSelect(); refreshSheetCounts(); loadAdminClasses();
 }
 
 function adminLogout() {
@@ -1317,6 +1482,24 @@ function init() {
   $("btnDeleteScores") && ($("btnDeleteScores").onclick = bulkDeleteScores);
   $("btnSavePaid").onclick = savePaid;
   $("btnUnlock").onclick = doUnlock;
+  $("btnSaveQMode") && ($("btnSaveQMode").onclick = saveQuestionMode);
+  $("btnUploadQuestions") && ($("btnUploadQuestions").onclick = uploadQuestionsToSheet);
+  $("btnExam") && ($("btnExam").onclick = async () => {
+    if (!currentSubject) return;
+    try {
+      showLoading('Memuat soal ujian (aman)...');
+      const pack = await loadQuestionBank(currentSubject.id, true);
+      hideLoading();
+      bank = pack.list;
+      bank._secure = pack.secure;
+      bank._source = pack.source;
+      $("bankCount").textContent = bank.length + " soal · Mode UJIAN · " + (pack.source || "");
+      start(bank, "Ujian " + currentSubject.name);
+    } catch (e) {
+      hideLoading();
+      alert(e.message || 'Gagal memuat mode ujian');
+    }
+  });
   $("userSearch") && ($("userSearch").oninput = () => loadAdminUsers());
   $("btnAddClass") && ($("btnAddClass").onclick = addClass);
   $("btnRefreshClasses") && ($("btnRefreshClasses").onclick = loadAdminClasses);
@@ -1347,7 +1530,7 @@ function init() {
       if (tab.dataset.tab === "users") loadAdminUsers();
       if (tab.dataset.tab === "classes") loadAdminClasses();
       if (tab.dataset.tab === "rekap") { loadAdminClasses().then(setupRekapFilters); }
-      if (tab.dataset.tab === "config") { loadAdminUsers().then(refreshUnlockSelects); loadAdminConfig(); }
+      if (tab.dataset.tab === "config") { loadAdminUsers().then(refreshUnlockSelects); loadAdminConfig(); refreshQuestionModeFromServer().then(loadQModeRadios); setupUploadSubjectSelect(); refreshSheetCounts(); refreshQuestionModeFromServer().then(loadQModeRadios); setupUploadSubjectSelect(); refreshSheetCounts(); }
     };
   });
 }
