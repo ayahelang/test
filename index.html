@@ -244,47 +244,47 @@
         </div>
         
         <!-- Bulk Add Users (collapsible) -->
-        <div class="collapsible-section" id="bulkAddSection">
+                <div class="collapsible-section" id="bulkAddSection">
           <button type="button" class="collapse-toggle" data-collapse="bulkAddBody" aria-expanded="false">
-            <span>➕ Tambah User Massal (Bulk)</span>
-            <span class="collapse-chevron">▾</span>
+            <span class="collapse-title">➕ Tambah User Massal (Bulk)</span>
+            <span class="collapse-chevron" aria-hidden="true">▾</span>
           </button>
           <div id="bulkAddBody" class="collapse-body" hidden>
-            <div class="panel" style="margin-top:8px">
-              <p class="fine" style="text-align:left;margin-top:0">
+            <div class="collapse-inner">
+              <p class="fine">
                 Tambah banyak user sekaligus. Format kolom: <b>nama</b>, <b>password</b>, <b>kelas</b> (opsional).
                 Password minimal 4 karakter. Nama yang sudah ada akan dilewati.
               </p>
 
-              <div class="admin-actions-row" style="flex-wrap:wrap;gap:8px;margin-bottom:10px">
+              <div class="admin-actions-row wrap">
                 <button type="button" id="btnDlTplCsv" class="light">⬇ Template CSV</button>
                 <button type="button" id="btnDlTplJson" class="light">⬇ Template JSON</button>
                 <button type="button" id="btnFillExample" class="light">Isi contoh teks</button>
               </div>
 
               <div class="admin-field">
-                <label>Upload file (CSV / JSON)</label>
-                <input type="file" id="bulkFile" accept=".csv,.json,text/csv,application/json" style="margin:6px 0;width:100%">
+                <label for="bulkFile">Upload file (CSV / JSON)</label>
+                <input type="file" id="bulkFile" accept=".csv,.json,text/csv,application/json">
               </div>
 
               <div class="admin-field">
-                <label>Atau tempel teks / CSV / JSON di sini</label>
-                <textarea id="bulkText" rows="8" placeholder="nama,password,kelas&#10;Ahmad,pass1234,XII IPA 1&#10;Budi,pass1234,XII IPA 1" style="width:100%;font-family:ui-monospace,monospace;font-size:13px"></textarea>
+                <label for="bulkText">Atau tempel teks / CSV / JSON</label>
+                <textarea id="bulkText" rows="7" placeholder="nama,password,kelas&#10;Ahmad,pass1234,XII IPA 1&#10;Budi,pass1234,XII IPA 1"></textarea>
               </div>
 
               <div class="admin-field">
-                <label>URL Google Sheet (opsional, harus publik / Anyone with link = viewer)</label>
-                <input type="url" id="bulkSheetUrl" placeholder="https://docs.google.com/spreadsheets/d/..../export?format=csv">
-                <p class="fine" style="text-align:left">Tips: File → Bagikan → Anyone with the link → Viewer. Lalu pakai link export CSV, atau tempel ID sheet lalu klik "Ambil dari Sheet".</p>
-                <button type="button" id="btnFetchSheet" class="light" style="margin-top:6px">Ambil dari Google Sheet</button>
+                <label for="bulkSheetUrl">URL Google Sheet (opsional)</label>
+                <input type="url" id="bulkSheetUrl" placeholder="https://docs.google.com/spreadsheets/d/...">
+                <p class="fine tip">Bagikan sheet: Anyone with the link = Viewer, lalu tempel URL dan klik Ambil dari Sheet.</p>
               </div>
 
-              <div class="admin-actions-row" style="margin-top:12px">
+              <div class="admin-actions-row wrap">
+                <button type="button" id="btnFetchSheet" class="light">Ambil dari Google Sheet</button>
                 <button type="button" id="btnBulkPreview" class="light">Preview</button>
                 <button type="button" id="btnBulkAdd" class="primary">Tambah User</button>
               </div>
-              <p id="bulkMsg" class="fine" style="text-align:left"></p>
-              <div id="bulkPreview" class="table-wrap" style="display:none;margin-top:8px">
+              <p id="bulkMsg" class="fine"></p>
+              <div id="bulkPreview" class="table-wrap bulk-preview" hidden>
                 <table id="bulkPreviewTable">
                   <thead><tr><th>#</th><th>Nama</th><th>Password</th><th>Kelas</th></tr></thead>
                   <tbody></tbody>
@@ -293,6 +293,7 @@
             </div>
           </div>
         </div>
+
 
         <div class="table-wrap">
           <table id="usersTable">
@@ -377,81 +378,103 @@
       </div>
 
       <div id="tab-config" class="tab-panel">
-        <div class="collapsible-section">
-          <button type="button" class="collapse-toggle" data-collapse="cfg-materi-berbayar" aria-expanded="false">
-            <span>Materi Berbayar</span>
-            <span class="collapse-chevron">▾</span>
-          </button>
-          <div id="cfg-materi-berbayar" class="collapse-body" hidden>
-            <div class="panel" style="border:0;margin:0;padding-top:8px">
-          <p>Centang mapel yang ingin dijadikan berbayar:</p>
-          <label class="check"><input type="checkbox" id="paid-webdesign" value="webdesign"> Web Design</label>
-          <label class="check"><input type="checkbox" id="paid-smm" value="smm"> SMM</label>
-          <label class="check"><input type="checkbox" id="paid-informatika" value="informatika"> Informatika</label>
-          <button id="btnSavePaid" class="primary">Simpan</button>
-          <p id="configMsg" class="fine"></p>
-        </div>
-          </div>
-        </div>
-        
-        <div class="collapsible-section">
-          <button type="button" class="collapse-toggle" data-collapse="cfg-metode-soal-keamanan-vs-kecepatan" aria-expanded="false">
-            <span>Metode Soal (Keamanan vs Kecepatan)</span>
-            <span class="collapse-chevron">▾</span>
-          </button>
-          <div id="cfg-metode-soal-keamanan-vs-kecepatan" class="collapse-body" hidden>
-            <div class="panel" style="border:0;margin:0;padding-top:8px">
-          <p class="fine" style="text-align:left">Pilih metode aktif. Berlaku untuk semua siswa setelah disimpan.</p>
-          <label class="radio"><input type="radio" name="qmode" value="client_json"> <b>JSON GitHub</b> — paling cepat, kunci di browser (cocok latihan)</label>
-          <label class="radio"><input type="radio" name="qmode" value="sheet_full"> <b>Sheet + kunci</b> — soal di Google Sheet, kunci tetap ke browser</label>
-          <label class="radio"><input type="radio" name="qmode" value="sheet_secure"> <b>Sheet aman</b> — tanpa kunci di browser, nilai di server (ujian)</label>
-          <label class="radio"><input type="radio" name="qmode" value="hybrid"> <b>Hybrid</b> — latihan cepat; tombol “Mode Ujian” pakai Sheet aman</label>
-          <button id="btnSaveQMode" class="primary" style="margin-top:10px">Simpan Metode</button>
-          <p id="qmodeMsg" class="fine"></p>
-        </div>
-          </div>
-        </div>
-        <div class="collapsible-section">
-          <button type="button" class="collapse-toggle" data-collapse="cfg-upload-soal-json-google-sheet" aria-expanded="false">
-            <span>Upload Soal JSON → Google Sheet</span>
-            <span class="collapse-chevron">▾</span>
-          </button>
-          <div id="cfg-upload-soal-json-google-sheet" class="collapse-body" hidden>
-            <div class="panel" style="border:0;margin:0;padding-top:8px">
-          <p class="fine" style="text-align:left">Format sama seperti file di folder data/. Default: ganti semua soal mapel tersebut di Sheet.</p>
-          <label>Mapel tujuan</label>
-          <div id="uploadSubjectSelect" class="cselect" data-placeholder="Pilih mapel..."></div>
-          </div>
-        </div>
-          <label style="margin-top:10px;display:block">File JSON</label>
-          <input type="file" id="uploadJsonFile" accept=".json,application/json" style="margin:8px 0;width:100%">
-          <label class="check"><input type="checkbox" id="uploadReplace" checked> Ganti soal mapel ini (bukan append)</label>
-          <button id="btnUploadQuestions" class="primary">Upload ke Sheet</button>
-          <p id="uploadMsg" class="fine"></p>
-          <p id="sheetCounts" class="fine" style="text-align:left"></p>
-        </div>
+        <div class="config-stack">
 
-        <div class="collapsible-section">
-          <button type="button" class="collapse-toggle" data-collapse="cfg-unlock-user-manual" aria-expanded="false">
-            <span>Unlock User Manual</span>
-            <span class="collapse-chevron">▾</span>
-          </button>
-          <div id="cfg-unlock-user-manual" class="collapse-body" hidden>
-            <div class="panel" style="border:0;margin:0;padding-top:8px">
-          <div class="admin-field">
-            <label>Cari nama user</label>
-            <div id="unlockUserSelect" class="cselect" data-placeholder="Pilih user..."></div>
+          <div class="collapsible-section">
+            <button type="button" class="collapse-toggle" data-collapse="cfg-paid" aria-expanded="false">
+              <span class="collapse-title">💳 Materi Berbayar</span>
+              <span class="collapse-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div id="cfg-paid" class="collapse-body" hidden>
+              <div class="collapse-inner">
+                <p class="fine">Centang mapel yang ingin dijadikan berbayar:</p>
+                <div class="check-list">
+                  <label class="check"><input type="checkbox" id="paid-webdesign" value="webdesign"> Web Design</label>
+                  <label class="check"><input type="checkbox" id="paid-smm" value="smm"> SMM</label>
+                  <label class="check"><input type="checkbox" id="paid-informatika" value="informatika"> Informatika</label>
+                </div>
+                <div class="admin-actions-row">
+                  <button id="btnSavePaid" class="primary">Simpan</button>
+                </div>
+                <p id="configMsg" class="fine"></p>
+              </div>
+            </div>
           </div>
-        </div>
+
+          <div class="collapsible-section">
+            <button type="button" class="collapse-toggle" data-collapse="cfg-qmode" aria-expanded="false">
+              <span class="collapse-title">⚙️ Metode Soal (Keamanan vs Kecepatan)</span>
+              <span class="collapse-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div id="cfg-qmode" class="collapse-body" hidden>
+              <div class="collapse-inner">
+                <p class="fine">Pilih metode aktif. Berlaku untuk semua siswa setelah disimpan.</p>
+                <div class="radio-list">
+                  <label class="radio"><input type="radio" name="qmode" value="client_json"> <b>JSON GitHub</b> — paling cepat, kunci di browser (cocok latihan)</label>
+                  <label class="radio"><input type="radio" name="qmode" value="sheet_full"> <b>Sheet + kunci</b> — soal di Google Sheet, kunci tetap ke browser</label>
+                  <label class="radio"><input type="radio" name="qmode" value="sheet_secure"> <b>Sheet aman</b> — tanpa kunci di browser, nilai di server (ujian)</label>
+                  <label class="radio"><input type="radio" name="qmode" value="hybrid"> <b>Hybrid</b> — latihan cepat; tombol “Mode Ujian” pakai Sheet aman</label>
+                </div>
+                <div class="admin-actions-row">
+                  <button id="btnSaveQMode" class="primary">Simpan Metode</button>
+                </div>
+                <p id="qmodeMsg" class="fine"></p>
+              </div>
+            </div>
           </div>
-          <div class="admin-field">
-            <label>Mapel</label>
-            <div id="unlockSubjectSelect" class="cselect" data-placeholder="Pilih mapel..."></div>
+
+          <div class="collapsible-section">
+            <button type="button" class="collapse-toggle" data-collapse="cfg-upload" aria-expanded="false">
+              <span class="collapse-title">📤 Upload Soal JSON → Google Sheet</span>
+              <span class="collapse-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div id="cfg-upload" class="collapse-body" hidden>
+              <div class="collapse-inner">
+                <p class="fine">Format sama seperti file di folder data/. Default: ganti semua soal mapel tersebut di Sheet.</p>
+                <div class="admin-field">
+                  <label>Mapel tujuan</label>
+                  <div id="uploadSubjectSelect" class="cselect" data-placeholder="Pilih mapel..."></div>
+                </div>
+                <div class="admin-field">
+                  <label>File JSON</label>
+                  <input type="file" id="uploadJsonFile" accept=".json,application/json">
+                </div>
+                <label class="check"><input type="checkbox" id="uploadReplace" checked> Ganti soal mapel ini (bukan append)</label>
+                <div class="admin-actions-row">
+                  <button id="btnUploadQuestions" class="primary">Upload ke Sheet</button>
+                </div>
+                <p id="uploadMsg" class="fine"></p>
+                <p id="sheetCounts" class="fine"></p>
+              </div>
+            </div>
           </div>
-          <button id="btnUnlock" class="primary">Unlock</button>
-          <p id="unlockMsg" class="fine"></p>
+
+          <div class="collapsible-section">
+            <button type="button" class="collapse-toggle" data-collapse="cfg-unlock" aria-expanded="false">
+              <span class="collapse-title">🔓 Unlock User Manual</span>
+              <span class="collapse-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div id="cfg-unlock" class="collapse-body" hidden>
+              <div class="collapse-inner">
+                <div class="admin-field">
+                  <label>Cari nama user</label>
+                  <div id="unlockUserSelect" class="cselect" data-placeholder="Pilih user..."></div>
+                </div>
+                <div class="admin-field">
+                  <label>Mapel</label>
+                  <div id="unlockSubjectSelect" class="cselect" data-placeholder="Pilih mapel..."></div>
+                </div>
+                <div class="admin-actions-row">
+                  <button id="btnUnlock" class="primary">Unlock</button>
+                </div>
+                <p id="unlockMsg" class="fine"></p>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
+
     </div>
   </section>
 

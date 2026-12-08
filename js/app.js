@@ -1671,14 +1671,14 @@ function showBulkPreview(users) {
   const tbody = $("bulkPreviewTable") && $("bulkPreviewTable").querySelector("tbody");
   if (!box || !tbody) return;
   if (!users.length) {
-    box.style.display = "none";
+    box.setAttribute("hidden", "");
     tbody.innerHTML = "";
     return;
   }
   tbody.innerHTML = users.slice(0, 100).map((u, i) =>
     `<tr><td>${i + 1}</td><td>${esc(u.name)}</td><td>${esc(u.password)}</td><td>${esc(u.class_name || "")}</td></tr>`
   ).join("") + (users.length > 100 ? `<tr><td colspan="4">… dan ${users.length - 100} baris lagi</td></tr>` : "");
-  box.style.display = "block";
+  box.removeAttribute("hidden");
 }
 
 async function readBulkFile(file) {
