@@ -19,7 +19,7 @@ Aplikasi latihan soal multi mata pelajaran untuk siswa **SMA**.
 - Multi-user: daftar dengan nama + password
 - Skor & riwayat di **Google Sheet** via **Apps Script**
 - **Hall of Fame** — nama, skor, benar/total soal, tanggal & jam
-- **Admin panel** — kelola user, kelas, skor, rekap, config
+- **Admin panel** (Users/Scores: shift-klik multi-select + sort header) — kelola user, kelas, skor, rekap, config
 - **Tambah user massal (bulk)** — CSV / JSON / text / Google Sheet + template unduhan
 - Collapsible UI (fitur dibuka saat diklik, hemat ruang)
 - Share link ke WhatsApp

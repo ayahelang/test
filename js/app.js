@@ -41,24 +41,24 @@ const $ = id => document.getElementById(id);
 const tableSortState = {};
 function bindShiftCheckboxes(tableId) {
   const tbody = document.querySelector("#" + tableId + " tbody");
-  if (!tbody || tbody._shiftBound) return;
+  if (!tbody) return;
+  // allow re-bind after full table rebuild if needed, but keep one listener
+  if (tbody._shiftBound) return;
   tbody._shiftBound = true;
-  let lastIdx = null;
+  tbody._lastCheckIdx = null;
   tbody.addEventListener("click", (e) => {
-    const cb = e.target.closest(".row-check");
+    const cb = e.target.closest("input.row-check");
     if (!cb) return;
-    const boxes = [...tbody.querySelectorAll(".row-check")];
+    const boxes = [...tbody.querySelectorAll("input.row-check")];
     const idx = boxes.indexOf(cb);
     if (idx < 0) return;
-    if (e.shiftKey && lastIdx != null) {
-      const [a, b] = idx > lastIdx ? [lastIdx, idx] : [idx, lastIdx];
+    if (e.shiftKey && tbody._lastCheckIdx != null) {
+      const [a, b] = idx > tbody._lastCheckIdx ? [tbody._lastCheckIdx, idx] : [idx, tbody._lastCheckIdx];
       const state = cb.checked;
       for (let i = a; i <= b; i++) boxes[i].checked = state;
-      // trigger sync
-      const ev = new Event("change", { bubbles: true });
-      boxes[a].dispatchEvent(ev);
+      boxes[Math.min(a, b)].dispatchEvent(new Event("change", { bubbles: true }));
     }
-    lastIdx = idx;
+    tbody._lastCheckIdx = idx;
   });
 }
 
@@ -1390,6 +1390,7 @@ function renderAdminUsersRows(allUsers, q) {
     </tr>`;
   }).join("") || `<tr><td colspan="7">Belum ada user</td></tr>`;
   wireRowChecks("usersTable", "btnDeleteUsers", "checkAllUsers");
+  bindShiftCheckboxes("usersTable");
   // re-bind row action buttons by reusing loadAdminUsers handlers via event delegation once
   bindUserRowActions(tbody);
 }
@@ -1574,6 +1575,7 @@ function renderAdminScoresRows(rows) {
     </tr>`;
   }).join("") || `<tr><td colspan="8">Belum ada data</td></tr>`;
   wireRowChecks("scoresTable", "btnDeleteScores", "checkAllScores");
+  bindShiftCheckboxes("scoresTable");
   tbody.querySelectorAll("[data-editscore]").forEach(b => {
     b.onclick = async () => {
       const score = prompt("Skor baru (0–100):", b.dataset.score);
