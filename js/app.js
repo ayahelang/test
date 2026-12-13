@@ -85,46 +85,102 @@ function bindShiftCheckboxes(tableId) {
   tbody.dataset.shiftBound = "1";
 }
 
-function sortRowsGeneric(rows, key, dir) {
-  const d = dir === "asc" ? 1 : -1;
+function sortValueForKey(row, key) {
+  if (key === "score" || key === "time_sec") return Number(row[key]) || 0;
+  if (key === "ratio") return (Number(row.total) || 0) ? (Number(row.correct) || 0) / (Number(row.total) || 1) : 0;
+  if (key === "created_at" || key === "last_login") return row[key] ? new Date(row[key]).getTime() : 0;
+  if (key === "unlocked") return (row.unlocked_paid && row.unlocked_paid.length) || 0;
+  return String(row[key] || row.class_name || "").toLowerCase();
+}
+
+/** Single or multi-key sort. keys = [{key, dir}, ...] */
+function sortRowsGeneric(rows, keyOrKeys, dir) {
+  let keys;
+  if (Array.isArray(keyOrKeys)) keys = keyOrKeys.filter(k => k && k.key);
+  else if (keyOrKeys) keys = [{ key: keyOrKeys, dir: dir || "asc" }];
+  else keys = [];
+  if (!keys.length) return (rows || []).slice();
   return (rows || []).slice().sort((a, b) => {
-    let va, vb;
-    if (key === "score" || key === "time_sec") {
-      va = Number(a[key]) || 0; vb = Number(b[key]) || 0;
-    } else if (key === "ratio") {
-      va = (Number(a.total)||0) ? (Number(a.correct)||0)/(Number(a.total)||1) : 0;
-      vb = (Number(b.total)||0) ? (Number(b.correct)||0)/(Number(b.total)||1) : 0;
-    } else if (key === "created_at" || key === "last_login") {
-      va = a[key] ? new Date(a[key]).getTime() : 0;
-      vb = b[key] ? new Date(b[key]).getTime() : 0;
-    } else if (key === "unlocked") {
-      va = (a.unlocked_paid && a.unlocked_paid.length) || 0;
-      vb = (b.unlocked_paid && b.unlocked_paid.length) || 0;
-    } else {
-      va = String(a[key] || a.class_name || "").toLowerCase();
-      vb = String(b[key] || b.class_name || "").toLowerCase();
+    for (const { key, dir: d0 } of keys) {
+      const d = d0 === "asc" ? 1 : -1;
+      const va = sortValueForKey(a, key);
+      const vb = sortValueForKey(b, key);
+      if (va < vb) return -1 * d;
+      if (va > vb) return 1 * d;
     }
-    if (va < vb) return -1 * d;
-    if (va > vb) return 1 * d;
     return 0;
   });
 }
 
+function defaultSortDir(key) {
+  return (key === "name" || key === "subject" || key === "class_name" || key === "mode") ? "asc" : "desc";
+}
+
+function applySortHeaderUI(table, st) {
+  table.querySelectorAll("th.sortable").forEach(h => {
+    h.classList.remove("asc", "desc", "sort-primary", "sort-secondary");
+    const ind = h.querySelector(".sort-ind");
+    if (ind) ind.textContent = "";
+  });
+  if (st.key) {
+    const th1 = table.querySelector('th.sortable[data-sort="' + st.key + '"]');
+    if (th1) {
+      th1.classList.add(st.dir, "sort-primary");
+      const ind = th1.querySelector(".sort-ind");
+      if (ind) ind.textContent = st.dir === "asc" ? " ▲" : " ▼";
+    }
+  }
+  if (st.key2 && st.key2 !== st.key) {
+    const th2 = table.querySelector('th.sortable[data-sort="' + st.key2 + '"]');
+    if (th2) {
+      th2.classList.add(st.dir2 || "asc", "sort-secondary");
+      const ind = th2.querySelector(".sort-ind");
+      if (ind) ind.textContent = (st.dir2 === "asc" ? " ▲" : " ▼") + "₂";
+    }
+  }
+}
+
+/**
+ * Sort header: click = primary key; Ctrl/Cmd+click = secondary key.
+ * onSort(keysArray) where keysArray = [{key,dir}, ...]
+ * Backward-compatible: also calls onSort(primaryKey, primaryDir) if arity allows.
+ */
 function bindTableSort(tableId, onSort) {
   const table = $(tableId);
   if (!table || table._sortBound) return;
   table._sortBound = true;
   table.querySelectorAll("th.sortable").forEach(th => {
-    th.addEventListener("click", () => {
+    th.title = (th.title || th.textContent.trim()) + " — klik: sort utama · Ctrl+klik: sort kedua";
+    th.addEventListener("click", (e) => {
       const key = th.dataset.sort;
       if (!key) return;
-      const st = tableSortState[tableId] || { key: "", dir: "asc" };
-      if (st.key === key) st.dir = st.dir === "asc" ? "desc" : "asc";
-      else { st.key = key; st.dir = (key === "name" || key === "subject" || key === "class_name") ? "asc" : "desc"; }
+      const st = tableSortState[tableId] || { key: "", dir: "asc", key2: "", dir2: "asc" };
+      const multi = !!(e.ctrlKey || e.metaKey);
+
+      if (multi && st.key && key !== st.key) {
+        // Secondary key
+        if (st.key2 === key) st.dir2 = st.dir2 === "asc" ? "desc" : "asc";
+        else { st.key2 = key; st.dir2 = defaultSortDir(key); }
+      } else if (multi && key === st.key) {
+        // Ctrl on primary → just toggle primary
+        st.dir = st.dir === "asc" ? "desc" : "asc";
+      } else {
+        // Primary key (reset secondary)
+        if (st.key === key) st.dir = st.dir === "asc" ? "desc" : "asc";
+        else { st.key = key; st.dir = defaultSortDir(key); }
+        st.key2 = "";
+        st.dir2 = "asc";
+      }
       tableSortState[tableId] = st;
-      table.querySelectorAll("th.sortable").forEach(h => h.classList.remove("asc","desc"));
-      th.classList.add(st.dir);
-      onSort(st.key, st.dir);
+      applySortHeaderUI(table, st);
+
+      const keys = [];
+      if (st.key) keys.push({ key: st.key, dir: st.dir });
+      if (st.key2 && st.key2 !== st.key) keys.push({ key: st.key2, dir: st.dir2 || "asc" });
+      if (typeof onSort === "function") {
+        if (onSort.length >= 2) onSort(st.key, st.dir, keys);
+        else onSort(keys);
+      }
     });
   });
 }
@@ -1501,9 +1557,9 @@ async function loadAdminUsers() {
   }).join("") || `<tr><td colspan="7">Belum ada user</td></tr>`;
 
   wireRowChecks("usersTable", "btnDeleteUsers", "checkAllUsers");
-  bindTableSort("usersTable", (key, dir) => {
-    adminUsersCache = sortRowsGeneric(window.__adminUsersCache || adminUsersCache, key, dir);
-    // re-render by triggering filter
+  bindTableSort("usersTable", (key, dir, keys) => {
+    const k = keys && keys.length ? keys : [{ key, dir }];
+    adminUsersCache = sortRowsGeneric(window.__adminUsersCache || adminUsersCache, k);
     const q = ($("userSearch") && $("userSearch").value) || "";
     renderAdminUsersRows(adminUsersCache, q);
   });
@@ -1647,8 +1703,9 @@ async function loadAdminScores() {
   window.__adminScoresCache = (res.scores || []).slice(0, 300);
   if (msg) msg.textContent = window.__adminScoresCache.length + " skor";
   renderAdminScoresRows(window.__adminScoresCache);
-  bindTableSort("scoresTable", (key, dir) => {
-    window.__adminScoresCache = sortRowsGeneric(window.__adminScoresCache, key, dir);
+  bindTableSort("scoresTable", (key, dir, keys) => {
+    const k = keys && keys.length ? keys : [{ key, dir }];
+    window.__adminScoresCache = sortRowsGeneric(window.__adminScoresCache, k);
     renderAdminScoresRows(window.__adminScoresCache);
   });
 }
@@ -1783,8 +1840,9 @@ async function loadRekap() {
     renderRekapRows(rekapRowsCache);
   }
   $('rekapMsg').textContent = `${rekapRowsCache.length} baris ditampilkan`;
-  bindTableSort('rekapTable', (key, dir) => {
-    rekapRowsCache = sortRowsGeneric(rekapRowsCache, key, dir);
+  bindTableSort('rekapTable', (key, dir, keys) => {
+    const k = keys && keys.length ? keys : [{ key, dir }];
+    rekapRowsCache = sortRowsGeneric(rekapRowsCache, k);
     renderRekapRows(rekapRowsCache);
   });
 }

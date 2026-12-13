@@ -1418,3 +1418,9 @@ footer {
 }
 
 .subj-plays{display:block;margin-top:8px;font-size:12px;font-weight:800;color:#a5b4fc;}
+
+
+/* Multi-key column sort indicators */
+.admin-table th.sortable.sort-primary { color: #176b55; }
+.admin-table th.sortable.sort-secondary { color: #1d4ed8; }
+.admin-table th.sortable .sort-ind { font-size: 11px; opacity: 0.85; }
