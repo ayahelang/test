@@ -1396,3 +1396,24 @@ footer {
   .float-mode { left: 8px !important; bottom: 64px; }
   .mode-main { padding: 9px 12px; font-size: 13px; }
 }
+
+/* Admin table polish */
+.admin-table { table-layout: auto; }
+.admin-table th.th-check, .admin-table td.td-check { width: 40px; text-align: center; }
+.admin-table th.sortable { cursor: pointer; user-select: none; white-space: nowrap; }
+.admin-table th.sortable:hover { filter: brightness(1.15); }
+.admin-table th.sortable .sort-ind { display: inline-block; min-width: 1em; opacity: 0.5; font-size: 11px; }
+.admin-table th.sortable.asc .sort-ind::after { content: " ▲"; opacity: 1; }
+.admin-table th.sortable.desc .sort-ind::after { content: " ▼"; opacity: 1; }
+.classes-table .col-kelas { min-width: 110px; white-space: nowrap; font-weight: 800; }
+.classes-table .col-count { width: 70px; text-align: center; }
+.classes-table .col-aksi { min-width: 120px; white-space: nowrap; }
+.classes-table .col-members { width: 100%; }
+.member-list { max-height: 72px; overflow: hidden; transition: max-height .25s ease; }
+.member-list.open { max-height: 320px; overflow: auto; }
+.member-toggle {
+  display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 800;
+  color: var(--accent, #818cf8); cursor: pointer; background: none; border: none; padding: 0;
+}
+
+.subj-plays{display:block;margin-top:8px;font-size:12px;font-weight:800;color:#a5b4fc;}

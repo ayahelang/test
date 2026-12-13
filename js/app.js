@@ -37,6 +37,94 @@ let visitStats = { today: 0, total: 0 };
 
 const $ = id => document.getElementById(id);
 
+/* ===== Admin table helpers: sort + shift-click ===== */
+const tableSortState = {};
+function bindShiftCheckboxes(tableId) {
+  const tbody = document.querySelector("#" + tableId + " tbody");
+  if (!tbody || tbody._shiftBound) return;
+  tbody._shiftBound = true;
+  let lastIdx = null;
+  tbody.addEventListener("click", (e) => {
+    const cb = e.target.closest(".row-check");
+    if (!cb) return;
+    const boxes = [...tbody.querySelectorAll(".row-check")];
+    const idx = boxes.indexOf(cb);
+    if (idx < 0) return;
+    if (e.shiftKey && lastIdx != null) {
+      const [a, b] = idx > lastIdx ? [lastIdx, idx] : [idx, lastIdx];
+      const state = cb.checked;
+      for (let i = a; i <= b; i++) boxes[i].checked = state;
+      // trigger sync
+      const ev = new Event("change", { bubbles: true });
+      boxes[a].dispatchEvent(ev);
+    }
+    lastIdx = idx;
+  });
+}
+
+function sortRowsGeneric(rows, key, dir) {
+  const d = dir === "asc" ? 1 : -1;
+  return (rows || []).slice().sort((a, b) => {
+    let va, vb;
+    if (key === "score" || key === "time_sec") {
+      va = Number(a[key]) || 0; vb = Number(b[key]) || 0;
+    } else if (key === "ratio") {
+      va = (Number(a.total)||0) ? (Number(a.correct)||0)/(Number(a.total)||1) : 0;
+      vb = (Number(b.total)||0) ? (Number(b.correct)||0)/(Number(b.total)||1) : 0;
+    } else if (key === "created_at" || key === "last_login") {
+      va = a[key] ? new Date(a[key]).getTime() : 0;
+      vb = b[key] ? new Date(b[key]).getTime() : 0;
+    } else if (key === "unlocked") {
+      va = (a.unlocked_paid && a.unlocked_paid.length) || 0;
+      vb = (b.unlocked_paid && b.unlocked_paid.length) || 0;
+    } else {
+      va = String(a[key] || a.class_name || "").toLowerCase();
+      vb = String(b[key] || b.class_name || "").toLowerCase();
+    }
+    if (va < vb) return -1 * d;
+    if (va > vb) return 1 * d;
+    return 0;
+  });
+}
+
+function bindTableSort(tableId, onSort) {
+  const table = $(tableId);
+  if (!table || table._sortBound) return;
+  table._sortBound = true;
+  table.querySelectorAll("th.sortable").forEach(th => {
+    th.addEventListener("click", () => {
+      const key = th.dataset.sort;
+      if (!key) return;
+      const st = tableSortState[tableId] || { key: "", dir: "asc" };
+      if (st.key === key) st.dir = st.dir === "asc" ? "desc" : "asc";
+      else { st.key = key; st.dir = (key === "name" || key === "subject" || key === "class_name") ? "asc" : "desc"; }
+      tableSortState[tableId] = st;
+      table.querySelectorAll("th.sortable").forEach(h => h.classList.remove("asc","desc"));
+      th.classList.add(st.dir);
+      onSort(st.key, st.dir);
+    });
+  });
+}
+
+function toCamelCaseName(s) {
+  return String(s || "").trim().split(/\s+/).filter(Boolean).map(w => {
+    const low = w.toLowerCase();
+    return low.charAt(0).toUpperCase() + low.slice(1);
+  }).join(" ");
+}
+
+function fmtDateTimeFull(iso) {
+  if (!iso) return "—";
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return "—";
+  return d.toLocaleString("id-ID", {
+    day: "2-digit", month: "numeric", year: "numeric",
+    hour: "2-digit", minute: "2-digit", second: "2-digit"
+  });
+}
+
+
+
 async function api(action, body = {}) {
   if (!CONFIG.GAS_URL || CONFIG.GAS_URL.includes("YOUR_DEPLOYMENT")) {
     return { ok: false, offline: true, error: "Layanan sementara belum siap. Coba lagi nanti." };
@@ -609,16 +697,25 @@ function renderSubjects() {
     let badge = "";
     if (classBlocked) badge = '<span class="lock-badge">🚫 Tidak untuk kelas ini</span>';
     else if (paidLocked) badge = '<span class="lock-badge">🔒 Berbayar</span>';
+    const plays = (window.__subjectPlays && window.__subjectPlays[s.id]) ? window.__subjectPlays[s.id] : 0;
     return `<button class="subject-card ${locked ? "locked" : ""}" data-id="${s.id}">
       <span class="emoji">${s.emoji}</span>
       <strong>${s.name}</strong>
       <small>${s.desc}</small>
       ${badge}
+      <span class="subj-plays">🔥 ${plays}x dimainkan</span>
     </button>`;
   }).join("");
   box.querySelectorAll(".subject-card").forEach(btn => {
     btn.onclick = () => selectSubject(btn.dataset.id);
   });
+}
+
+async function loadSubjectPlays() {
+  try {
+    const res = await api("getSubjectStats", {});
+    if (res && res.ok && res.plays) window.__subjectPlays = res.plays;
+  } catch (e) {}
 }
 
 async function selectSubject(id) {
@@ -801,6 +898,7 @@ async function recordVisitOnce() {
     const res = await api("recordVisit", { page: "home", app: "sma" });
     if (res && res.ok) {
       visitStats.today = Number(res.today) || 0;
+      visitStats.yesterday = Number(res.yesterday) || 0;
       visitStats.total = Number(res.total) || 0;
       updateVisitsLabel();
     }
@@ -811,6 +909,7 @@ async function refreshVisitStats() {
     const res = await api("getVisitStats", {});
     if (res && res.ok) {
       visitStats.today = Number(res.today) || 0;
+      visitStats.yesterday = Number(res.yesterday) || 0;
       visitStats.total = Number(res.total) || 0;
       updateVisitsLabel();
     }
@@ -819,8 +918,11 @@ async function refreshVisitStats() {
 function updateVisitsLabel() {
   const lab = $("visitsLabel");
   if (!lab) return;
-  if (!visitStats.total && !visitStats.today) { lab.textContent = "Kunjungan …"; return; }
-  lab.textContent = "Hari ini " + visitStats.today + " · Total " + visitStats.total;
+  if (!visitStats.total && !visitStats.today && !visitStats.yesterday) {
+    lab.textContent = "Kunjungan …";
+    return;
+  }
+  lab.textContent = "Total " + (visitStats.total||0) + " · Hari ini " + (visitStats.today||0) + " · Kemarin " + (visitStats.yesterday||0);
 }
 function clampFloatEl(el) {
   if (!el) return;
@@ -1262,6 +1364,70 @@ function wireRowChecks(tableId, btnId, checkAllId) {
   syncBulkBtn(tableId, btnId, checkAllId);
 }
 
+
+function renderAdminUsersRows(allUsers, q) {
+  const tbody = $("usersTable").querySelector("tbody");
+  if (!tbody) return;
+  q = (q || "").toLowerCase();
+  const users = (allUsers || []).filter(u => !q || (u.name || "").toLowerCase().includes(q));
+  tbody.innerHTML = users.map(u => {
+    const created = u.created_at ? new Date(u.created_at).toLocaleDateString("id-ID") : "-";
+    const last = u.last_login ? fmtDateTimeFull(u.last_login) : "-";
+    const kelas = u.class_name || "—";
+    return `<tr data-uid="${esc(u.id)}">
+      <td class="td-check"><input type="checkbox" class="row-check" value="${esc(u.id)}"></td>
+      <td><b>${esc(u.name)}</b><br><small class="mono">${esc((u.id || "").slice(0, 8))}…</small></td>
+      <td>${esc(kelas)}</td>
+      <td>${created}</td>
+      <td>${last}</td>
+      <td>${esc(unlockedText(u))}</td>
+      <td class="aksi-cell">
+        <button class="mini" data-unlock="${esc(u.id)}" title="Unlock mapel">🔓</button>
+        <button class="mini" data-rename="${esc(u.id)}" data-name="${esc(u.name)}" title="Ubah nama">✏️</button>
+        <button class="mini" data-resetpw="${esc(u.id)}" data-name="${esc(u.name)}" title="Reset password">🔑</button>
+        <button class="mini danger" data-deluser="${esc(u.id)}" data-name="${esc(u.name)}" title="Hapus user">🗑️</button>
+      </td>
+    </tr>`;
+  }).join("") || `<tr><td colspan="7">Belum ada user</td></tr>`;
+  wireRowChecks("usersTable", "btnDeleteUsers", "checkAllUsers");
+  // re-bind row action buttons by reusing loadAdminUsers handlers via event delegation once
+  bindUserRowActions(tbody);
+}
+
+function bindUserRowActions(tbody) {
+  if (!tbody || tbody._actionsBound) return;
+  tbody._actionsBound = true;
+  tbody.addEventListener("click", async (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.rename) {
+      const name = prompt("Nama baru:", b.dataset.name);
+      if (!name || !name.trim()) return;
+      const r = await api("adminUpdateUser", { token: adminToken, userId: b.dataset.rename, name: name.trim() });
+      alert(r.ok ? "✅ Nama diperbarui" : (r.error || "Gagal"));
+      if (r.ok) loadAdminUsers();
+    } else if (b.dataset.resetpw) {
+      const pw = prompt("Password baru untuk " + b.dataset.name + " (min 4):");
+      if (!pw || pw.length < 4) return;
+      const r = await api("adminResetPassword", { token: adminToken, userId: b.dataset.resetpw, password: pw });
+      alert(r.ok ? "✅ Password direset" : (r.error || "Gagal"));
+    } else if (b.dataset.deluser) {
+      if (!confirm("Hapus user " + b.dataset.name + "?")) return;
+      const r = await api("adminDeleteUser", { token: adminToken, userId: b.dataset.deluser });
+      alert(r.ok ? "✅ User dihapus" : (r.error || "Gagal"));
+      if (r.ok) loadAdminUsers();
+    } else if (b.dataset.unlock) {
+      // existing unlock flow if any
+      const mapel = prompt("ID mapel yang di-unlock (contoh webdesign):");
+      if (!mapel) return;
+      const r = await api("adminUnlockSubject", { token: adminToken, userId: b.dataset.unlock, subjectId: mapel.trim() });
+      alert(r.ok ? "✅ Unlock OK" : (r.error || "Gagal"));
+      if (r.ok) loadAdminUsers();
+    }
+  });
+}
+
+
 async function loadAdminUsers() {
   const tbody = $("usersTable").querySelector("tbody");
   const msg = $("usersMsg");
@@ -1287,10 +1453,11 @@ async function loadAdminUsers() {
   const q = ($("userSearch").value || "").toLowerCase();
   const users = (res.users || []).filter(u => !q || (u.name || "").toLowerCase().includes(q));
   adminUsersCache = res.users || [];
+  window.__adminUsersCache = adminUsersCache.slice();
   refreshUnlockSelects();
   tbody.innerHTML = users.map(u => {
     const created = u.created_at ? new Date(u.created_at).toLocaleDateString("id-ID") : "-";
-    const last = u.last_login ? new Date(u.last_login).toLocaleDateString("id-ID") : "-";
+    const last = u.last_login ? fmtDateTimeFull(u.last_login) : "-";
     const kelas = u.class_name || "—";
     return `<tr data-uid="${esc(u.id)}">
       <td class="td-check"><input type="checkbox" class="row-check" value="${esc(u.id)}"></td>
@@ -1309,6 +1476,12 @@ async function loadAdminUsers() {
   }).join("") || `<tr><td colspan="7">Belum ada user</td></tr>`;
 
   wireRowChecks("usersTable", "btnDeleteUsers", "checkAllUsers");
+  bindTableSort("usersTable", (key, dir) => {
+    adminUsersCache = sortRowsGeneric(window.__adminUsersCache || adminUsersCache, key, dir);
+    // re-render by triggering filter
+    const q = ($("userSearch") && $("userSearch").value) || "";
+    renderAdminUsersRows(adminUsersCache, q);
+  });
   // also enable bulk reset when selection changes
   const syncReset = () => {
     const n = document.querySelectorAll("#usersTable tbody .row-check:checked").length;
@@ -1380,6 +1553,49 @@ async function bulkDeleteUsers() {
   }
 }
 
+
+function renderAdminScoresRows(rows) {
+  const tbody = $("scoresTable").querySelector("tbody");
+  if (!tbody) return;
+  tbody.innerHTML = (rows || []).map(r => {
+    const t = r.created_at ? new Date(r.created_at).toLocaleString("id-ID") : "-";
+    return `<tr data-sid="${esc(r.id)}">
+      <td class="td-check"><input type="checkbox" class="row-check" value="${esc(r.id)}"></td>
+      <td>${esc(r.name)}</td>
+      <td>${esc(r.class_name || "—")}</td>
+      <td>${esc(r.subject)}</td>
+      <td><b>${r.score}</b></td>
+      <td>${r.correct}/${r.total}</td>
+      <td>${t}</td>
+      <td class="aksi-cell">
+        <button class="mini" data-editscore="${esc(r.id)}" data-score="${r.score}" data-correct="${r.correct}" data-total="${r.total}" title="Ubah skor">✏️</button>
+        <button class="mini danger" data-delscore="${esc(r.id)}" data-name="${esc(r.name)}" title="Hapus skor">🗑️</button>
+      </td>
+    </tr>`;
+  }).join("") || `<tr><td colspan="8">Belum ada data</td></tr>`;
+  wireRowChecks("scoresTable", "btnDeleteScores", "checkAllScores");
+  tbody.querySelectorAll("[data-editscore]").forEach(b => {
+    b.onclick = async () => {
+      const score = prompt("Skor baru (0–100):", b.dataset.score);
+      if (score == null || score === "") return;
+      const n = Number(score);
+      if (isNaN(n) || n < 0 || n > 100) { alert("Skor tidak valid"); return; }
+      const r = await api("adminUpdateScore", { token: adminToken, id: b.dataset.editscore, score: n });
+      alert(r.ok ? "✅ Skor diperbarui" : (r.error || "Gagal"));
+      if (r.ok) loadAdminScores();
+    };
+  });
+  tbody.querySelectorAll("[data-delscore]").forEach(b => {
+    b.onclick = async () => {
+      if (!confirm("Hapus skor " + b.dataset.name + "?")) return;
+      const r = await api("adminDeleteScore", { token: adminToken, id: b.dataset.delscore });
+      alert(r.ok ? "✅ Skor dihapus" : (r.error || "Gagal"));
+      if (r.ok) loadAdminScores();
+    };
+  });
+}
+
+
 async function loadAdminScores() {
   const tbody = $("scoresTable").querySelector("tbody");
   const msg = $("scoresMsg");
@@ -1402,46 +1618,12 @@ async function loadAdminScores() {
     syncBulkBtn("scoresTable", "btnDeleteScores", "checkAllScores");
     return;
   }
-  const rows = (res.scores || []).slice(0, 300);
-  if (msg) msg.textContent = rows.length + " skor";
-  tbody.innerHTML = rows.map(r => {
-    const t = r.created_at ? new Date(r.created_at).toLocaleString("id-ID") : "-";
-    return `<tr data-sid="${esc(r.id)}">
-      <td class="td-check"><input type="checkbox" class="row-check" value="${esc(r.id)}"></td>
-      <td>${esc(r.name)}</td>
-      <td>${esc(r.subject)}</td>
-      <td><b>${r.score}</b></td>
-      <td>${r.correct}/${r.total}</td>
-      <td>${t}</td>
-      <td class="aksi-cell">
-        <button class="mini" data-editscore="${esc(r.id)}" data-score="${r.score}" data-correct="${r.correct}" data-total="${r.total}" title="Ubah skor">✏️</button>
-        <button class="mini danger" data-delscore="${esc(r.id)}" data-name="${esc(r.name)}" title="Hapus skor">🗑️</button>
-      </td>
-    </tr>`;
-  }).join("") || `<tr><td colspan="7">Belum ada data</td></tr>`;
-
-  wireRowChecks("scoresTable", "btnDeleteScores", "checkAllScores");
-
-  tbody.querySelectorAll("[data-editscore]").forEach(b => {
-    b.onclick = async () => {
-      const score = prompt("Skor baru (0–100):", b.dataset.score);
-      if (score == null || score === "") return;
-      const n = Number(score);
-      if (isNaN(n) || n < 0 || n > 100) { alert("Skor tidak valid"); return; }
-      const r = await api("adminUpdateScore", {
-        token: adminToken, id: b.dataset.editscore, score: n
-      });
-      alert(r.ok ? "✅ Skor diperbarui" : (r.error || "Gagal"));
-      if (r.ok) loadAdminScores();
-    };
-  });
-  tbody.querySelectorAll("[data-delscore]").forEach(b => {
-    b.onclick = async () => {
-      if (!confirm("Hapus skor " + b.dataset.name + "?")) return;
-      const r = await api("adminDeleteScore", { token: adminToken, id: b.dataset.delscore });
-      alert(r.ok ? "✅ Skor dihapus" : (r.error || "Gagal"));
-      if (r.ok) loadAdminScores();
-    };
+  window.__adminScoresCache = (res.scores || []).slice(0, 300);
+  if (msg) msg.textContent = window.__adminScoresCache.length + " skor";
+  renderAdminScoresRows(window.__adminScoresCache);
+  bindTableSort("scoresTable", (key, dir) => {
+    window.__adminScoresCache = sortRowsGeneric(window.__adminScoresCache, key, dir);
+    renderAdminScoresRows(window.__adminScoresCache);
   });
 }
 
@@ -1486,13 +1668,24 @@ async function loadAdminClasses() {
     return `<tr>
       <td><b>${c.name}</b></td>
       <td>${c.member_count || 0}</td>
-      <td><div class="class-member-list">${members}</div></td>
       <td>
+        <div class="member-list" id="mem-${c.id}">${members}</div>
+        <button type="button" class="member-toggle" data-mem="mem-${c.id}">▾ Tampilkan anggota</button>
+      </td>
+      <td class="col-aksi">
         <button class="mini" data-rename="${c.id}" data-name="${c.name.replace(/"/g,'&quot;')}">Rename</button>
         <button class="mini danger" data-delclass="${c.id}">Hapus</button>
       </td>
     </tr>`;
   }).join('');
+  tbody.querySelectorAll('.member-toggle').forEach(btn => {
+    btn.onclick = () => {
+      const el = document.getElementById(btn.dataset.mem);
+      if (!el) return;
+      const open = el.classList.toggle('open');
+      btn.textContent = open ? '▴ Sembunyikan anggota' : '▾ Tampilkan anggota';
+    };
+  });
   tbody.querySelectorAll('[data-delclass]').forEach(btn => {
     btn.onclick = async () => {
       if (!confirm('Hapus kelas ini? Siswa tetap ada, hanya label kelas yang dihapus dari daftar.')) return;
@@ -1561,19 +1754,75 @@ async function loadRekap() {
   if (!rekapRowsCache.length) {
     tbody.innerHTML = `<tr><td colspan="6" class="muted">Tidak ada data untuk filter ini</td></tr>`;
   } else {
-    tbody.innerHTML = rekapRowsCache.map(r => {
-      const t = r.created_at ? new Date(r.created_at).toLocaleString('id-ID') : '';
-      return `<tr>
-        <td>${r.name}</td>
-        <td>${r.class_name || '—'}</td>
-        <td>${r.subject}</td>
-        <td><b>${r.score}</b></td>
-        <td>${r.correct}/${r.total}</td>
-        <td>${t}</td>
-      </tr>`;
-    }).join('');
+    renderRekapRows(rekapRowsCache);
   }
   $('rekapMsg').textContent = `${rekapRowsCache.length} baris ditampilkan`;
+  bindTableSort('rekapTable', (key, dir) => {
+    rekapRowsCache = sortRowsGeneric(rekapRowsCache, key, dir);
+    renderRekapRows(rekapRowsCache);
+  });
+}
+
+function renderRekapRows(rows) {
+  const tbody = $('rekapTable').querySelector('tbody');
+  if (!tbody) return;
+  tbody.innerHTML = (rows || []).map((r, i) => {
+    const t = r.created_at ? new Date(r.created_at).toLocaleString('id-ID') : '';
+    const id = r.id || ('r' + i);
+    return `<tr>
+      <td class="td-check"><input type="checkbox" class="row-check" value="${id}" data-idx="${i}"></td>
+      <td>${esc(r.name)}</td>
+      <td>${esc(r.class_name || '—')}</td>
+      <td>${esc(r.subject)}</td>
+      <td><b>${r.score}</b></td>
+      <td>${r.correct}/${r.total}</td>
+      <td>${t}</td>
+    </tr>`;
+  }).join('') || `<tr><td colspan="7" class="muted">Tidak ada data</td></tr>`;
+  wireRowChecks('rekapTable', 'btnExportRekapSelected', 'checkAllRekap');
+  bindShiftCheckboxes('rekapTable');
+}
+
+
+function exportRekapSelectedCsv() {
+  const boxes = [...document.querySelectorAll('#rekapTable tbody .row-check:checked')];
+  if (!boxes.length) { alert('Pilih baris dulu (centang)'); return; }
+  const idxs = boxes.map(b => Number(b.dataset.idx)).filter(n => !isNaN(n));
+  const rows = idxs.map(i => rekapRowsCache[i]).filter(Boolean);
+  if (!rows.length) { alert('Tidak ada baris valid'); return; }
+  const header = ['Nama', 'Kelas', 'Mapel', 'Skor', 'Benar', 'Total', 'Tanggal'];
+  const lines = [header.join(',')];
+  rows.forEach(r => {
+    const t = r.created_at ? new Date(r.created_at).toLocaleString('id-ID') : '';
+    const row = [r.name, r.class_name || '', r.subject, r.score, r.correct, r.total, t]
+      .map(v => `"${String(v).replace(/"/g, '""')}"`);
+    lines.push(row.join(','));
+  });
+  const blob = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'rekap-terpilih-sma.csv';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+async function camelCaseAllUsers() {
+  if (!confirm('Ubah SEMUA nama user menjadi Camel Case? Contoh: "PUTRI DONITA" → "Putri Donita"')) return;
+  const users = window.__adminUsersCache || adminUsersCache || [];
+  if (!users.length) { alert('Muat daftar user dulu'); return; }
+  let ok = 0, fail = 0;
+  showLoading('Mengubah nama…');
+  for (const u of users) {
+    const neu = toCamelCaseName(u.name);
+    if (!neu || neu === u.name) continue;
+    try {
+      const r = await api('adminUpdateUser', { token: adminToken, userId: u.id, name: neu });
+      if (r && r.ok) ok++; else fail++;
+    } catch (e) { fail++; }
+  }
+  hideLoading();
+  alert(`Selesai. Berhasil: ${ok}, gagal/dilewati: ${fail}`);
+  loadAdminUsers();
 }
 
 function exportRekapCsv() {
@@ -1927,6 +2176,8 @@ function init() {
   $("btnAdminCancel").onclick = () => showAuth("login");
   $("btnAdminLogout").onclick = adminLogout;
   $("btnRefreshUsers").onclick = loadAdminUsers;
+  $("btnCamelCaseUsers") && ($("btnCamelCaseUsers").onclick = camelCaseAllUsers);
+  $("btnExportRekapSelected") && ($("btnExportRekapSelected").onclick = exportRekapSelectedCsv);
   $("btnRefreshScores").onclick = loadAdminScores;
   $("btnDeleteUsers") && ($("btnDeleteUsers").onclick = bulkDeleteUsers);
   $("btnDeleteScores") && ($("btnDeleteScores").onclick = bulkDeleteScores);

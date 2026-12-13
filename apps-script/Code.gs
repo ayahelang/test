@@ -122,6 +122,7 @@ function normalizeAction_(raw) {
     register: 'register',
     login: 'login',
     recordvisit: 'recordVisit',
+    getsubjectstats: 'getSubjectStats',
     getvisitstats: 'getVisitStats',
     submitscore: 'submitScore',
     halloffame: 'hallOfFame',
@@ -193,6 +194,7 @@ function handle_(e, method) {
       case 'register':           return register_(body);
       case 'login':              return login_(body);
       case 'recordVisit': return recordVisit_(body);
+      case 'getSubjectStats': return getSubjectStats_(body);
       case 'getVisitStats': return getVisitStats_(body);
       case 'submitScore':        return submitScore_(body);
       case 'hallOfFame':         return hallOfFame_(body);
@@ -1394,5 +1396,23 @@ function getVisitStats_(body) {
     if (String(data[i][0]) === today) todayCount = c;
   }
   try { CacheService.getScriptCache().put('visit_stats', JSON.stringify({ today: todayCount, total: total, date: today }), 30); } catch (e) {}
-  return jsonOut({ ok: true, today: todayCount, total: total });
+  var yDate = new Date(); yDate.setDate(yDate.getDate()-1);
+  var yKey = Utilities.formatDate(yDate, Session.getScriptTimeZone() || 'Asia/Jakarta', 'yyyy-MM-dd');
+  var yesterday = 0;
+  for (var i = 1; i < data.length; i++) { if (String(data[i][0]) === yKey) yesterday = Number(data[i][1]) || 0; }
+  return jsonOut({ ok: true, today: todayCount, yesterday: yesterday, total: total });
+}
+
+function getSubjectStats_(body) {
+  const ss = getSS();
+  const sh = ss.getSheetByName('Scores');
+  if (!sh) return jsonOut({ ok: true, plays: {} });
+  const data = sh.getDataRange().getValues();
+  const plays = {};
+  for (let i = 1; i < data.length; i++) {
+    const sub = String(data[i][3] || '');
+    if (!sub) continue;
+    plays[sub] = (plays[sub] || 0) + 1;
+  }
+  return jsonOut({ ok: true, plays: plays });
 }

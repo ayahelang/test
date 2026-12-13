@@ -260,6 +260,7 @@
         <div class="admin-toolbar">
           <input id="userSearch" type="search" placeholder="Cari nama...">
           <button id="btnRefreshUsers" class="light">Refresh</button>
+          <button id="btnCamelCaseUsers" class="light" title="Ubah semua nama menjadi Camel Case">🔤 Camel Case semua nama</button>
         </div>
         
         <!-- Bulk Add Users (collapsible) -->
@@ -315,11 +316,16 @@
 
 
         <div class="table-wrap">
-          <table id="usersTable">
+          <table id="usersTable" class="admin-table">
             <thead>
               <tr>
-                <th class="td-check"><input type="checkbox" id="checkAllUsers" title="Pilih semua"></th>
-                <th>Nama</th><th>Kelas</th><th>Daftar</th><th>Last Login</th><th>Unlocked</th><th>Aksi</th>
+                <th class="th-check"><input type="checkbox" id="checkAllUsers" title="Pilih semua"></th>
+                <th class="sortable" data-sort="name">Nama <span class="sort-ind"></span></th>
+                <th class="sortable" data-sort="class_name">Kelas <span class="sort-ind"></span></th>
+                <th class="sortable" data-sort="created_at">Daftar <span class="sort-ind"></span></th>
+                <th class="sortable" data-sort="last_login">Last Login <span class="sort-ind"></span></th>
+                <th class="sortable" data-sort="unlocked">Unlocked <span class="sort-ind"></span></th>
+                <th>Aksi</th>
               </tr>
             </thead>
             <tbody></tbody>
@@ -345,9 +351,14 @@
           <p id="classMsg" class="fine"></p>
         </div>
         <div class="table-wrap">
-          <table id="classesTable">
+          <table id="classesTable" class="admin-table classes-table">
             <thead>
-              <tr><th>Kelas</th><th>Jumlah Siswa</th><th>Anggota</th><th>Aksi</th></tr>
+              <tr>
+                <th class="col-kelas">Kelas</th>
+                <th class="col-count">Jumlah</th>
+                <th class="col-members">Anggota</th>
+                <th class="col-aksi">Aksi</th>
+              </tr>
             </thead>
             <tbody></tbody>
           </table>
@@ -359,9 +370,18 @@
           <button id="btnRefreshScores" class="light">Refresh</button>
         </div>
         <div class="table-wrap">
-          <table id="scoresTable">
+          <table id="scoresTable" class="admin-table">
             <thead>
-              <tr><th>Nama</th><th>Kelas</th><th>Mapel</th><th>Skor</th><th>Benar/Total</th><th>Waktu</th></tr>
+              <tr>
+                <th class="th-check"><input type="checkbox" id="checkAllScores" title="Pilih semua"></th>
+                <th class="sortable" data-sort="name">Nama <span class="sort-ind"></span></th>
+                <th class="sortable" data-sort="class_name">Kelas <span class="sort-ind"></span></th>
+                <th class="sortable" data-sort="subject">Mapel <span class="sort-ind"></span></th>
+                <th class="sortable" data-sort="score">Skor <span class="sort-ind"></span></th>
+                <th class="sortable" data-sort="ratio">Benar/Total <span class="sort-ind"></span></th>
+                <th class="sortable" data-sort="created_at">Waktu <span class="sort-ind"></span></th>
+                <th>Aksi</th>
+              </tr>
             </thead>
             <tbody></tbody>
           </table>
@@ -388,9 +408,17 @@
           <p id="rekapMsg" class="fine"></p>
         </div>
         <div class="table-wrap">
-          <table id="rekapTable">
+          <table id="rekapTable" class="admin-table">
             <thead>
-              <tr><th>Nama</th><th>Kelas</th><th>Mapel</th><th>Skor</th><th>Benar/Total</th><th>Tanggal</th></tr>
+              <tr>
+                <th class="th-check"><input type="checkbox" id="checkAllRekap" title="Pilih semua"></th>
+                <th class="sortable" data-sort="name">Nama <span class="sort-ind"></span></th>
+                <th class="sortable" data-sort="class_name">Kelas <span class="sort-ind"></span></th>
+                <th class="sortable" data-sort="subject">Mapel <span class="sort-ind"></span></th>
+                <th class="sortable" data-sort="score">Skor <span class="sort-ind"></span></th>
+                <th class="sortable" data-sort="ratio">Benar/Total <span class="sort-ind"></span></th>
+                <th class="sortable" data-sort="created_at">Tanggal <span class="sort-ind"></span></th>
+              </tr>
             </thead>
             <tbody></tbody>
           </table>
