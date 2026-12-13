@@ -1,0 +1,352 @@
+[
+  {
+    "topic": "Kinematika",
+    "q": "Benda bergerak lurus beraturan. Percepatan …",
+    "options": [
+      "Konstan tak nol",
+      "Nol",
+      "Bertambah linear",
+      "Tak terdefinisi"
+    ],
+    "answer": 1,
+    "explain": "a=0 pada GLB.",
+    "time_sec": 28,
+    "id": 1
+  },
+  {
+    "topic": "Newton",
+    "q": "ΣF = m·a adalah …",
+    "options": [
+      "Newton I",
+      "Newton II",
+      "Newton III",
+      "Hooke"
+    ],
+    "answer": 1,
+    "explain": "Hukum II.",
+    "time_sec": 20,
+    "id": 2
+  },
+  {
+    "topic": "Energi",
+    "q": "Satuan energi SI …",
+    "options": [
+      "Newton",
+      "Joule",
+      "Watt",
+      "Pascal"
+    ],
+    "answer": 1,
+    "explain": "Joule.",
+    "time_sec": 19,
+    "id": 3
+  },
+  {
+    "topic": "Usaha",
+    "q": "Usaha = …",
+    "options": [
+      "F/t",
+      "F·s·cosθ",
+      "m·v",
+      "½kx"
+    ],
+    "answer": 1,
+    "explain": "F s cosθ.",
+    "time_sec": 16,
+    "id": 4
+  },
+  {
+    "topic": "Momentum",
+    "q": "Momentum p = …",
+    "options": [
+      "m/v",
+      "m·v",
+      "½mv²",
+      "F·t saja tanpa impuls"
+    ],
+    "answer": 1,
+    "explain": "mv.",
+    "time_sec": 18,
+    "id": 5
+  },
+  {
+    "topic": "Getaran",
+    "q": "Periode adalah …",
+    "options": [
+      "Jumlah getaran/detik",
+      "Waktu satu getaran",
+      "Amplitudo",
+      "Fase saja"
+    ],
+    "answer": 1,
+    "explain": "T.",
+    "time_sec": 26,
+    "id": 6
+  },
+  {
+    "topic": "Gelombang",
+    "q": "v = f·λ",
+    "options": [
+      "Salah dimensional",
+      "Benar untuk gelombang",
+      "Hanya bunyi di vakum",
+      "Hanya cahaya di logam"
+    ],
+    "answer": 1,
+    "explain": "Benar.",
+    "time_sec": 26,
+    "id": 7
+  },
+  {
+    "topic": "Bunyi",
+    "q": "Bunyi tidak merambat di …",
+    "options": [
+      "Air",
+      "Besi",
+      "Vakum",
+      "Udara"
+    ],
+    "answer": 2,
+    "explain": "Vakum.",
+    "time_sec": 20,
+    "id": 8
+  },
+  {
+    "topic": "Cahaya",
+    "q": "Indeks bias n = c/v",
+    "options": [
+      "Salah",
+      "Benar",
+      "Hanya untuk bunyi",
+      "Hanya untuk air"
+    ],
+    "answer": 1,
+    "explain": "Benar.",
+    "time_sec": 21,
+    "id": 9
+  },
+  {
+    "topic": "Listrik",
+    "q": "Ohm: V = …",
+    "options": [
+      "I/R",
+      "I·R",
+      "R/I",
+      "I+R"
+    ],
+    "answer": 1,
+    "explain": "IR.",
+    "time_sec": 15,
+    "id": 10
+  },
+  {
+    "topic": "Rangkaian",
+    "q": "Hambatan seri total …",
+    "options": [
+      "1/R total sum",
+      "Jumlah hambatan",
+      "Produk hambatan",
+      "Selisih"
+    ],
+    "answer": 1,
+    "explain": "R1+R2+…",
+    "time_sec": 24,
+    "id": 11
+  },
+  {
+    "topic": "Magnet",
+    "q": "Gaya pada muatan bergerak di B terkait …",
+    "options": [
+      "Lorentz",
+      "Hooke",
+      "Archimedes murni",
+      "Kepler"
+    ],
+    "answer": 0,
+    "explain": "Lorentz.",
+    "time_sec": 24,
+    "id": 12
+  },
+  {
+    "topic": "Termodinamika",
+    "q": "Usaha gas isobarik …",
+    "options": [
+      "0 selalu",
+      "P·ΔV",
+      "nRT saja tanpa ΔV",
+      "Q−W salah definisi di sini"
+    ],
+    "answer": 1,
+    "explain": "PΔV.",
+    "time_sec": 25,
+    "id": 13
+  },
+  {
+    "topic": "Optik",
+    "q": "Cermin cekung dapat membentuk bayangan …",
+    "options": [
+      "Hanya maya selalu",
+      "Nyata atau maya tergantung objek",
+      "Tidak pernah",
+      "Hanya di infinity wajib"
+    ],
+    "answer": 1,
+    "explain": "Tergantung posisi.",
+    "time_sec": 33,
+    "id": 14
+  },
+  {
+    "topic": "Modern",
+    "q": "E = h·f berkaitan dengan …",
+    "options": [
+      "Kuantum foton",
+      "Hukum Ohm",
+      "Hukum Boyle",
+      "Hukum Pascal"
+    ],
+    "answer": 0,
+    "explain": "Foton.",
+    "time_sec": 23,
+    "id": 15
+  },
+  {
+    "topic": "Fluida",
+    "q": "Tekanan hidrostatis …",
+    "options": [
+      "ρ/g/h",
+      "ρ·g·h",
+      "g/ρh",
+      "ρ+g+h"
+    ],
+    "answer": 1,
+    "explain": "ρgh.",
+    "time_sec": 18,
+    "id": 16
+  },
+  {
+    "topic": "Elastisitas",
+    "q": "Hukum Hooke berlaku pada …",
+    "options": [
+      "Di luar batas elastis",
+      "Batas elastis",
+      "Hanya cairan",
+      "Hanya gas ideal"
+    ],
+    "answer": 1,
+    "explain": "Elastis.",
+    "time_sec": 27,
+    "id": 17
+  },
+  {
+    "topic": "Rotasi",
+    "q": "Momen gaya τ = …",
+    "options": [
+      "F/d",
+      "r·F·sinθ",
+      "m·a",
+      "½mv²"
+    ],
+    "answer": 1,
+    "explain": "rFsinθ.",
+    "time_sec": 16,
+    "id": 18
+  },
+  {
+    "topic": "Gravitasi",
+    "q": "Gaya gravitasi Newton sebanding …",
+    "options": [
+      "Jarak²",
+      "1/jarak²",
+      "Massa^0",
+      "Kecepatan cahaya"
+    ],
+    "answer": 1,
+    "explain": "1/r².",
+    "time_sec": 24,
+    "id": 19
+  },
+  {
+    "topic": "Kapasitor",
+    "q": "C = Q/V",
+    "options": [
+      "Salah",
+      "Benar definisi",
+      "Hanya untuk induktor",
+      "Hanya AC"
+    ],
+    "answer": 1,
+    "explain": "Benar.",
+    "time_sec": 21,
+    "id": 20
+  },
+  {
+    "topic": "Induksi",
+    "q": "GGL induksi terkait perubahan …",
+    "options": [
+      "Massa",
+      "Fluks magnet",
+      "Warna kabel",
+      "Suhu hanya"
+    ],
+    "answer": 1,
+    "explain": "Fluks.",
+    "time_sec": 23,
+    "id": 21
+  },
+  {
+    "topic": "Relativitas",
+    "q": "c dalam relativitas adalah …",
+    "options": [
+      "Kecepatan suara",
+      "Kecepatan cahaya di vakum",
+      "Kecepatan angin",
+      "Kecepatan mobil"
+    ],
+    "answer": 1,
+    "explain": "Cahaya.",
+    "time_sec": 31,
+    "id": 22
+  },
+  {
+    "topic": "Pengukuran",
+    "q": "Ketidakpastian pengukuran berkaitan dengan …",
+    "options": [
+      "Hanya rata-rata",
+      "Presisi/ketelitian alat & metode",
+      "Hanya opini",
+      "Warna skala"
+    ],
+    "answer": 1,
+    "explain": "Presisi.",
+    "time_sec": 33,
+    "id": 23
+  },
+  {
+    "topic": "Dimensi",
+    "q": "Dimensi kecepatan …",
+    "options": [
+      "M",
+      "L/T",
+      "T",
+      "L·T"
+    ],
+    "answer": 1,
+    "explain": "L T^-1.",
+    "time_sec": 18,
+    "id": 24
+  },
+  {
+    "topic": "Daya",
+    "q": "Daya = usaha/waktu ber satuan …",
+    "options": [
+      "Joule",
+      "Watt",
+      "Newton",
+      "Pascal"
+    ],
+    "answer": 1,
+    "explain": "Watt.",
+    "time_sec": 21,
+    "id": 25
+  }
+]

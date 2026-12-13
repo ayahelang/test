@@ -1,0 +1,352 @@
+[
+  {
+    "topic": "Tense",
+    "q": "She ___ every morning.",
+    "options": [
+      "run",
+      "runs",
+      "running",
+      "ran always only"
+    ],
+    "answer": 1,
+    "explain": "runs.",
+    "time_sec": 19,
+    "id": 1
+  },
+  {
+    "topic": "Past",
+    "q": "They ___ the project last week.",
+    "options": [
+      "finish",
+      "finished",
+      "finishing",
+      "finishes"
+    ],
+    "answer": 1,
+    "explain": "finished.",
+    "time_sec": 21,
+    "id": 2
+  },
+  {
+    "topic": "Perfect",
+    "q": "I have ___ this movie before.",
+    "options": [
+      "see",
+      "saw",
+      "seen",
+      "seeing"
+    ],
+    "answer": 2,
+    "explain": "seen.",
+    "time_sec": 19,
+    "id": 3
+  },
+  {
+    "topic": "Passive",
+    "q": "The letter was ___ by the manager.",
+    "options": [
+      "write",
+      "wrote",
+      "written",
+      "writing"
+    ],
+    "answer": 2,
+    "explain": "written.",
+    "time_sec": 20,
+    "id": 4
+  },
+  {
+    "topic": "Conditional",
+    "q": "If it rains, we ___ stay home.",
+    "options": [
+      "will",
+      "was",
+      "are",
+      "did"
+    ],
+    "answer": 0,
+    "explain": "will.",
+    "time_sec": 18,
+    "id": 5
+  },
+  {
+    "topic": "Modal",
+    "q": "You ___ submit the form today (obligation).",
+    "options": [
+      "might",
+      "must",
+      "maybe",
+      "needn't always"
+    ],
+    "answer": 1,
+    "explain": "must.",
+    "time_sec": 21,
+    "id": 6
+  },
+  {
+    "topic": "Relative",
+    "q": "The student ___ won the contest is my friend.",
+    "options": [
+      "which",
+      "who",
+      "where",
+      "what"
+    ],
+    "answer": 1,
+    "explain": "who.",
+    "time_sec": 19,
+    "id": 7
+  },
+  {
+    "topic": "Compare",
+    "q": "This task is ___ than the previous one.",
+    "options": [
+      "difficult",
+      "more difficult",
+      "most difficult",
+      "difficulty"
+    ],
+    "answer": 1,
+    "explain": "more difficult.",
+    "time_sec": 24,
+    "id": 8
+  },
+  {
+    "topic": "Article",
+    "q": "He is ___ honest person.",
+    "options": [
+      "a",
+      "an",
+      "the only always",
+      "no article wrong"
+    ],
+    "answer": 1,
+    "explain": "an.",
+    "time_sec": 21,
+    "id": 9
+  },
+  {
+    "topic": "Prep",
+    "q": "She is good ___ English.",
+    "options": [
+      "in",
+      "at",
+      "on",
+      "by"
+    ],
+    "answer": 1,
+    "explain": "at.",
+    "time_sec": 17,
+    "id": 10
+  },
+  {
+    "topic": "Noun",
+    "q": "The plural of 'analysis' is …",
+    "options": [
+      "analysises",
+      "analyses",
+      "analysis",
+      "analysi"
+    ],
+    "answer": 1,
+    "explain": "analyses.",
+    "time_sec": 23,
+    "id": 11
+  },
+  {
+    "topic": "Report",
+    "q": "A report text mainly presents …",
+    "options": [
+      "fantasy plot",
+      "factual information",
+      "personal diary only",
+      "advertisement only"
+    ],
+    "answer": 1,
+    "explain": "Facts.",
+    "time_sec": 26,
+    "id": 12
+  },
+  {
+    "topic": "Procedure",
+    "q": "Procedure texts are used to …",
+    "options": [
+      "narrate a legend",
+      "explain steps",
+      "argue politics only",
+      "describe feelings only"
+    ],
+    "answer": 1,
+    "explain": "Steps.",
+    "time_sec": 28,
+    "id": 13
+  },
+  {
+    "topic": "Argument",
+    "q": "Analytical exposition aims to …",
+    "options": [
+      "tell a fairy tale",
+      "persuade with arguments",
+      "list prices only",
+      "write lyrics only"
+    ],
+    "answer": 1,
+    "explain": "Persuade.",
+    "time_sec": 27,
+    "id": 14
+  },
+  {
+    "topic": "Cohesion",
+    "q": "'However' signals …",
+    "options": [
+      "addition",
+      "contrast",
+      "example only",
+      "time only"
+    ],
+    "answer": 1,
+    "explain": "Contrast.",
+    "time_sec": 21,
+    "id": 15
+  },
+  {
+    "topic": "Vocab",
+    "q": "'Sustainable' is closest to …",
+    "options": [
+      "temporary wasteful",
+      "able to be maintained long-term",
+      "random",
+      "irrelevant"
+    ],
+    "answer": 1,
+    "explain": "Long-term maintainable.",
+    "time_sec": 27,
+    "id": 16
+  },
+  {
+    "topic": "Agreement",
+    "q": "The data ___ clear.",
+    "options": [
+      "is",
+      "are always plural only",
+      "be",
+      "being"
+    ],
+    "answer": 0,
+    "explain": "data can take is in formal.",
+    "time_sec": 19,
+    "id": 17
+  },
+  {
+    "topic": "Question",
+    "q": "___ did you solve the problem?",
+    "options": [
+      "What time color",
+      "How",
+      "Who name only",
+      "Whose"
+    ],
+    "answer": 1,
+    "explain": "How.",
+    "time_sec": 22,
+    "id": 18
+  },
+  {
+    "topic": "Gerund",
+    "q": "He suggested ___ early.",
+    "options": [
+      "leave",
+      "leaving",
+      "left",
+      "leaves"
+    ],
+    "answer": 1,
+    "explain": "leaving.",
+    "time_sec": 18,
+    "id": 19
+  },
+  {
+    "topic": "Infinitive",
+    "q": "They decided ___ the offer.",
+    "options": [
+      "accept",
+      "to accept",
+      "accepting",
+      "accepted"
+    ],
+    "answer": 1,
+    "explain": "to accept.",
+    "time_sec": 21,
+    "id": 20
+  },
+  {
+    "topic": "Idiom",
+    "q": "'Break the ice' means …",
+    "options": [
+      "Destroy freezer",
+      "Start conversation in a tense situation",
+      "Swim in winter only",
+      "Quit job"
+    ],
+    "answer": 1,
+    "explain": "Start conversation.",
+    "time_sec": 26,
+    "id": 21
+  },
+  {
+    "topic": "Formal",
+    "q": "More formal: …",
+    "options": [
+      "Wanna join?",
+      "Would you like to participate?",
+      "Yeah sure",
+      "Nah"
+    ],
+    "answer": 1,
+    "explain": "Formal.",
+    "time_sec": 23,
+    "id": 22
+  },
+  {
+    "topic": "Email",
+    "q": "A proper email closing …",
+    "options": [
+      "See ya forever",
+      "Best regards",
+      "Whatever",
+      "Bye bye lol"
+    ],
+    "answer": 1,
+    "explain": "Best regards.",
+    "time_sec": 23,
+    "id": 23
+  },
+  {
+    "topic": "Inference",
+    "q": "Text implies the train was delayed; the writer likely felt …",
+    "options": [
+      "Delight only",
+      "Frustrated or inconvenienced",
+      "Hungry for pizza only",
+      "Unrelated joy"
+    ],
+    "answer": 1,
+    "explain": "Inconvenienced.",
+    "time_sec": 31,
+    "id": 24
+  },
+  {
+    "topic": "Collocation",
+    "q": "We ___ a decision yesterday.",
+    "options": [
+      "did",
+      "made",
+      "ran",
+      "slept"
+    ],
+    "answer": 1,
+    "explain": "made a decision.",
+    "time_sec": 19,
+    "id": 25
+  }
+]

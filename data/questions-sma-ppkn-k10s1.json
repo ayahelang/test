@@ -1,0 +1,352 @@
+[
+  {
+    "topic": "Sila",
+    "q": "Sila pertama Pancasila …",
+    "options": [
+      "Kemanusiaan…",
+      "Ketuhanan Yang Maha Esa",
+      "Persatuan Indonesia",
+      "Keadilan sosial…"
+    ],
+    "answer": 1,
+    "explain": "Sila 1.",
+    "time_sec": 29,
+    "id": 1
+  },
+  {
+    "topic": "UUD",
+    "q": "Pembukaan UUD 1945 memuat …",
+    "options": [
+      "Hanya pasal pidana",
+      "Pokok tujuan negara",
+      "Daftar kabinet",
+      "Harga pasar"
+    ],
+    "answer": 1,
+    "explain": "Tujuan negara.",
+    "time_sec": 26,
+    "id": 2
+  },
+  {
+    "topic": "HAM",
+    "q": "Hak asasi manusia bersifat …",
+    "options": [
+      "Bisa dicabut sesuka hati",
+      "Mendasar dan universal",
+      "Hanya untuk dewasa kaya",
+      "Bukan urusan negara"
+    ],
+    "answer": 1,
+    "explain": "Universal.",
+    "time_sec": 34,
+    "id": 3
+  },
+  {
+    "topic": "Demokrasi",
+    "q": "Pemilu adalah mekanisme …",
+    "options": [
+      "Otokrasi",
+      "Demokrasi perwakilan",
+      "Monarki absolut",
+      "Anarki"
+    ],
+    "answer": 1,
+    "explain": "Demokrasi.",
+    "time_sec": 27,
+    "id": 4
+  },
+  {
+    "topic": "NKRI",
+    "q": "Bentuk negara Indonesia …",
+    "options": [
+      "Negara federal longgar",
+      "Kesatuan",
+      "Konfederasi",
+      "Protektorat"
+    ],
+    "answer": 1,
+    "explain": "Kesatuan.",
+    "time_sec": 26,
+    "id": 5
+  },
+  {
+    "topic": "Bhinneka",
+    "q": "Bhinneka Tunggal Ika berarti …",
+    "options": [
+      "Seragam paksa",
+      "Berbeda-beda tetap satu",
+      "Satu suku saja",
+      "Anti perbedaan"
+    ],
+    "answer": 1,
+    "explain": "Berbeda tetap satu.",
+    "time_sec": 29,
+    "id": 6
+  },
+  {
+    "topic": "Norma",
+    "q": "Norma hukum berbeda dari kesopanan karena …",
+    "options": [
+      "Tidak tertulis sama sekali",
+      "Sanksi negara yang tegas",
+      "Hanya tegur sapa",
+      "Bersifat opsional total"
+    ],
+    "answer": 1,
+    "explain": "Sanksi negara.",
+    "time_sec": 36,
+    "id": 7
+  },
+  {
+    "topic": "Warga",
+    "q": "Kewajiban warga negara contohnya …",
+    "options": [
+      "Mengabaikan hukum",
+      "Menaati hukum yang berlaku",
+      "Menghindari pajak ilegal dianggap hak",
+      "Membenci musyawarah"
+    ],
+    "answer": 1,
+    "explain": "Taat hukum.",
+    "time_sec": 35,
+    "id": 8
+  },
+  {
+    "topic": "Otonomi",
+    "q": "Otonomi daerah bertujuan …",
+    "options": [
+      "Memusatkan semua keputusan di pusat saja",
+      "Mendekatkan pelayanan & partisipasi lokal",
+      "Menghapus NKRI",
+      "Menghilangkan undang-undang"
+    ],
+    "answer": 1,
+    "explain": "Desentralisasi.",
+    "time_sec": 37,
+    "id": 9
+  },
+  {
+    "topic": "Konstitusi",
+    "q": "UUD 1945 berkedudukan sebagai …",
+    "options": [
+      "Peraturan desa",
+      "Hukum dasar negara",
+      "SK RT",
+      "Manual produk"
+    ],
+    "answer": 1,
+    "explain": "Hukum dasar.",
+    "time_sec": 25,
+    "id": 10
+  },
+  {
+    "topic": "Lembaga",
+    "q": "DPR berperan dalam …",
+    "options": [
+      "Hanya eksekusi hukum pidana jalanan",
+      "Fungsi legislasi, anggaran, pengawasan",
+      "Menggantikan hakim tunggal",
+      "Mengelola BUMN sendiri"
+    ],
+    "answer": 1,
+    "explain": "Legislasi+pengawasan.",
+    "time_sec": 36,
+    "id": 11
+  },
+  {
+    "topic": "Presiden",
+    "q": "Presiden memegang kekuasaan …",
+    "options": [
+      "Yudikatif murni",
+      "Eksekutif",
+      "Legislatif tunggal tanpa DPR",
+      "Absolut tanpa batas konstitusi"
+    ],
+    "answer": 1,
+    "explain": "Eksekutif.",
+    "time_sec": 31,
+    "id": 12
+  },
+  {
+    "topic": "Peradilan",
+    "q": "Kekuasaan kehakiman bersifat …",
+    "options": [
+      "Tergantung partai",
+      "Merdeka menurut UUD",
+      "Di bawah eksekutif penuh",
+      "Dikontrol media saja"
+    ],
+    "answer": 1,
+    "explain": "Merdeka.",
+    "time_sec": 31,
+    "id": 13
+  },
+  {
+    "topic": "Global",
+    "q": "Kerja sama internasional yang sehat …",
+    "options": [
+      "Mengorbankan kedaulatan total",
+      "Saling menguntungkan & hormati hukum",
+      "Isolasi penuh",
+      "Dominasi sepihak"
+    ],
+    "answer": 1,
+    "explain": "Saling untung.",
+    "time_sec": 35,
+    "id": 14
+  },
+  {
+    "topic": "Korupsi",
+    "q": "Melawan korupsi termasuk pengamalan nilai …",
+    "options": [
+      "Individualisme ekstrem",
+      "Keadilan dan integritas",
+      "Serakah",
+      "Nepotisme"
+    ],
+    "answer": 1,
+    "explain": "Integritas.",
+    "time_sec": 31,
+    "id": 15
+  },
+  {
+    "topic": "Toleransi",
+    "q": "Menghormati keyakinan berbeda …",
+    "options": [
+      "Intoleransi",
+      "Toleransi beragama",
+      "Paksaan iman",
+      "Diskriminasi"
+    ],
+    "answer": 1,
+    "explain": "Toleransi.",
+    "time_sec": 28,
+    "id": 16
+  },
+  {
+    "topic": "Partisipasi",
+    "q": "Mengikuti musyawarah desa/kelas adalah …",
+    "options": [
+      "Partisipasi kewargaan",
+      "Golput wajib",
+      "Anti demokrasi",
+      "Acuh"
+    ],
+    "answer": 0,
+    "explain": "Partisipasi.",
+    "time_sec": 29,
+    "id": 17
+  },
+  {
+    "topic": "Identitas",
+    "q": "Bahasa Indonesia sebagai bahasa negara ditetapkan …",
+    "options": [
+      "Hanya kebiasaan pasar",
+      "Konstitusi/UUD",
+      "SK RT",
+      "Trending media"
+    ],
+    "answer": 1,
+    "explain": "Konstitusi.",
+    "time_sec": 30,
+    "id": 18
+  },
+  {
+    "topic": "Ancaman",
+    "q": "Hoaks yang memecah belah termasuk ancaman …",
+    "options": [
+      "Ideologi/nonmiliter sosial",
+      "Hanya cuaca",
+      "Olahraga",
+      "Mode busana"
+    ],
+    "answer": 0,
+    "explain": "Ancaman ideologis/sosial.",
+    "time_sec": 30,
+    "id": 19
+  },
+  {
+    "topic": "Bela negara",
+    "q": "Bentuk bela negara di masa damai …",
+    "options": [
+      "Hanya perang",
+      "Belajar tekun, taat hukum, peduli lingkungan",
+      "Menghindari sekolah",
+      "Menyebarkan fitnah"
+    ],
+    "answer": 1,
+    "explain": "Sipil positif.",
+    "time_sec": 33,
+    "id": 20
+  },
+  {
+    "topic": "Hak pilih",
+    "q": "Hak memilih dalam pemilu dimiliki warga yang …",
+    "options": [
+      "Belum dewasa semua",
+      "Memenuhi syarat usia/hukum",
+      "Hanya pegawai negeri",
+      "Hanya pengusaha"
+    ],
+    "answer": 1,
+    "explain": "Syarat hukum.",
+    "time_sec": 35,
+    "id": 21
+  },
+  {
+    "topic": "Peraturan",
+    "q": "Hierarki peraturan: UUD lebih tinggi dari …",
+    "options": [
+      "Tidak ada yang lebih rendah",
+      "UU/Perppu",
+      "Tidak berlaku",
+      "Hukum adat selalu di atas UUD"
+    ],
+    "answer": 1,
+    "explain": "UUD > UU.",
+    "time_sec": 33,
+    "id": 22
+  },
+  {
+    "topic": "Keadilan",
+    "q": "Persamaan di hadapan hukum mencerminkan …",
+    "options": [
+      "Diskriminasi",
+      "Equality before the law",
+      "Hak istimewa elite",
+      "Impunitas"
+    ],
+    "answer": 1,
+    "explain": "Kesamaan hukum.",
+    "time_sec": 31,
+    "id": 23
+  },
+  {
+    "topic": "Integrasi",
+    "q": "Integrasi nasional diperkuat oleh …",
+    "options": [
+      "SARA yang ditajamkan",
+      "Gotong royong & identitas bersama",
+      "Isolasi antardaerah",
+      "Hoaks sistematis"
+    ],
+    "answer": 1,
+    "explain": "Persatuan.",
+    "time_sec": 33,
+    "id": 24
+  },
+  {
+    "topic": "Etika digital",
+    "q": "Menyebarkan informasi tanpa verifikasi …",
+    "options": [
+      "Literasi digital baik",
+      "Melanggar etika & bisa berbahaya",
+      "Wajib viral",
+      "Tidak berdampak"
+    ],
+    "answer": 1,
+    "explain": "Tidak etis.",
+    "time_sec": 34,
+    "id": 25
+  }
+]

@@ -1,0 +1,352 @@
+[
+  {
+    "topic": "Atom",
+    "q": "Nomor atom menunjukkan jumlah …",
+    "options": [
+      "Neutron saja",
+      "Proton",
+      "Nukleon selalu sama neutron",
+      "Elektron valensi saja di ion"
+    ],
+    "answer": 1,
+    "explain": "Proton.",
+    "time_sec": 30,
+    "id": 1
+  },
+  {
+    "topic": "Mol",
+    "q": "1 mol zat berisi … partikel (Avogadro)",
+    "options": [
+      "6,02×10²¹",
+      "6,02×10²³",
+      "6,02×10²⁵",
+      "12"
+    ],
+    "answer": 1,
+    "explain": "6,02e23.",
+    "time_sec": 20,
+    "id": 2
+  },
+  {
+    "topic": "Konfigurasi",
+    "q": "Elektron valensi menentukan …",
+    "options": [
+      "Massa inti saja",
+      "Sifat kimia utama",
+      "Jumlah neutron wajib",
+      "Radioaktivitas saja"
+    ],
+    "answer": 1,
+    "explain": "Sifat kimia.",
+    "time_sec": 30,
+    "id": 3
+  },
+  {
+    "topic": "Ikatan",
+    "q": "Ikatan ion terbentuk tendensi …",
+    "options": [
+      "Sharing elektron setara",
+      "Transfer elektron",
+      "Ikatan logam delokalisasi saja",
+      "Hidrogen bond saja"
+    ],
+    "answer": 1,
+    "explain": "Transfer.",
+    "time_sec": 33,
+    "id": 4
+  },
+  {
+    "topic": "Kovalen",
+    "q": "Ikatan kovalen melibatkan …",
+    "options": [
+      "Transfer penuh selalu",
+      "Pemakaian bersama elektron",
+      "Hanya gaya London",
+      "Hanya ion kompleks"
+    ],
+    "answer": 1,
+    "explain": "Sharing.",
+    "time_sec": 31,
+    "id": 5
+  },
+  {
+    "topic": "pH",
+    "q": "pH 3 berarti …",
+    "options": [
+      "Basa kuat",
+      "Asam",
+      "Netral",
+      "Garam murni wajib"
+    ],
+    "answer": 1,
+    "explain": "Asam.",
+    "time_sec": 20,
+    "id": 6
+  },
+  {
+    "topic": "Stoikiometri",
+    "q": "Koefisien reaksi menunjukan …",
+    "options": [
+      "Massa relatif saja",
+      "Perbandingan mol reaktan-produk",
+      "Warna larutan",
+      "Katalis"
+    ],
+    "answer": 1,
+    "explain": "Mol ratio.",
+    "time_sec": 29,
+    "id": 7
+  },
+  {
+    "topic": "Gas ideal",
+    "q": "PV = nRT",
+    "options": [
+      "Salah total",
+      "Persamaan gas ideal",
+      "Hanya cairan",
+      "Hanya padatan"
+    ],
+    "answer": 1,
+    "explain": "Ideal gas.",
+    "time_sec": 22,
+    "id": 8
+  },
+  {
+    "topic": "Termokimia",
+    "q": "Reaksi eksoterm …",
+    "options": [
+      "Menyerap kalor sistem",
+      "Melepas kalor ke lingkungan",
+      "ΔH selalu positif",
+      "Tidak ada perubahan energi"
+    ],
+    "answer": 1,
+    "explain": "Melepas kalor.",
+    "time_sec": 31,
+    "id": 9
+  },
+  {
+    "topic": "Laju",
+    "q": "Katalis berfungsi …",
+    "options": [
+      "Menggeser kesetimbangan selalu ke produk",
+      "Menurunkan energi aktivasi",
+      "Mengubah ΔH reaksi wajib",
+      "Menghapus produk"
+    ],
+    "answer": 1,
+    "explain": "Ea turun.",
+    "time_sec": 34,
+    "id": 10
+  },
+  {
+    "topic": "Kesetimbangan",
+    "q": "Kc besar berarti …",
+    "options": [
+      "Reaktan dominan",
+      "Produk relatif dominan saat setimbang",
+      "Tidak ada reaksi",
+      "Katalis habis"
+    ],
+    "answer": 1,
+    "explain": "Produk dominan.",
+    "time_sec": 29,
+    "id": 11
+  },
+  {
+    "topic": "Redoks",
+    "q": "Oksidasi adalah …",
+    "options": [
+      "Penangkapan elektron",
+      "Kehilangan elektron / naik oksidasi",
+      "Netralisasi asam basa saja",
+      "Pengendapan"
+    ],
+    "answer": 1,
+    "explain": "Loss e−.",
+    "time_sec": 33,
+    "id": 12
+  },
+  {
+    "topic": "Elektrokimia",
+    "q": "Pada sel volta, anode …",
+    "options": [
+      "Reduksi",
+      "Oksidasi",
+      "Tidak bereaksi",
+      "Hanya spekulator"
+    ],
+    "answer": 1,
+    "explain": "Oksidasi.",
+    "time_sec": 25,
+    "id": 13
+  },
+  {
+    "topic": "Larutan",
+    "q": "Molaritas (M) = …",
+    "options": [
+      "mol/kg pelarut",
+      "mol/L larutan",
+      "gram/L selalu",
+      "% massa saja"
+    ],
+    "answer": 1,
+    "explain": "mol/L.",
+    "time_sec": 22,
+    "id": 14
+  },
+  {
+    "topic": "Koligatif",
+    "q": "Sifat koligatif bergantung pada …",
+    "options": [
+      "Jenis partikel saja selalu",
+      "Jumlah partikel zat terlarut",
+      "Warna zat",
+      "Katalis"
+    ],
+    "answer": 1,
+    "explain": "Jumlah partikel.",
+    "time_sec": 30,
+    "id": 15
+  },
+  {
+    "topic": "Hidrokarbon",
+    "q": "Alkana umum rumus …",
+    "options": [
+      "CnH2n",
+      "CnH2n+2",
+      "CnH2n−2",
+      "CnHn"
+    ],
+    "answer": 1,
+    "explain": "CnH2n+2.",
+    "time_sec": 18,
+    "id": 16
+  },
+  {
+    "topic": "Isomer",
+    "q": "Isomer memiliki …",
+    "options": [
+      "Rumus molekul beda",
+      "Rumus sama, struktur beda",
+      "Neutron sama proton beda",
+      "pH sama selalu"
+    ],
+    "answer": 1,
+    "explain": "Struktur beda.",
+    "time_sec": 30,
+    "id": 17
+  },
+  {
+    "topic": "Polimer",
+    "q": "Polimer terbentuk dari …",
+    "options": [
+      "Proton",
+      "Monomer",
+      "Isotop saja",
+      "Katalis tanpa monomer"
+    ],
+    "answer": 1,
+    "explain": "Monomer.",
+    "time_sec": 25,
+    "id": 18
+  },
+  {
+    "topic": "Asam basa",
+    "q": "HCl di air adalah asam …",
+    "options": [
+      "Lemah",
+      "Kuat",
+      "Netral",
+      "Buffer murni"
+    ],
+    "answer": 1,
+    "explain": "Kuat.",
+    "time_sec": 20,
+    "id": 19
+  },
+  {
+    "topic": "Buffer",
+    "q": "Larutan penyangga mempertahankan …",
+    "options": [
+      "Warna",
+      "pH relatif stabil",
+      "Massa jenis wajib",
+      "Titik didih saja"
+    ],
+    "answer": 1,
+    "explain": "pH stabil.",
+    "time_sec": 27,
+    "id": 20
+  },
+  {
+    "topic": "Kelarutan",
+    "q": "Ksp terkait …",
+    "options": [
+      "Laju reaksi gas",
+      "Kelarutan endapan",
+      "pH kuat saja",
+      "Tekanan osmotik murni tanpa zat"
+    ],
+    "answer": 1,
+    "explain": "Kelarutan.",
+    "time_sec": 26,
+    "id": 21
+  },
+  {
+    "topic": "Radioaktif",
+    "q": "Paruh waktu adalah …",
+    "options": [
+      "Waktu reaksi kimia biasa",
+      "Waktu hingga jumlah inti tinggal setengah",
+      "Waktu didih",
+      "Waktu netralisasi"
+    ],
+    "answer": 1,
+    "explain": "t1/2.",
+    "time_sec": 32,
+    "id": 22
+  },
+  {
+    "topic": "Tabel periodik",
+    "q": "Unsur dalam satu golongan cenderung …",
+    "options": [
+      "Elektron valensi mirip",
+      "Nomor massa identik wajib",
+      "Tidak reaktif sama sekali",
+      "Gas mulia semua"
+    ],
+    "answer": 0,
+    "explain": "Valensi mirip.",
+    "time_sec": 34,
+    "id": 23
+  },
+  {
+    "topic": "Reaksi",
+    "q": "Reaksi pengendapan menghasilkan …",
+    "options": [
+      "Gas saja selalu",
+      "Endapan padat",
+      "Hanya panas tanpa zat",
+      "Hanya warna tanpa produk"
+    ],
+    "answer": 1,
+    "explain": "Endapan.",
+    "time_sec": 30,
+    "id": 24
+  },
+  {
+    "topic": "Keselamatan",
+    "q": "Material Safety Data Sheet (MSDS) penting untuk …",
+    "options": [
+      "Resep masakan",
+      "Informasi bahaya & penanganan bahan",
+      "Jadwal ujian",
+      "Daftar hadir"
+    ],
+    "answer": 1,
+    "explain": "Keselamatan bahan.",
+    "time_sec": 31,
+    "id": 25
+  }
+]

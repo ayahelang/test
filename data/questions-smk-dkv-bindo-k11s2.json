@@ -1,7 +1,7 @@
 [
   {
     "topic": "Teks",
-    "q": "[dkvBI11S2] Teks prosedur bertujuan …",
+    "q": "Teks prosedur bertujuan …",
     "options": [
       "Menceritakan konflik",
       "Menjelaskan langkah melakukan sesuatu",
@@ -15,7 +15,7 @@
   },
   {
     "topic": "Argumentasi",
-    "q": "[dkvBI11S2] Kalimat tesis dalam teks eksposisi …",
+    "q": "Kalimat tesis dalam teks eksposisi …",
     "options": [
       "Contoh rinci saja",
       "Pernyataan pendapat utama",
@@ -29,7 +29,7 @@
   },
   {
     "topic": "Fakta opini",
-    "q": "[dkvBI11S2] 'Menurut saya kebijakan itu kurang tepat' termasuk …",
+    "q": "'Menurut saya kebijakan itu kurang tepat' termasuk …",
     "options": [
       "Fakta ilmiah",
       "Opini",
@@ -43,7 +43,7 @@
   },
   {
     "topic": "Paragraf",
-    "q": "[dkvBI11S2] Kalimat penjelas berfungsi …",
+    "q": "Kalimat penjelas berfungsi …",
     "options": [
       "Mengganti ide pokok",
       "Mendukung ide pokok",
@@ -57,7 +57,7 @@
   },
   {
     "topic": "Majas",
-    "q": "[dkvBI11S2] 'Tangannya sejuk seperti embun' …",
+    "q": "'Tangannya sejuk seperti embun' …",
     "options": [
       "Hiperbola murni",
       "Simile/perumpamaan",
@@ -71,7 +71,7 @@
   },
   {
     "topic": "Ejaan",
-    "q": "[dkvBI11S2] Bentuk baku …",
+    "q": "Bentuk baku …",
     "options": [
       "Aktifitas",
       "Aktivitas",
@@ -85,7 +85,7 @@
   },
   {
     "topic": "Surat",
-    "q": "[dkvBI11S2] Bagian surat resmi yang memuat topik singkat …",
+    "q": "Bagian surat resmi yang memuat topik singkat …",
     "options": [
       "Tembusan",
       "Perihal",
@@ -99,7 +99,7 @@
   },
   {
     "topic": "Resensi",
-    "q": "[dkvBI11S2] Resensi karya fokus pada …",
+    "q": "Resensi karya fokus pada …",
     "options": [
       "Hanya harga cetak",
       "Ringkasan + penilaian kritis",
@@ -113,7 +113,7 @@
   },
   {
     "topic": "Puisi",
-    "q": "[dkvBI11S2] Pengulangan bunyi akhir baris disebut …",
+    "q": "Pengulangan bunyi akhir baris disebut …",
     "options": [
       "Latar",
       "Rima",
@@ -127,7 +127,7 @@
   },
   {
     "topic": "Drama",
-    "q": "[dkvBI11S2] Percakapan tokoh dalam naskah …",
+    "q": "Percakapan tokoh dalam naskah …",
     "options": [
       "Narasi narator saja",
       "Dialog",
@@ -141,7 +141,7 @@
   },
   {
     "topic": "Pidato",
-    "q": "[dkvBI11S2] Bagian pembuka pidato biasanya berisi …",
+    "q": "Bagian pembuka pidato biasanya berisi …",
     "options": [
       "Kesimpulan data",
       "Salam dan pengantar topik",
@@ -155,7 +155,7 @@
   },
   {
     "topic": "Artikel",
-    "q": "[dkvBI11S2] Struktur artikel ilmiah populer yang baik …",
+    "q": "Struktur artikel ilmiah populer yang baik …",
     "options": [
       "Hanya opini tanpa data",
       "Pendahuluan–isi–penutup berdasar fakta",
@@ -169,7 +169,7 @@
   },
   {
     "topic": "Kalimat",
-    "q": "[dkvBI11S2] Kalimat efektif …",
+    "q": "Kalimat efektif …",
     "options": [
       "Banyak pengulangan tanpa perlu",
       "Hemat, jelas, baku",
@@ -183,7 +183,7 @@
   },
   {
     "topic": "Konjungsi",
-    "q": "[dkvBI11S2] Konjungsi sebab …",
+    "q": "Konjungsi sebab …",
     "options": [
       "Meskipun",
       "Karena",
@@ -197,7 +197,7 @@
   },
   {
     "topic": "Ide pokok",
-    "q": "[dkvBI11S2] Ide pokok paragraf biasanya terletak …",
+    "q": "Ide pokok paragraf biasanya terletak …",
     "options": [
       "Hanya di catatan kaki",
       "Kalimat utama (awal/akhir)",
@@ -211,7 +211,7 @@
   },
   {
     "topic": "Parafrasa",
-    "q": "[dkvBI11S2] Memparafrase berarti …",
+    "q": "Memparafrase berarti …",
     "options": [
       "Menyalin utuh tanpa ubah",
       "Mengungkapkan ulang dengan bahasa sendiri",
@@ -225,7 +225,7 @@
   },
   {
     "topic": "Sitasi",
-    "q": "[dkvBI11S2] Mengutip ide orang lain tanpa menyebut sumber berisiko …",
+    "q": "Mengutip ide orang lain tanpa menyebut sumber berisiko …",
     "options": [
       "Fair use otomatis",
       "Plagiarisme",
@@ -239,7 +239,7 @@
   },
   {
     "topic": "Jenis teks",
-    "q": "[dkvBI11S2] Teks yang mengajak melakukan aksi disebut …",
+    "q": "Teks yang mengajak melakukan aksi disebut …",
     "options": [
       "Deskripsi benda",
       "Persuasi",
@@ -253,7 +253,7 @@
   },
   {
     "topic": "Kohesi",
-    "q": "[dkvBI11S2] Kata 'namun' menandai hubungan …",
+    "q": "Kata 'namun' menandai hubungan …",
     "options": [
       "Penambahan sejalan",
       "Pertentangan",
@@ -267,7 +267,7 @@
   },
   {
     "topic": "Ringkasan",
-    "q": "[dkvBI11S2] Ringkasan yang baik …",
+    "q": "Ringkasan yang baik …",
     "options": [
       "Menyalin semua contoh panjang",
       "Menyimpan ide penting ringkas",
@@ -281,7 +281,7 @@
   },
   {
     "topic": "Wawancara",
-    "q": "[dkvBI11S2] Pertanyaan terbuka dalam wawancara bertujuan …",
+    "q": "Pertanyaan terbuka dalam wawancara bertujuan …",
     "options": [
       "Jawaban ya/tidak saja",
       "Menggali penjelasan lebih dalam",
@@ -295,7 +295,7 @@
   },
   {
     "topic": "Debat",
-    "q": "[dkvBI11S2] Dalam debat, argumen kuat ditopang …",
+    "q": "Dalam debat, argumen kuat ditopang …",
     "options": [
       "Emosi semata",
       "Data/logika relevan",
@@ -309,7 +309,7 @@
   },
   {
     "topic": "Cerpen",
-    "q": "[dkvBI11S2] Konflik dalam cerpen berfungsi …",
+    "q": "Konflik dalam cerpen berfungsi …",
     "options": [
       "Mengisi halaman kosong",
       "Menggerakkan alur cerita",
@@ -323,7 +323,7 @@
   },
   {
     "topic": "Laporan",
-    "q": "[dkvBI11S2] Laporan kegiatan sebaiknya memuat …",
+    "q": "Laporan kegiatan sebaiknya memuat …",
     "options": [
       "Hanya foto tanpa teks",
       "Tujuan, pelaksanaan, hasil, saran",
@@ -337,7 +337,7 @@
   },
   {
     "topic": "Media",
-    "q": "[dkvBI11S2] Literasi media menekankan kemampuan …",
+    "q": "Literasi media menekankan kemampuan …",
     "options": [
       "Percaya semua judul",
       "Menilai kredibilitas informasi",

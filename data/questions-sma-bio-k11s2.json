@@ -1,0 +1,352 @@
+[
+  {
+    "topic": "Sel",
+    "q": "Organel respirasi sel eukariotik …",
+    "options": [
+      "Kloroplas saja",
+      "Mitokondria",
+      "Ribosom kasar saja",
+      "Dinding sel"
+    ],
+    "answer": 1,
+    "explain": "Mitokondria.",
+    "time_sec": 28,
+    "id": 1
+  },
+  {
+    "topic": "DNA",
+    "q": "DNA membawa …",
+    "options": [
+      "Energi ATP saja",
+      "Informasi genetik",
+      "Hanya protein siap pakai",
+      "Lipid membran saja"
+    ],
+    "answer": 1,
+    "explain": "Genetik.",
+    "time_sec": 27,
+    "id": 2
+  },
+  {
+    "topic": "Enzim",
+    "q": "Enzim bekerja sebagai …",
+    "options": [
+      "Substrat habis selalu",
+      "Katalis biologis",
+      "Hormon saja",
+      "Antibodi saja"
+    ],
+    "answer": 1,
+    "explain": "Katalis.",
+    "time_sec": 28,
+    "id": 3
+  },
+  {
+    "topic": "Fotosintesis",
+    "q": "Produk gas fotosintesis …",
+    "options": [
+      "CO₂",
+      "O₂",
+      "N₂",
+      "CH₄"
+    ],
+    "answer": 1,
+    "explain": "O₂.",
+    "time_sec": 18,
+    "id": 4
+  },
+  {
+    "topic": "Respirasi",
+    "q": "Respirasi aerob menghasilkan ATP … dibanding anaerob",
+    "options": [
+      "Lebih sedikit",
+      "Lebih banyak",
+      "Sama persis",
+      "Nol"
+    ],
+    "answer": 1,
+    "explain": "Lebih banyak.",
+    "time_sec": 28,
+    "id": 5
+  },
+  {
+    "topic": "Genetika",
+    "q": "Alel adalah …",
+    "options": [
+      "Jenis organel",
+      "Varian gen",
+      "Jenis jaringan",
+      "Fase mitosis saja"
+    ],
+    "answer": 1,
+    "explain": "Varian gen.",
+    "time_sec": 25,
+    "id": 6
+  },
+  {
+    "topic": "Mendel",
+    "q": "Hukum segregasi menyatakan alel …",
+    "options": [
+      "Tidak pernah berpisah",
+      "Berpisah saat pembentukan gamet",
+      "Bergabung di mitokondria",
+      "Hilang saat interfase"
+    ],
+    "answer": 1,
+    "explain": "Segregasi gamet.",
+    "time_sec": 34,
+    "id": 7
+  },
+  {
+    "topic": "Evolusi",
+    "q": "Seleksi alam bekerja pada …",
+    "options": [
+      "Individu/fenotipe di populasi",
+      "Fosil saja",
+      "Hanya laboratorium",
+      "Hanya tanaman pertanian"
+    ],
+    "answer": 0,
+    "explain": "Populasi/fenotipe.",
+    "time_sec": 33,
+    "id": 8
+  },
+  {
+    "topic": "Ekologi",
+    "q": "Produsen ekosistem …",
+    "options": [
+      "Karnivora puncak",
+      "Autotrof fotosintetik",
+      "Detritivor saja",
+      "Parasit obligat"
+    ],
+    "answer": 1,
+    "explain": "Autotrof.",
+    "time_sec": 29,
+    "id": 9
+  },
+  {
+    "topic": "Rantai makanan",
+    "q": "Energi antar trofik cenderung …",
+    "options": [
+      "Bertambah 100%",
+      "Berkurang (≈10% rule)",
+      "Konstan tanpa hilang",
+      "Tak terukur"
+    ],
+    "answer": 1,
+    "explain": "Hilang tiap tingkat.",
+    "time_sec": 26,
+    "id": 10
+  },
+  {
+    "topic": "Sistem tubuh",
+    "q": "Paru-paru termasuk sistem …",
+    "options": [
+      "Pencernaan",
+      "Pernapasan",
+      "Ekskresi ginjal saja",
+      "Endokrin murni"
+    ],
+    "answer": 1,
+    "explain": "Pernapasan.",
+    "time_sec": 26,
+    "id": 11
+  },
+  {
+    "topic": "Homeostasis",
+    "q": "Homeostasis adalah …",
+    "options": [
+      "Pertumbuhan tumor",
+      "Menjaga kestabilan lingkungan internal",
+      "Mutasi gen",
+      "Fertilisasi"
+    ],
+    "answer": 1,
+    "explain": "Keseimbangan internal.",
+    "time_sec": 30,
+    "id": 12
+  },
+  {
+    "topic": "Imun",
+    "q": "Antibodi diproduksi oleh …",
+    "options": [
+      "Eritrosit",
+      "Limfosit B (plasma)",
+      "Trombosit saja",
+      "Osteosit"
+    ],
+    "answer": 1,
+    "explain": "B cells.",
+    "time_sec": 26,
+    "id": 13
+  },
+  {
+    "topic": "Virus",
+    "q": "Virus hanya bereplikasi …",
+    "options": [
+      "Di medium agar murni tanpa sel",
+      "Di dalam sel inang",
+      "Di udara kosong",
+      "Di batu"
+    ],
+    "answer": 1,
+    "explain": "Inang.",
+    "time_sec": 29,
+    "id": 14
+  },
+  {
+    "topic": "Biotek",
+    "q": "PCR digunakan untuk …",
+    "options": [
+      "Mengamplifikasi DNA",
+      "Mengukur pH",
+      "Menimbang massa",
+      "Mengukur tekanan darah"
+    ],
+    "answer": 0,
+    "explain": "Amplifikasi DNA.",
+    "time_sec": 27,
+    "id": 15
+  },
+  {
+    "topic": "Sel",
+    "q": "Difusi adalah gerak zat …",
+    "options": [
+      "Melawan gradien dengan ATP selalu",
+      "Menuruti gradien konsentrasi",
+      "Hanya aktif transport",
+      "Hanya endositosis"
+    ],
+    "answer": 1,
+    "explain": "Turuti gradien.",
+    "time_sec": 34,
+    "id": 16
+  },
+  {
+    "topic": "Mitosis",
+    "q": "Hasil mitosis …",
+    "options": [
+      "4 sel haploid",
+      "2 sel diploid identik (umum)",
+      "Zigot hanya",
+      "Gamet selalu"
+    ],
+    "answer": 1,
+    "explain": "2 diploid.",
+    "time_sec": 25,
+    "id": 17
+  },
+  {
+    "topic": "Meiosis",
+    "q": "Meiosis menghasilkan …",
+    "options": [
+      "Sel tubuh identik",
+      "Gamet haploid",
+      "Hanya jaringan meristem",
+      "Hanya bakteri"
+    ],
+    "answer": 1,
+    "explain": "Haploid.",
+    "time_sec": 27,
+    "id": 18
+  },
+  {
+    "topic": "Ekosistem",
+    "q": "Biodiversitas tinggi cenderung …",
+    "options": [
+      "Lebih rapuh selalu tanpa kecuali",
+      "Lebih resilien terhadap gangguan tertentu",
+      "Tidak relevan",
+      "Menghapus rantai makanan"
+    ],
+    "answer": 1,
+    "explain": "Resilien.",
+    "time_sec": 36,
+    "id": 19
+  },
+  {
+    "topic": "Pencemaran",
+    "q": "Eutrofikasi terkait …",
+    "options": [
+      "Kekurangan nutrien ekstrem",
+      "Kelebihan nutrien di perairan",
+      "Hanya suara bising",
+      "Radiasi UV saja"
+    ],
+    "answer": 1,
+    "explain": "Nutrien berlebih.",
+    "time_sec": 31,
+    "id": 20
+  },
+  {
+    "topic": "Jaringan",
+    "q": "Jaringan yang mengangkut air pada tumbuhan …",
+    "options": [
+      "Floem saja",
+      "Xilem",
+      "Epidermis saja",
+      "Kambium saja selalu tanpa xilem"
+    ],
+    "answer": 1,
+    "explain": "Xilem.",
+    "time_sec": 30,
+    "id": 21
+  },
+  {
+    "topic": "Hormon",
+    "q": "Insulin mengatur …",
+    "options": [
+      "Kadar gula darah",
+      "Detak hanya saat olahraga ekstrem",
+      "Warna mata",
+      "Tinggi tulang saja tanpa kalsium"
+    ],
+    "answer": 0,
+    "explain": "Gula darah.",
+    "time_sec": 31,
+    "id": 22
+  },
+  {
+    "topic": "Saraf",
+    "q": "Impuls saraf bersifat …",
+    "options": [
+      "Hormon darah semata",
+      "Listrik-kimiawi sepanjang neuron",
+      "Hanya gravitasi",
+      "Hanya difusi O₂"
+    ],
+    "answer": 1,
+    "explain": "Elektrokimia.",
+    "time_sec": 30,
+    "id": 23
+  },
+  {
+    "topic": "Evolusi bukti",
+    "q": "Homologi organ menunjang …",
+    "options": [
+      "Desain acak tanpa hubungan",
+      "Hubungan kekerabatan evolusioner",
+      "Hanya konvergensi selalu",
+      "Mutasi netral saja"
+    ],
+    "answer": 1,
+    "explain": "Kekerabatan.",
+    "time_sec": 36,
+    "id": 24
+  },
+  {
+    "topic": "Bioproses",
+    "q": "Fermentasi oleh yeast menghasilkan …",
+    "options": [
+      "Oksigen murni",
+      "Alkohol/CO₂ (tergantung jalur)",
+      "Nitrogen cair",
+      "Selulosa saja"
+    ],
+    "answer": 1,
+    "explain": "Alkohol/CO₂.",
+    "time_sec": 30,
+    "id": 25
+  }
+]

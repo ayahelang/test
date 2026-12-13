@@ -1,7 +1,7 @@
 [
   {
     "topic": "Fungsi",
-    "q": "[bcMTK11S1] f(x)=2x−3. Nilai f(5) …",
+    "q": "f(x)=2x−3. Nilai f(5) …",
     "options": [
       "5",
       "7",
@@ -15,7 +15,7 @@
   },
   {
     "topic": "Persamaan",
-    "q": "[bcMTK11S1] Akar dari x²−5x+6=0 adalah …",
+    "q": "Akar dari x²−5x+6=0 adalah …",
     "options": [
       "1 dan 6",
       "2 dan 3",
@@ -29,7 +29,7 @@
   },
   {
     "topic": "Logaritma",
-    "q": "[bcMTK11S1] log₁₀ 1000 = …",
+    "q": "log₁₀ 1000 = …",
     "options": [
       "2",
       "3",
@@ -43,7 +43,7 @@
   },
   {
     "topic": "Trigonometri",
-    "q": "[bcMTK11S1] sin 30° = …",
+    "q": "sin 30° = …",
     "options": [
       "1",
       "1/2",
@@ -57,7 +57,7 @@
   },
   {
     "topic": "Barisan",
-    "q": "[bcMTK11S1] Suku ke-5 barisan aritmetika a=3, b=2 …",
+    "q": "Suku ke-5 barisan aritmetika a=3, b=2 …",
     "options": [
       "9",
       "11",
@@ -71,7 +71,7 @@
   },
   {
     "topic": "Peluang",
-    "q": "[bcMTK11S1] Peluang angka genap dadu adil …",
+    "q": "Peluang angka genap dadu adil …",
     "options": [
       "1/6",
       "1/3",
@@ -85,7 +85,7 @@
   },
   {
     "topic": "Limit",
-    "q": "[bcMTK11S1] lim x→2 (x²−4)/(x−2) …",
+    "q": "lim x→2 (x²−4)/(x−2) …",
     "options": [
       "0",
       "2",
@@ -99,7 +99,7 @@
   },
   {
     "topic": "Turunan",
-    "q": "[bcMTK11S1] Turunan f(x)=x³ …",
+    "q": "Turunan f(x)=x³ …",
     "options": [
       "x²",
       "3x²",
@@ -113,7 +113,7 @@
   },
   {
     "topic": "Integral",
-    "q": "[bcMTK11S1] ∫ 2x dx …",
+    "q": "∫ 2x dx …",
     "options": [
       "x²+C",
       "2x²+C",
@@ -127,7 +127,7 @@
   },
   {
     "topic": "Matriks",
-    "q": "[bcMTK11S1] Determinan matriks [2 1; 0 3] …",
+    "q": "Determinan matriks [2 1; 0 3] …",
     "options": [
       "5",
       "6",
@@ -141,7 +141,7 @@
   },
   {
     "topic": "Vektor",
-    "q": "[bcMTK11S1] Panjang vektor 〈3,4〉 …",
+    "q": "Panjang vektor 〈3,4〉 …",
     "options": [
       "5",
       "7",
@@ -155,7 +155,7 @@
   },
   {
     "topic": "Statistika",
-    "q": "[bcMTK11S1] Median 2,4,6,8,10 …",
+    "q": "Median 2,4,6,8,10 …",
     "options": [
       "4",
       "6",
@@ -169,7 +169,7 @@
   },
   {
     "topic": "Eksponen",
-    "q": "[bcMTK11S1] 2⁵ = …",
+    "q": "2⁵ = …",
     "options": [
       "16",
       "32",
@@ -183,7 +183,7 @@
   },
   {
     "topic": "Persamaan garis",
-    "q": "[bcMTK11S1] Gradien garis 2x−y+3=0 …",
+    "q": "Gradien garis 2x−y+3=0 …",
     "options": [
       "2",
       "−2",
@@ -197,7 +197,7 @@
   },
   {
     "topic": "Lingkaran",
-    "q": "[bcMTK11S1] Persamaan lingkaran pusat (0,0) r=5 …",
+    "q": "Persamaan lingkaran pusat (0,0) r=5 …",
     "options": [
       "x²+y²=5",
       "x²+y²=25",
@@ -211,7 +211,7 @@
   },
   {
     "topic": "Program linear",
-    "q": "[bcMTK11S1] Daerah penyelesaian sistem pertidaksamaan linear disebut …",
+    "q": "Daerah penyelesaian sistem pertidaksamaan linear disebut …",
     "options": [
       "Titik potong saja",
       "Daerah feasible",
@@ -225,7 +225,7 @@
   },
   {
     "topic": "Induksi",
-    "q": "[bcMTK11S1] Langkah membuktikan n=1 pada induksi disebut …",
+    "q": "Langkah membuktikan n=1 pada induksi disebut …",
     "options": [
       "Langkah induksi",
       "Basis induksi",
@@ -239,7 +239,7 @@
   },
   {
     "topic": "Kombinatorik",
-    "q": "[bcMTK11S1] 5! = …",
+    "q": "5! = …",
     "options": [
       "20",
       "60",
@@ -253,7 +253,7 @@
   },
   {
     "topic": "Pangkat",
-    "q": "[bcMTK11S1] (a²)³ = …",
+    "q": "(a²)³ = …",
     "options": [
       "a⁵",
       "a⁶",
@@ -267,7 +267,7 @@
   },
   {
     "topic": "Persamaan kuadrat",
-    "q": "[bcMTK11S1] Diskriminan ax²+bx+c …",
+    "q": "Diskriminan ax²+bx+c …",
     "options": [
       "b²−4ac",
       "b²+4ac",
@@ -281,7 +281,7 @@
   },
   {
     "topic": "Fungsi komposisi",
-    "q": "[bcMTK11S1] (f∘g)(x) berarti …",
+    "q": "(f∘g)(x) berarti …",
     "options": [
       "f(x)·g(x)",
       "f(g(x))",
@@ -295,7 +295,7 @@
   },
   {
     "topic": "Suku banyak",
-    "q": "[bcMTK11S1] Derajat polinomial 3x³+2x−1 …",
+    "q": "Derajat polinomial 3x³+2x−1 …",
     "options": [
       "1",
       "2",
@@ -309,7 +309,7 @@
   },
   {
     "topic": "Nilai mutlak",
-    "q": "[bcMTK11S1] |−7| = …",
+    "q": "|−7| = …",
     "options": [
       "−7",
       "7",
@@ -323,7 +323,7 @@
   },
   {
     "topic": "Rasio",
-    "q": "[bcMTK11S1] 3:4 = 9:x → x= …",
+    "q": "3:4 = 9:x → x= …",
     "options": [
       "10",
       "12",
@@ -337,7 +337,7 @@
   },
   {
     "topic": "Aplikasi",
-    "q": "[bcMTK11S1] Bunga tunggal 10%/tahun modal 1jt selama 2 tahun …",
+    "q": "Bunga tunggal 10%/tahun modal 1jt selama 2 tahun …",
     "options": [
       "Rp100.000",
       "Rp200.000",
