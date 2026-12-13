@@ -1,0 +1,352 @@
+[
+  {
+    "topic": "Jaringan Lokal",
+    "q": "Pada jaringan peer-to-peer, karakteristik utamanya adalah …",
+    "options": [
+      "Ada server dedicated yang mengelola resource",
+      "Setiap host dapat berperan sebagai client maupun server",
+      "Wajib pakai domain controller",
+      "Tidak bisa share printer"
+    ],
+    "answer": 1,
+    "explain": "P2P tidak memiliki server terpusat.",
+    "time_sec": 45,
+    "id": 1
+  },
+  {
+    "topic": "Switching",
+    "q": "MAC address table di switch dibangun melalui …",
+    "options": [
+      "Konfigurasi manual saja",
+      "Learning dari source MAC frame yang masuk",
+      "Broadcast terus-menerus",
+      "DHCP"
+    ],
+    "answer": 1,
+    "explain": "Switch belajar source MAC saat frame masuk port.",
+    "time_sec": 45,
+    "id": 2
+  },
+  {
+    "topic": "VLAN Konsep",
+    "q": "Manfaat utama VLAN adalah …",
+    "options": [
+      "Menambah kecepatan CPU",
+      "Segmentasi logis jaringan tanpa kabel fisik terpisah",
+      "Mengganti router",
+      "Menghapus kebutuhan IP"
+    ],
+    "answer": 1,
+    "explain": "VLAN memisahkan broadcast domain secara logis.",
+    "time_sec": 45,
+    "id": 3
+  },
+  {
+    "topic": "IP Static vs DHCP",
+    "q": "Kapan static IP lebih disarankan?",
+    "options": [
+      "Semua workstation user",
+      "Server, printer, dan perangkat infrastruktur kritikal",
+      "Laptop siswa",
+      "HP mobile"
+    ],
+    "answer": 1,
+    "explain": "Perangkat yang harus selalu reachable lebih baik static/reservation.",
+    "time_sec": 45,
+    "id": 4
+  },
+  {
+    "topic": "Subnetting Lanjut",
+    "q": "Network address dari 172.16.5.67/26 adalah …",
+    "options": [
+      "172.16.5.0",
+      "172.16.5.64",
+      "172.16.5.67",
+      "172.16.5.128"
+    ],
+    "answer": 1,
+    "explain": "Blok /26 = 64; 64 adalah network untuk range 64-127.",
+    "time_sec": 45,
+    "id": 5
+  },
+  {
+    "topic": "CLI",
+    "q": "Perintah Windows untuk menampilkan tabel routing …",
+    "options": [
+      "ipconfig /all",
+      "route print",
+      "netstat -a",
+      "tracert"
+    ],
+    "answer": 1,
+    "explain": "route print menampilkan routing table.",
+    "time_sec": 45,
+    "id": 6
+  },
+  {
+    "topic": "Wireless Security",
+    "q": "Protokol keamanan Wi-Fi yang saat ini direkomendasikan …",
+    "options": [
+      "WEP",
+      "WPA",
+      "WPA2/WPA3",
+      "Open"
+    ],
+    "answer": 2,
+    "explain": "WPA3 (atau minimal WPA2-AES) adalah standar aman.",
+    "time_sec": 45,
+    "id": 7
+  },
+  {
+    "topic": "Troubleshooting",
+    "q": "Ping ke gateway gagal, ping ke IP lokal sendiri berhasil. Kemungkinan …",
+    "options": [
+      "NIC rusak total",
+      "Masalah di layer 2/3 menuju gateway (kabel, port, IP gateway)",
+      "DNS rusak",
+      "Browser bermasalah"
+    ],
+    "answer": 1,
+    "explain": "Local ping OK → stack IP OK; gateway gagal → jalur ke gateway.",
+    "time_sec": 45,
+    "id": 8
+  },
+  {
+    "topic": "OSI vs TCP/IP",
+    "q": "Layer Network di OSI setara dengan … di TCP/IP",
+    "options": [
+      "Application",
+      "Internet",
+      "Transport",
+      "Network Access"
+    ],
+    "answer": 1,
+    "explain": "Internet Layer ≈ Network Layer.",
+    "time_sec": 45,
+    "id": 9
+  },
+  {
+    "topic": "Kabel Straight vs Cross",
+    "q": "Kabel cross-over digunakan untuk menghubungkan …",
+    "options": [
+      "PC ke switch",
+      "Switch ke router (modern auto-MDIX biasanya tidak perlu)",
+      "Dua perangkat sejenis (PC-PC) tanpa auto-MDIX",
+      "PC ke access point"
+    ],
+    "answer": 2,
+    "explain": "Tradisional cross untuk like-to-like devices.",
+    "time_sec": 45,
+    "id": 10
+  },
+  {
+    "topic": "DNS",
+    "q": "Fungsi DNS adalah …",
+    "options": [
+      "Assign IP otomatis",
+      "Resolve nama domain menjadi IP address",
+      "Enkripsi data",
+      "Routing paket"
+    ],
+    "answer": 1,
+    "explain": "DNS = Domain Name System.",
+    "time_sec": 45,
+    "id": 11
+  },
+  {
+    "topic": "Firewall Dasar",
+    "q": "Firewall stateful berbeda dari packet filter stateless karena …",
+    "options": [
+      "Lebih lambat selalu",
+      "Melacak state koneksi (connection tracking)",
+      "Hanya block port 80",
+      "Tidak bisa block IP"
+    ],
+    "answer": 1,
+    "explain": "Stateful memahami konteks session.",
+    "time_sec": 45,
+    "id": 12
+  },
+  {
+    "topic": "Monitoring",
+    "q": "Alat sederhana untuk cek latency ke server adalah …",
+    "options": [
+      "ipconfig",
+      "ping",
+      "netstat",
+      "arp"
+    ],
+    "answer": 1,
+    "explain": "ping mengukur RTT.",
+    "time_sec": 45,
+    "id": 13
+  },
+  {
+    "topic": "Backup",
+    "q": "Strategi backup 3-2-1 berarti …",
+    "options": [
+      "3 copy, 2 media berbeda, 1 offsite",
+      "3 hard disk di satu rak",
+      "Backup tiap 3 hari",
+      "Hanya cloud"
+    ],
+    "answer": 0,
+    "explain": "Aturan klasik ketahanan data.",
+    "time_sec": 45,
+    "id": 14
+  },
+  {
+    "topic": "IPv6 Dasar",
+    "q": "Panjang alamat IPv6 adalah …",
+    "options": [
+      "32 bit",
+      "64 bit",
+      "128 bit",
+      "256 bit"
+    ],
+    "answer": 2,
+    "explain": "IPv6 = 128-bit.",
+    "time_sec": 45,
+    "id": 15
+  },
+  {
+    "topic": "Port Security",
+    "q": "Port security di switch bertujuan …",
+    "options": [
+      "Mempercepat port",
+      "Membatasi jumlah/MAC address yang boleh di port tersebut",
+      "Mengubah warna LED",
+      "Disable VLAN"
+    ],
+    "answer": 1,
+    "explain": "Mencegah MAC flooding / unauthorized device.",
+    "time_sec": 45,
+    "id": 16
+  },
+  {
+    "topic": "NAT Konsep",
+    "q": "NAT terutama digunakan untuk …",
+    "options": [
+      "Mempercepat DNS",
+      "Menghemat IP public dengan mentranslasi private IP",
+      "Enkripsi HTTPS",
+      "Load balancing Layer 7"
+    ],
+    "answer": 1,
+    "explain": "NAT memungkinkan banyak host private share IP public.",
+    "time_sec": 45,
+    "id": 17
+  },
+  {
+    "topic": "Syslog",
+    "q": "Syslog berguna untuk …",
+    "options": [
+      "Mengirim email marketing",
+      "Mengumpulkan log event dari perangkat jaringan ke server pusat",
+      "Backup konfigurasi otomatis saja",
+      "Update firmware"
+    ],
+    "answer": 1,
+    "explain": "Centralized logging.",
+    "time_sec": 45,
+    "id": 18
+  },
+  {
+    "topic": "STP Dasar",
+    "q": "Spanning Tree Protocol mencegah …",
+    "options": [
+      "Virus",
+      "Loop Layer 2 di jaringan switched",
+      "Kehabisan IP",
+      "Overheating"
+    ],
+    "answer": 1,
+    "explain": "STP memblokir redundant path yang menyebabkan broadcast storm.",
+    "time_sec": 45,
+    "id": 19
+  },
+  {
+    "topic": "CLI Config",
+    "q": "Di Cisco-like CLI, mode untuk konfigurasi interface adalah …",
+    "options": [
+      "User EXEC",
+      "Privileged EXEC",
+      "Global config lalu interface config",
+      "ROM monitor"
+    ],
+    "answer": 2,
+    "explain": "configure terminal → interface …",
+    "time_sec": 45,
+    "id": 20
+  },
+  {
+    "topic": "Dokumentasi IP",
+    "q": "IP plan yang baik mencakup …",
+    "options": [
+      "Hanya daftar IP yang sudah dipakai",
+      "Range per VLAN/subnet, gateway, DHCP pool, static reservation",
+      "Hanya SSID",
+      "Hanya password Wi-Fi"
+    ],
+    "answer": 1,
+    "explain": "Perencanaan alamat yang terstruktur.",
+    "time_sec": 45,
+    "id": 21
+  },
+  {
+    "topic": "Power over Ethernet",
+    "q": "PoE memungkinkan …",
+    "options": [
+      "Transfer data lebih cepat",
+      "Mengirim daya listrik + data lewat kabel Ethernet",
+      "Mengganti fiber",
+      "Disable switch"
+    ],
+    "answer": 1,
+    "explain": "PoE = Power over Ethernet.",
+    "time_sec": 45,
+    "id": 22
+  },
+  {
+    "topic": "Antivirus vs Firewall",
+    "q": "Firewall jaringan terutama melindungi dari …",
+    "options": [
+      "File virus di USB",
+      "Traffic berbahaya dari jaringan",
+      "Blue screen",
+      "Overheat GPU"
+    ],
+    "answer": 1,
+    "explain": "Firewall fokus kontrol traffic.",
+    "time_sec": 45,
+    "id": 23
+  },
+  {
+    "topic": "Change Management",
+    "q": "Sebelum mengubah konfigurasi production switch, langkah bijak …",
+    "options": [
+      "Langsung write memory setelah ubah",
+      "Backup config, rencanakan window, uji di lab jika memungkinkan",
+      "Hapus VLAN lama dulu",
+      "Restart semua server"
+    ],
+    "answer": 1,
+    "explain": "Change control mengurangi downtime.",
+    "time_sec": 45,
+    "id": 24
+  },
+  {
+    "topic": "Softskill",
+    "q": "Saat klien marah karena jaringan down, respons profesional adalah …",
+    "options": [
+      "Debat siapa yang salah",
+      "Dengarkan, pastikan safety, kumpulkan fakta, komunikasikan estimasi perbaikan",
+      "Tinggalkan lokasi",
+      "Salahkan vendor"
+    ],
+    "answer": 1,
+    "explain": "Komunikasi tenang + fokus solusi.",
+    "time_sec": 45,
+    "id": 25
+  }
+]

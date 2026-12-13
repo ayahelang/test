@@ -1,0 +1,352 @@
+[
+  {
+    "topic": "Profesi Broadcast",
+    "q": "Produser dalam produksi televisi terutama bertanggung jawab …",
+    "options": [
+      "Hanya mengoperasikan kamera",
+      "Perencanaan, koordinasi sumber daya, dan memastikan program selesai sesuai brief",
+      "Hanya editing warna",
+      "Hanya audio mix"
+    ],
+    "answer": 1,
+    "explain": "Producer owns the production outcome.",
+    "time_sec": 48,
+    "id": 1
+  },
+  {
+    "topic": "K3 Studio",
+    "q": "Sebelum menyalakan lampu studio berdaya tinggi, teknisi harus …",
+    "options": [
+      "Langsung full power",
+      "Periksa kelistrikan, ventilasi, dan jarak aman dari bahan mudah terbakar",
+      "Matikan AC",
+      "Buka semua jendela tanpa perhitungan"
+    ],
+    "answer": 1,
+    "explain": "Safety first with lighting power.",
+    "time_sec": 48,
+    "id": 2
+  },
+  {
+    "topic": "Kamera Dasar",
+    "q": "Exposure yang terlalu rendah menghasilkan gambar …",
+    "options": [
+      "Overexposed",
+      "Underexposed (terlalu gelap)",
+      "Fokus sempurna otomatis",
+      "Tanpa noise"
+    ],
+    "answer": 1,
+    "explain": "Underexposed = too dark.",
+    "time_sec": 48,
+    "id": 3
+  },
+  {
+    "topic": "Komposisi",
+    "q": "Rule of thirds pada video digunakan untuk …",
+    "options": [
+      "Memusatkan subjek selalu",
+      "Menempatkan poin minat pada perpotongan grid agar dinamis",
+      "Menghapus background",
+      "Zoom maksimal"
+    ],
+    "answer": 1,
+    "explain": "Dynamic composition.",
+    "time_sec": 48,
+    "id": 4
+  },
+  {
+    "topic": "Shot Size",
+    "q": "Close-up terutama dipakai untuk …",
+    "options": [
+      "Menunjukkan lokasi luas",
+      "Menampilkan emosi/detail wajah atau objek penting",
+      "Establishing shot",
+      "Hanya b-roll langit"
+    ],
+    "answer": 1,
+    "explain": "Emotion & detail.",
+    "time_sec": 48,
+    "id": 5
+  },
+  {
+    "topic": "White Balance",
+    "q": "White balance yang salah menyebabkan …",
+    "options": [
+      "Fokus hilang",
+      "Cast warna tidak natural (kebiruan/kekuningan)",
+      "Audio drop",
+      "Memory penuh"
+    ],
+    "answer": 1,
+    "explain": "Color temperature mismatch.",
+    "time_sec": 48,
+    "id": 6
+  },
+  {
+    "topic": "Audio Dasar",
+    "q": "Mikrofon lavaliere cocok untuk …",
+    "options": [
+      "Ambil ambience jauh",
+      "Dialog talent dengan hands-free dan relatif konsisten",
+      "Hanya musik live",
+      "Outdoor wind tanpa filter"
+    ],
+    "answer": 1,
+    "explain": "Lavalier = discrete dialogue.",
+    "time_sec": 48,
+    "id": 7
+  },
+  {
+    "topic": "Storyboard",
+    "q": "Storyboard membantu tim …",
+    "options": [
+      "Menghapus naskah",
+      "Menyelaraskan visual shot-by-shot sebelum shooting",
+      "Mengganti editor",
+      "Hanya warna grading"
+    ],
+    "answer": 1,
+    "explain": "Previsualization.",
+    "time_sec": 48,
+    "id": 8
+  },
+  {
+    "topic": "Naskah",
+    "q": "Format naskah AV yang jelas memisahkan …",
+    "options": [
+      "Hanya dialog",
+      "Visual description dan audio/dialog secara kolom atau struktur baku",
+      "Hanya kamera",
+      "Budget"
+    ],
+    "answer": 1,
+    "explain": "Clear AV script structure.",
+    "time_sec": 48,
+    "id": 9
+  },
+  {
+    "topic": "Editing Dasar",
+    "q": "Cut yang baik memperhatikan …",
+    "options": [
+      "Hanya panjang file",
+      "Kontinuitas, timing emosi, dan motivasi pergantian shot",
+      "Random jump",
+      "Hanya efek transisi"
+    ],
+    "answer": 1,
+    "explain": "Motivated cuts.",
+    "time_sec": 48,
+    "id": 10
+  },
+  {
+    "topic": "Timeline",
+    "q": "Di NLE, video track biasanya di atas audio agar …",
+    "options": [
+      "Tidak ada alasan",
+      "Organisasi jelas: picture dan sound terpisah namun tersinkron",
+      "Menghapus audio",
+      "Export otomatis"
+    ],
+    "answer": 1,
+    "explain": "Organizational convention.",
+    "time_sec": 48,
+    "id": 11
+  },
+  {
+    "topic": "Format Video",
+    "q": "Frame rate 25/25p atau 30p umum untuk …",
+    "options": [
+      "Hanya slow motion ekstrem",
+      "Program televisi/online standar (tergantung region)",
+      "Hanya foto",
+      "Audio only"
+    ],
+    "answer": 1,
+    "explain": "Broadcast/online standards.",
+    "time_sec": 48,
+    "id": 12
+  },
+  {
+    "topic": "Resolusi",
+    "q": "1080p berarti …",
+    "options": [
+      "720 garis",
+      "1920×1080 progressive",
+      "4K",
+      "SD only"
+    ],
+    "answer": 1,
+    "explain": "Full HD progressive.",
+    "time_sec": 48,
+    "id": 13
+  },
+  {
+    "topic": "Lighting 3-Point",
+    "q": "Key light berfungsi sebagai …",
+    "options": [
+      "Isi bayangan saja",
+      "Sumber cahaya utama yang membentuk dimensi subjek",
+      "Hanya backlight",
+      "Ambient room"
+    ],
+    "answer": 1,
+    "explain": "Key = primary.",
+    "time_sec": 48,
+    "id": 14
+  },
+  {
+    "topic": "Fill Light",
+    "q": "Fill light bertujuan …",
+    "options": [
+      "Menciptakan bayangan keras",
+      "Mengurangi kontras bayangan dari key light",
+      "Mengganti key",
+      "Hanya warna gel"
+    ],
+    "answer": 1,
+    "explain": "Fill softens shadows.",
+    "time_sec": 48,
+    "id": 15
+  },
+  {
+    "topic": "Backlight",
+    "q": "Backlight/rim membantu …",
+    "options": [
+      "Membuat subjek menyatu background",
+      "Memisahkan subjek dari background (edge definition)",
+      "Menghilangkan key",
+      "Hanya lantai"
+    ],
+    "answer": 1,
+    "explain": "Separation.",
+    "time_sec": 48,
+    "id": 16
+  },
+  {
+    "topic": "Jurnalistik AV",
+    "q": "Nilai berita yang kuat mencakup …",
+    "options": [
+      "Hanya opini editor",
+      "Aktualitas, kedekatan, dampak, dan fakta terverifikasi",
+      "Clickbait tanpa sumber",
+      "Hanya gambar indah"
+    ],
+    "answer": 1,
+    "explain": "News values + verification.",
+    "time_sec": 48,
+    "id": 17
+  },
+  {
+    "topic": "Etika Liputan",
+    "q": "Menyembunyikan identitas narasumber rentan dilakukan dengan …",
+    "options": [
+      "Menampilkan wajah full tanpa izin",
+      "Teknik visual/audio yang melindungi identitas sesuai kesepakatan",
+      "Memalsukan fakta",
+      "Mengedit agar salah konteks"
+    ],
+    "answer": 1,
+    "explain": "Protection of vulnerable sources.",
+    "time_sec": 48,
+    "id": 18
+  },
+  {
+    "topic": "Rundown",
+    "q": "Rundown siaran berisi …",
+    "options": [
+      "Hanya daftar lagu",
+      "Urutan segmen, durasi, dan elemen teknis/siaran",
+      "Hanya nama host",
+      "Budget iklan saja"
+    ],
+    "answer": 1,
+    "explain": "Run of show.",
+    "time_sec": 48,
+    "id": 19
+  },
+  {
+    "topic": "Live vs Record",
+    "q": "Keunggulan rekaman (taped) dibanding live murni …",
+    "options": [
+      "Tidak bisa diedit",
+      "Bisa dikontrol kualitas, diulang take, dan diamankan sebelum tayang",
+      "Selalu lebih mahal",
+      "Tidak butuh kru"
+    ],
+    "answer": 1,
+    "explain": "Control & safety.",
+    "time_sec": 48,
+    "id": 20
+  },
+  {
+    "topic": "Metadata",
+    "q": "Menulis metadata shot (scene, take, note) penting agar …",
+    "options": [
+      "File lebih besar",
+      "Organisasi footage mudah saat editing",
+      "Kamera lebih panas",
+      "Baterai hemat"
+    ],
+    "answer": 1,
+    "explain": "Findability in post.",
+    "time_sec": 48,
+    "id": 21
+  },
+  {
+    "topic": "Backup Footage",
+    "q": "Praktik aman media shooting …",
+    "options": [
+      "Hanya satu kartu",
+      "Offload segera, checksum/verify, backup ganda",
+      "Format kartu di lokasi tanpa salin",
+      "Hapus di kamera langsung"
+    ],
+    "answer": 1,
+    "explain": "Never trust a single copy.",
+    "time_sec": 48,
+    "id": 22
+  },
+  {
+    "topic": "Hak Cipta",
+    "q": "Menggunakan lagu populer tanpa lisensi di program YouTube monetized …",
+    "options": [
+      "Selalu aman fair use",
+      "Berisiko claim/copyright strike",
+      "Wajib",
+      "Tidak pernah bermasalah"
+    ],
+    "answer": 1,
+    "explain": "Licensing required.",
+    "time_sec": 48,
+    "id": 23
+  },
+  {
+    "topic": "Kerja Tim",
+    "q": "Komunikasi di set yang efektif menggunakan …",
+    "options": [
+      "Teriakan tanpa struktur",
+      "Istilah baku, hand signal, dan saluran komunikasi yang disepakati",
+      "Chat pribadi saja",
+      "Diam total"
+    ],
+    "answer": 1,
+    "explain": "Clear set communication.",
+    "time_sec": 48,
+    "id": 24
+  },
+  {
+    "topic": "Refleksi",
+    "q": "Setelah produksi, evaluasi yang baik membahas …",
+    "options": [
+      "Hanya siapa salah",
+      "Apa yang berhasil, apa yang perlu diperbaiki, dan action item",
+      "Hanya angka view",
+      "Tidak perlu"
+    ],
+    "answer": 1,
+    "explain": "Constructive retrospective.",
+    "time_sec": 48,
+    "id": 25
+  }
+]

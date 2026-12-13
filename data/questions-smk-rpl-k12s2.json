@@ -1,0 +1,352 @@
+[
+  {
+    "topic": "Capstone Planning",
+    "q": "[RPL12S2] Saat menerapkan Capstone Planning pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Capstone Planning: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 1
+  },
+  {
+    "topic": "Requirement Workshop",
+    "q": "[RPL12S2] Saat menerapkan Requirement Workshop pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Requirement Workshop: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 2
+  },
+  {
+    "topic": "Architecture Decision Record",
+    "q": "[RPL12S2] Saat menerapkan Architecture Decision Record pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Architecture Decision Record: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 3
+  },
+  {
+    "topic": "Sprint Execution",
+    "q": "[RPL12S2] Saat menerapkan Sprint Execution pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Sprint Execution: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 4
+  },
+  {
+    "topic": "Code Quality Gate",
+    "q": "[RPL12S2] Saat menerapkan Code Quality Gate pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Code Quality Gate: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 5
+  },
+  {
+    "topic": "UAT with Client",
+    "q": "[RPL12S2] Saat menerapkan UAT with Client pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "UAT with Client: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 6
+  },
+  {
+    "topic": "Performance Budget",
+    "q": "[RPL12S2] Saat menerapkan Performance Budget pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Performance Budget: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 7
+  },
+  {
+    "topic": "Security Review",
+    "q": "[RPL12S2] Saat menerapkan Security Review pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Security Review: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 8
+  },
+  {
+    "topic": "Release Checklist",
+    "q": "[RPL12S2] Saat menerapkan Release Checklist pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Release Checklist: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 9
+  },
+  {
+    "topic": "Rollback Plan",
+    "q": "[RPL12S2] Saat menerapkan Rollback Plan pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Rollback Plan: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 10
+  },
+  {
+    "topic": "Post-Release Monitor",
+    "q": "[RPL12S2] Saat menerapkan Post-Release Monitor pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Post-Release Monitor: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 11
+  },
+  {
+    "topic": "Incident Playbook",
+    "q": "[RPL12S2] Saat menerapkan Incident Playbook pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Incident Playbook: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 12
+  },
+  {
+    "topic": "Customer Feedback Loop",
+    "q": "[RPL12S2] Saat menerapkan Customer Feedback Loop pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Customer Feedback Loop: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 13
+  },
+  {
+    "topic": "Product Metrics",
+    "q": "[RPL12S2] Saat menerapkan Product Metrics pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Product Metrics: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 14
+  },
+  {
+    "topic": "Portfolio Presentation",
+    "q": "[RPL12S2] Saat menerapkan Portfolio Presentation pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Portfolio Presentation: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 15
+  },
+  {
+    "topic": "Open Source Contribute",
+    "q": "[RPL12S2] Saat menerapkan Open Source Contribute pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Open Source Contribute: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 16
+  },
+  {
+    "topic": "License Choice",
+    "q": "[RPL12S2] Saat menerapkan License Choice pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "License Choice: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 17
+  },
+  {
+    "topic": "Team Collaboration",
+    "q": "[RPL12S2] Saat menerapkan Team Collaboration pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Team Collaboration: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 18
+  },
+  {
+    "topic": "Softskill Client",
+    "q": "[RPL12S2] Saat menerapkan Softskill Client pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Softskill Client: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 19
+  },
+  {
+    "topic": "Career Path Dev",
+    "q": "[RPL12S2] Saat menerapkan Career Path Dev pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Career Path Dev: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 20
+  },
+  {
+    "topic": "Interview Prep",
+    "q": "[RPL12S2] Saat menerapkan Interview Prep pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Interview Prep: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 21
+  },
+  {
+    "topic": "Personal Branding",
+    "q": "[RPL12S2] Saat menerapkan Personal Branding pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Personal Branding: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 22
+  },
+  {
+    "topic": "Continuous Learning",
+    "q": "[RPL12S2] Saat menerapkan Continuous Learning pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Continuous Learning: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 23
+  },
+  {
+    "topic": "Community",
+    "q": "[RPL12S2] Saat menerapkan Community pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Community: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 24
+  },
+  {
+    "topic": "Final Retrospective",
+    "q": "[RPL12S2] Saat menerapkan Final Retrospective pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Final Retrospective: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 25
+  }
+]

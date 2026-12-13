@@ -1,0 +1,352 @@
+[
+  {
+    "topic": "Multi Camera",
+    "q": "[BC10S2] Pada produksi profesional, penerapan Multi Camera yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Multi Camera: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 1
+  },
+  {
+    "topic": "Switcher",
+    "q": "[BC10S2] Pada produksi profesional, penerapan Switcher yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Switcher: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 2
+  },
+  {
+    "topic": "TCG/Timecode",
+    "q": "[BC10S2] Pada produksi profesional, penerapan TCG/Timecode yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "TCG/Timecode: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 3
+  },
+  {
+    "topic": "Audio Mixer",
+    "q": "[BC10S2] Pada produksi profesional, penerapan Audio Mixer yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Audio Mixer: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 4
+  },
+  {
+    "topic": "IFB",
+    "q": "[BC10S2] Pada produksi profesional, penerapan IFB yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "IFB: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 5
+  },
+  {
+    "topic": "Intercom",
+    "q": "[BC10S2] Pada produksi profesional, penerapan Intercom yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Intercom: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 6
+  },
+  {
+    "topic": "Lighting Plot",
+    "q": "[BC10S2] Pada produksi profesional, penerapan Lighting Plot yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Lighting Plot: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 7
+  },
+  {
+    "topic": "Floor Plan",
+    "q": "[BC10S2] Pada produksi profesional, penerapan Floor Plan yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Floor Plan: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 8
+  },
+  {
+    "topic": "Blocking",
+    "q": "[BC10S2] Pada produksi profesional, penerapan Blocking yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Blocking: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 9
+  },
+  {
+    "topic": "Rehearsal",
+    "q": "[BC10S2] Pada produksi profesional, penerapan Rehearsal yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Rehearsal: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 10
+  },
+  {
+    "topic": "Prompting",
+    "q": "[BC10S2] Pada produksi profesional, penerapan Prompting yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Prompting: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 11
+  },
+  {
+    "topic": "Lower Third",
+    "q": "[BC10S2] Pada produksi profesional, penerapan Lower Third yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Lower Third: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 12
+  },
+  {
+    "topic": "Graphics Package",
+    "q": "[BC10S2] Pada produksi profesional, penerapan Graphics Package yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Graphics Package: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 13
+  },
+  {
+    "topic": "Color Bars",
+    "q": "[BC10S2] Pada produksi profesional, penerapan Color Bars yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Color Bars: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 14
+  },
+  {
+    "topic": "Audio Tone",
+    "q": "[BC10S2] Pada produksi profesional, penerapan Audio Tone yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Audio Tone: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 15
+  },
+  {
+    "topic": "Export Preset",
+    "q": "[BC10S2] Pada produksi profesional, penerapan Export Preset yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Export Preset: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 16
+  },
+  {
+    "topic": "Codec Choice",
+    "q": "[BC10S2] Pada produksi profesional, penerapan Codec Choice yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Codec Choice: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 17
+  },
+  {
+    "topic": "Bitrate",
+    "q": "[BC10S2] Pada produksi profesional, penerapan Bitrate yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Bitrate: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 18
+  },
+  {
+    "topic": "Delivery Spec",
+    "q": "[BC10S2] Pada produksi profesional, penerapan Delivery Spec yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Delivery Spec: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 19
+  },
+  {
+    "topic": "Archive Media",
+    "q": "[BC10S2] Pada produksi profesional, penerapan Archive Media yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Archive Media: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 20
+  },
+  {
+    "topic": "Cloud Backup",
+    "q": "[BC10S2] Pada produksi profesional, penerapan Cloud Backup yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Cloud Backup: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 21
+  },
+  {
+    "topic": "Rights Clearance",
+    "q": "[BC10S2] Pada produksi profesional, penerapan Rights Clearance yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Rights Clearance: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 22
+  },
+  {
+    "topic": "Credit Roll",
+    "q": "[BC10S2] Pada produksi profesional, penerapan Credit Roll yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Credit Roll: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 23
+  },
+  {
+    "topic": "Safety Meeting",
+    "q": "[BC10S2] Pada produksi profesional, penerapan Safety Meeting yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Safety Meeting: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 24
+  },
+  {
+    "topic": "Call Sheet",
+    "q": "[BC10S2] Pada produksi profesional, penerapan Call Sheet yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Call Sheet: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 25
+  }
+]

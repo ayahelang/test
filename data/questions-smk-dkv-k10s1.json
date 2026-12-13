@@ -1,0 +1,352 @@
+[
+  {
+    "topic": "Prinsip Desain",
+    "q": "Alignment dalam desain grafis terutama bertujuan …",
+    "options": [
+      "Membuat elemen acak",
+      "Menciptakan keteraturan visual dan hubungan antar elemen",
+      "Mengurangi kontras",
+      "Menghapus whitespace"
+    ],
+    "answer": 1,
+    "explain": "Alignment = keteraturan dan koneksi visual.",
+    "time_sec": 48,
+    "id": 1
+  },
+  {
+    "topic": "Warna",
+    "q": "Warna komplementer terletak …",
+    "options": [
+      "Berdampingan di roda warna",
+      "Berseberangan di roda warna",
+      "Hanya hitam-putih",
+      "Sama persis"
+    ],
+    "answer": 1,
+    "explain": "Complementary = opposite on color wheel.",
+    "time_sec": 48,
+    "id": 2
+  },
+  {
+    "topic": "Tipografi",
+    "q": "Kerning merujuk pada …",
+    "options": [
+      "Tinggi baris",
+      "Jarak antar huruf individual",
+      "Ukuran font keseluruhan",
+      "Jenis font"
+    ],
+    "answer": 1,
+    "explain": "Kerning = spacing between letter pairs.",
+    "time_sec": 48,
+    "id": 3
+  },
+  {
+    "topic": "Sketsa",
+    "q": "Thumbnail sketch berguna untuk …",
+    "options": [
+      "Final print langsung",
+      "Eksplorasi cepat banyak ide komposisi",
+      "Mengganti software",
+      "Hanya warna"
+    ],
+    "answer": 1,
+    "explain": "Rapid ideation.",
+    "time_sec": 48,
+    "id": 4
+  },
+  {
+    "topic": "Design Brief",
+    "q": "Design brief yang baik memuat …",
+    "options": [
+      "Hanya warna favorit desainer",
+      "Tujuan, target audiens, deliverable, constraint, dan tone",
+      "Harga software",
+      "Daftar meme"
+    ],
+    "answer": 1,
+    "explain": "Brief = arah yang jelas.",
+    "time_sec": 48,
+    "id": 5
+  },
+  {
+    "topic": "Software",
+    "q": "Layer pada software grafis memungkinkan …",
+    "options": [
+      "Hanya satu objek",
+      "Mengedit elemen secara terpisah tanpa merusak yang lain",
+      "Menghapus undo",
+      "Export otomatis PDF saja"
+    ],
+    "answer": 1,
+    "explain": "Non-destructive editing.",
+    "time_sec": 48,
+    "id": 6
+  },
+  {
+    "topic": "Resolusi",
+    "q": "Untuk cetak offset berkualitas, resolusi gambar ideal sekitar …",
+    "options": [
+      "72 ppi",
+      "150 ppi",
+      "300 ppi",
+      "36 ppi"
+    ],
+    "answer": 2,
+    "explain": "Print ~300 ppi.",
+    "time_sec": 48,
+    "id": 7
+  },
+  {
+    "topic": "Format File",
+    "q": "Format yang mempertahankan layer dan dapat diedit ulang biasanya …",
+    "options": [
+      "JPEG",
+      "PNG",
+      "PSD/AI/SVG (tergantung)",
+      "GIF animasi saja"
+    ],
+    "answer": 2,
+    "explain": "Native/editable formats.",
+    "time_sec": 48,
+    "id": 8
+  },
+  {
+    "topic": "Hierarki Visual",
+    "q": "Hierarki visual membantu audiens …",
+    "options": [
+      "Melihat semua elemen sama penting",
+      "Memahami urutan perhatian yang diinginkan desainer",
+      "Mengabaikan teks",
+      "Fokus hanya warna"
+    ],
+    "answer": 1,
+    "explain": "Guide the eye.",
+    "time_sec": 48,
+    "id": 9
+  },
+  {
+    "topic": "Whitespace",
+    "q": "Whitespace (negative space) yang efektif …",
+    "options": [
+      "Selalu dibuang",
+      "Memberi napas dan fokus pada elemen penting",
+      "Menandakan desain belum selesai",
+      "Hanya untuk web"
+    ],
+    "answer": 1,
+    "explain": "Breathing room = clarity.",
+    "time_sec": 48,
+    "id": 10
+  },
+  {
+    "topic": "Grid",
+    "q": "Sistem grid membantu …",
+    "options": [
+      "Random layout",
+      "Konsistensi alignment dan struktur multi-halaman",
+      "Menghapus margin",
+      "Hanya poster"
+    ],
+    "answer": 1,
+    "explain": "Structure & consistency.",
+    "time_sec": 48,
+    "id": 11
+  },
+  {
+    "topic": "Kontras",
+    "q": "Kontras yang cukup penting untuk …",
+    "options": [
+      "Membuat teks sulit dibaca",
+      "Keterbacaan dan penekanan elemen",
+      "Menyamakan semua warna",
+      "Hanya hitam"
+    ],
+    "answer": 1,
+    "explain": "Legibility + emphasis.",
+    "time_sec": 48,
+    "id": 12
+  },
+  {
+    "topic": "Brand",
+    "q": "Logo yang baik biasanya …",
+    "options": [
+      "Sangat detail sehingga hanya terbaca besar",
+      "Sederhana, scalable, memorable, dan relevan",
+      "Berganti tiap minggu",
+      "Hanya gradient kompleks"
+    ],
+    "answer": 1,
+    "explain": "Simplicity + scalability.",
+    "time_sec": 48,
+    "id": 13
+  },
+  {
+    "topic": "Fotografi Dasar",
+    "q": "Rule of thirds menempatkan subjek …",
+    "options": [
+      "Tepat di tengah selalu",
+      "Pada perpotongan garis imajiner 1/3",
+      "Di pojok tanpa pertimbangan",
+      "Blur total"
+    ],
+    "answer": 1,
+    "explain": "Classic composition.",
+    "time_sec": 48,
+    "id": 14
+  },
+  {
+    "topic": "Exposure",
+    "q": "Tiga elemen segitiga exposure adalah …",
+    "options": [
+      "ISO, aperture, shutter speed",
+      "Focus, zoom, flash",
+      "RGB saja",
+      "CMYK saja"
+    ],
+    "answer": 0,
+    "explain": "Exposure triangle.",
+    "time_sec": 48,
+    "id": 15
+  },
+  {
+    "topic": "Ilustrasi",
+    "q": "Vector berbeda dari raster karena …",
+    "options": [
+      "Pixel-based",
+      "Berbasis path matematis sehingga scalable tanpa pecah",
+      "Hanya untuk foto",
+      "Tidak bisa diwarnai"
+    ],
+    "answer": 1,
+    "explain": "Vector = resolution independent.",
+    "time_sec": 48,
+    "id": 16
+  },
+  {
+    "topic": "Etika Desain",
+    "q": "Menggunakan font berlisensi komersial tanpa beli lisensi untuk klien berbayar adalah …",
+    "options": [
+      "Sah saja",
+      "Pelanggaran lisensi",
+      "Wajib",
+      "Tidak relevan"
+    ],
+    "answer": 1,
+    "explain": "Hormati lisensi font.",
+    "time_sec": 48,
+    "id": 17
+  },
+  {
+    "topic": "Produksi Cetak",
+    "q": "Bleed pada file cetak berfungsi …",
+    "options": [
+      "Menghemat tinta",
+      "Memberi area lebih agar tidak ada pinggiran putih saat dipotong",
+      "Mengganti resolusi",
+      "Hanya digital"
+    ],
+    "answer": 1,
+    "explain": "Bleed = trim safety.",
+    "time_sec": 48,
+    "id": 18
+  },
+  {
+    "topic": "Color Mode",
+    "q": "Mode warna untuk cetak offset umumnya …",
+    "options": [
+      "RGB",
+      "CMYK",
+      "HSV saja",
+      "Indexed 16 warna"
+    ],
+    "answer": 1,
+    "explain": "CMYK process color.",
+    "time_sec": 48,
+    "id": 19
+  },
+  {
+    "topic": "Feedback",
+    "q": "Cara menerima feedback klien yang konstruktif …",
+    "options": [
+      "Langsung defensif",
+      "Dengarkan, klarifikasi objective, tawarkan opsi berbasis brief",
+      "Abaikan",
+      "Ganti desainer"
+    ],
+    "answer": 1,
+    "explain": "Professional dialogue.",
+    "time_sec": 48,
+    "id": 20
+  },
+  {
+    "topic": "Moodboard",
+    "q": "Moodboard digunakan untuk …",
+    "options": [
+      "Final file print",
+      "Menyelaraskan arah visual dan feel sebelum eksekusi",
+      "Mengganti brief",
+      "Hanya foto stock"
+    ],
+    "answer": 1,
+    "explain": "Visual alignment tool.",
+    "time_sec": 48,
+    "id": 21
+  },
+  {
+    "topic": "Aksesibilitas",
+    "q": "Kontras teks-background yang buruk berdampak pada …",
+    "options": [
+      "Estetika saja",
+      "Keterbacaan terutama bagi pengguna low vision",
+      "Kecepatan render",
+      "Ukuran file"
+    ],
+    "answer": 1,
+    "explain": "Accessibility matter.",
+    "time_sec": 48,
+    "id": 22
+  },
+  {
+    "topic": "File Naming",
+    "q": "Konvensi penamaan file proyek yang baik …",
+    "options": [
+      "final_final_v99",
+      "Struktur jelas: proyek_versi_tanggal_deskripsi",
+      "Hanya emoji",
+      "Spasi dan simbol aneh"
+    ],
+    "answer": 1,
+    "explain": "Findable & versioned.",
+    "time_sec": 48,
+    "id": 23
+  },
+  {
+    "topic": "Backup Karya",
+    "q": "Praktik aman menyimpan karya …",
+    "options": [
+      "Hanya satu USB",
+      "3-2-1: multi copy, multi media, satu offsite/cloud",
+      "Hanya RAM",
+      "Tidak perlu"
+    ],
+    "answer": 1,
+    "explain": "Jangan sampai hilang karya.",
+    "time_sec": 48,
+    "id": 24
+  },
+  {
+    "topic": "Presentasi",
+    "q": "Saat presentasi desain ke klien, fokus utama …",
+    "options": [
+      "Software yang dipakai",
+      "Bagaimana desain menjawab brief dan tujuan bisnis/komunikasi",
+      "Harga komputer",
+      "Meme internal"
+    ],
+    "answer": 1,
+    "explain": "Design serves purpose.",
+    "time_sec": 48,
+    "id": 25
+  }
+]

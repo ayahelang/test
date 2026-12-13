@@ -1,0 +1,352 @@
+[
+  {
+    "topic": "K3LH",
+    "q": "Seorang teknisi akan memasang kabel UTP di plafon. Langkah K3LH yang PALING tepat adalah …",
+    "options": [
+      "Memakai sepatu sneakers agar nyaman",
+      "Memakai APD (helm, sarung tangan, sepatu safety) dan memastikan tangga stabil",
+      "Bekerja sendiri agar cepat selesai",
+      "Mematikan listrik seluruh gedung tanpa koordinasi"
+    ],
+    "answer": 1,
+    "explain": "K3LH mewajibkan APD dan penilaian risiko sebelum kerja di ketinggian.",
+    "time_sec": 45,
+    "id": 1
+  },
+  {
+    "topic": "Perakitan PC",
+    "q": "Urutan perakitan motherboard yang benar adalah …",
+    "options": [
+      "Pasang RAM → CPU → cooler → masukkan ke casing",
+      "Pasang CPU → cooler → RAM → masukkan ke casing",
+      "Masukkan motherboard ke casing dulu baru pasang CPU",
+      "Pasang GPU dulu sebelum CPU"
+    ],
+    "answer": 1,
+    "explain": "CPU dipasang sebelum cooler; RAM setelah CPU agar socket aman.",
+    "time_sec": 45,
+    "id": 2
+  },
+  {
+    "topic": "BIOS/UEFI",
+    "q": "Fungsi utama setting Secure Boot di UEFI adalah …",
+    "options": [
+      "Mempercepat boot Windows",
+      "Mencegah eksekusi bootloader yang tidak ditandatangani",
+      "Mengaktifkan overclock otomatis",
+      "Mengatur voltage RAM"
+    ],
+    "answer": 1,
+    "explain": "Secure Boot memverifikasi tanda tangan digital bootloader.",
+    "time_sec": 45,
+    "id": 3
+  },
+  {
+    "topic": "Media Transmisi",
+    "q": "Kabel UTP Cat6 dibandingkan Cat5e memiliki keunggulan utama …",
+    "options": [
+      "Lebih murah",
+      "Mendukung frekuensi lebih tinggi hingga 250 MHz dan bandwidth lebih besar",
+      "Lebih lentur",
+      "Hanya untuk fiber"
+    ],
+    "answer": 1,
+    "explain": "Cat6 dirancang untuk Gigabit dan frekuensi lebih tinggi.",
+    "time_sec": 45,
+    "id": 4
+  },
+  {
+    "topic": "Topologi",
+    "q": "Topologi yang paling mudah di-troubleshooting isolasi perangkat rusak adalah …",
+    "options": [
+      "Bus",
+      "Ring",
+      "Star",
+      "Mesh penuh"
+    ],
+    "answer": 2,
+    "explain": "Pada star, perangkat bermasalah hanya mempengaruhi dirinya sendiri via switch.",
+    "time_sec": 45,
+    "id": 5
+  },
+  {
+    "topic": "IP Addressing",
+    "q": "Alamat 192.168.10.0/24 termasuk …",
+    "options": [
+      "Kelas A, public",
+      "Kelas C, private",
+      "Kelas B, private",
+      "Kelas C, public"
+    ],
+    "answer": 1,
+    "explain": "192.168.0.0/16 adalah private Class C range.",
+    "time_sec": 45,
+    "id": 6
+  },
+  {
+    "topic": "Subnetting",
+    "q": "Berapa host usable pada subnet /27?",
+    "options": [
+      "30",
+      "32",
+      "62",
+      "14"
+    ],
+    "answer": 0,
+    "explain": "2^(32-27)-2 = 30 host usable.",
+    "time_sec": 45,
+    "id": 7
+  },
+  {
+    "topic": "OSI Model",
+    "q": "Protokol HTTP beroperasi pada layer …",
+    "options": [
+      "Transport",
+      "Network",
+      "Application",
+      "Data Link"
+    ],
+    "answer": 2,
+    "explain": "HTTP adalah protokol Application Layer.",
+    "time_sec": 45,
+    "id": 8
+  },
+  {
+    "topic": "Perangkat Jaringan",
+    "q": "Perangkat yang meneruskan frame berdasarkan MAC address adalah …",
+    "options": [
+      "Router",
+      "Switch Layer 2",
+      "Hub",
+      "Modem"
+    ],
+    "answer": 1,
+    "explain": "Switch L2 belajar dan forward berdasarkan MAC.",
+    "time_sec": 45,
+    "id": 9
+  },
+  {
+    "topic": "Instalasi OS",
+    "q": "Partisi yang wajib ada agar Linux bisa boot (BIOS legacy) adalah …",
+    "options": [
+      "/home",
+      "/boot atau root yang berisi kernel",
+      "/var",
+      "swap saja"
+    ],
+    "answer": 1,
+    "explain": "Kernel dan bootloader membutuhkan partisi boot/root.",
+    "time_sec": 45,
+    "id": 10
+  },
+  {
+    "topic": "CLI",
+    "q": "Perintah untuk melihat alamat IP di Windows adalah …",
+    "options": [
+      "ifconfig",
+      "ipconfig",
+      "netstat -r",
+      "ping"
+    ],
+    "answer": 1,
+    "explain": "ipconfig menampilkan konfigurasi IP Windows.",
+    "time_sec": 45,
+    "id": 11
+  },
+  {
+    "topic": "Kabel",
+    "q": "Standar terminasi T568B urutan warna pin 1 adalah …",
+    "options": [
+      "Orange-white",
+      "Green-white",
+      "Blue-white",
+      "Brown-white"
+    ],
+    "answer": 0,
+    "explain": "T568B: pin1 Orange/White, pin2 Orange.",
+    "time_sec": 45,
+    "id": 12
+  },
+  {
+    "topic": "Wireless",
+    "q": "SSID berfungsi sebagai …",
+    "options": [
+      "Kunci enkripsi",
+      "Nama jaringan yang di-broadcast access point",
+      "Alamat IP gateway",
+      "Channel frekuensi"
+    ],
+    "answer": 1,
+    "explain": "SSID adalah identifier jaringan Wi-Fi.",
+    "time_sec": 45,
+    "id": 13
+  },
+  {
+    "topic": "Troubleshooting",
+    "q": "PC menyala tapi tidak ada tampilan. Langkah pertama yang paling logis …",
+    "options": [
+      "Ganti motherboard langsung",
+      "Cek kabel power monitor dan input source",
+      "Format hard disk",
+      "Update BIOS tanpa layar"
+    ],
+    "answer": 1,
+    "explain": "Mulai dari penyebab paling sederhana: koneksi display.",
+    "time_sec": 45,
+    "id": 14
+  },
+  {
+    "topic": "Keamanan Dasar",
+    "q": "Password yang kuat sebaiknya …",
+    "options": [
+      "Hanya huruf kecil panjang",
+      "Kombinasi panjang, huruf besar-kecil, angka, simbol",
+      "Nama sendiri + tahun lahir",
+      "Sama untuk semua akun"
+    ],
+    "answer": 1,
+    "explain": "Kompleksitas + panjang meningkatkan entropi.",
+    "time_sec": 45,
+    "id": 15
+  },
+  {
+    "topic": "DHCP",
+    "q": "Jika PC mendapat IP 169.254.x.x, kemungkinan besar …",
+    "options": [
+      "DHCP server berfungsi normal",
+      "Gagal mendapatkan lease dari DHCP (APIPA)",
+      "IP public dinamis",
+      "Sudah dikonfigurasi static benar"
+    ],
+    "answer": 1,
+    "explain": "169.254.0.0/16 adalah Automatic Private IP Addressing.",
+    "time_sec": 45,
+    "id": 16
+  },
+  {
+    "topic": "Fiber",
+    "q": "Keunggulan utama fiber optic dibanding tembaga …",
+    "options": [
+      "Lebih murah",
+      "Imun terhadap interferensi elektromagnetik dan bandwidth tinggi",
+      "Mudah disambung tanpa alat khusus",
+      "Bisa dialiri listrik"
+    ],
+    "answer": 1,
+    "explain": "Fiber menggunakan cahaya, tidak terpengaruh EMI.",
+    "time_sec": 45,
+    "id": 17
+  },
+  {
+    "topic": "Switching",
+    "q": "Collision domain pada switch modern (full duplex) …",
+    "options": [
+      "Satu untuk seluruh switch",
+      "Per port",
+      "Tidak ada karena full-duplex",
+      "Hanya di uplink"
+    ],
+    "answer": 2,
+    "explain": "Full-duplex menghilangkan collision domain antar port.",
+    "time_sec": 45,
+    "id": 18
+  },
+  {
+    "topic": "Routing Dasar",
+    "q": "Default gateway digunakan untuk …",
+    "options": [
+      "Komunikasi dalam subnet yang sama",
+      "Mengirim paket ke jaringan di luar subnet lokal",
+      "Assign IP otomatis",
+      "Resolve nama domain"
+    ],
+    "answer": 1,
+    "explain": "Gateway adalah next-hop ke jaringan luar.",
+    "time_sec": 45,
+    "id": 19
+  },
+  {
+    "topic": "Dokumentasi",
+    "q": "Yang HARUS dicatat saat instalasi jaringan baru …",
+    "options": [
+      "Hanya harga perangkat",
+      "IP plan, diagram topologi, kredensial, dan labeling port",
+      "Hanya SSID",
+      "Hanya merek switch"
+    ],
+    "answer": 1,
+    "explain": "Dokumentasi lengkap memudahkan maintenance & troubleshooting.",
+    "time_sec": 45,
+    "id": 20
+  },
+  {
+    "topic": "Power",
+    "q": "UPS terutama melindungi perangkat dari …",
+    "options": [
+      "Overheating CPU",
+      "Kehilangan data saat listrik padam dan lonjakan tegangan",
+      "Virus",
+      "Kabel putus"
+    ],
+    "answer": 1,
+    "explain": "UPS memberi waktu shutdown aman dan filter power.",
+    "time_sec": 45,
+    "id": 21
+  },
+  {
+    "topic": "Port",
+    "q": "Port default HTTPS adalah …",
+    "options": [
+      "80",
+      "443",
+      "22",
+      "25"
+    ],
+    "answer": 1,
+    "explain": "HTTPS menggunakan TCP 443.",
+    "time_sec": 45,
+    "id": 22
+  },
+  {
+    "topic": "CLI Linux",
+    "q": "Perintah untuk ganti permission menjadi rwxr-xr-x …",
+    "options": [
+      "chmod 755 file",
+      "chmod 777 file",
+      "chown 755 file",
+      "chmod 644 file"
+    ],
+    "answer": 0,
+    "explain": "755 = rwxr-xr-x.",
+    "time_sec": 45,
+    "id": 23
+  },
+  {
+    "topic": "Virtualisasi Dasar",
+    "q": "Hypervisor Type-1 berbeda dari Type-2 karena …",
+    "options": [
+      "Berjalan di atas OS host",
+      "Berjalan langsung di hardware (bare-metal)",
+      "Hanya untuk Windows",
+      "Tidak butuh RAM"
+    ],
+    "answer": 1,
+    "explain": "Type-1 = bare-metal (ESXi, Hyper-V Server).",
+    "time_sec": 45,
+    "id": 24
+  },
+  {
+    "topic": "Etika",
+    "q": "Teknisi menemukan data pribadi klien saat perbaikan. Tindakan benar …",
+    "options": [
+      "Bagikan ke teman",
+      "Jaga kerahasiaan dan tidak mengakses lebih dari yang diperlukan",
+      "Upload ke cloud pribadi",
+      "Jual data"
+    ],
+    "answer": 1,
+    "explain": "Profesionalisme dan privasi klien wajib dijaga.",
+    "time_sec": 45,
+    "id": 25
+  }
+]

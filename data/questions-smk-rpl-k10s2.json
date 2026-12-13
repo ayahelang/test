@@ -1,0 +1,352 @@
+[
+  {
+    "topic": "OOP Dasar",
+    "q": "[RPL10S2] Saat menerapkan OOP Dasar pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "OOP Dasar: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 1
+  },
+  {
+    "topic": "Class & Object",
+    "q": "[RPL10S2] Saat menerapkan Class & Object pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Class & Object: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 2
+  },
+  {
+    "topic": "Inheritance",
+    "q": "[RPL10S2] Saat menerapkan Inheritance pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Inheritance: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 3
+  },
+  {
+    "topic": "Encapsulation",
+    "q": "[RPL10S2] Saat menerapkan Encapsulation pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Encapsulation: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 4
+  },
+  {
+    "topic": "Polymorphism",
+    "q": "[RPL10S2] Saat menerapkan Polymorphism pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Polymorphism: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 5
+  },
+  {
+    "topic": "UML Use Case",
+    "q": "[RPL10S2] Saat menerapkan UML Use Case pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "UML Use Case: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 6
+  },
+  {
+    "topic": "ERD Dasar",
+    "q": "[RPL10S2] Saat menerapkan ERD Dasar pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "ERD Dasar: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 7
+  },
+  {
+    "topic": "Normalisasi 1NF",
+    "q": "[RPL10S2] Saat menerapkan Normalisasi 1NF pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Normalisasi 1NF: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 8
+  },
+  {
+    "topic": "SQL JOIN",
+    "q": "[RPL10S2] Saat menerapkan SQL JOIN pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "SQL JOIN: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 9
+  },
+  {
+    "topic": "CRUD App",
+    "q": "[RPL10S2] Saat menerapkan CRUD App pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "CRUD App: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 10
+  },
+  {
+    "topic": "File Handling",
+    "q": "[RPL10S2] Saat menerapkan File Handling pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "File Handling: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 11
+  },
+  {
+    "topic": "Exception Hierarchy",
+    "q": "[RPL10S2] Saat menerapkan Exception Hierarchy pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Exception Hierarchy: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 12
+  },
+  {
+    "topic": "Unit Test Framework",
+    "q": "[RPL10S2] Saat menerapkan Unit Test Framework pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Unit Test Framework: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 13
+  },
+  {
+    "topic": "Mocking Intro",
+    "q": "[RPL10S2] Saat menerapkan Mocking Intro pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Mocking Intro: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 14
+  },
+  {
+    "topic": "CI Dasar",
+    "q": "[RPL10S2] Saat menerapkan CI Dasar pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "CI Dasar: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 15
+  },
+  {
+    "topic": "Code Review",
+    "q": "[RPL10S2] Saat menerapkan Code Review pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Code Review: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 16
+  },
+  {
+    "topic": "Refactoring",
+    "q": "[RPL10S2] Saat menerapkan Refactoring pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Refactoring: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 17
+  },
+  {
+    "topic": "Clean Code",
+    "q": "[RPL10S2] Saat menerapkan Clean Code pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Clean Code: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 18
+  },
+  {
+    "topic": "Design Sprint",
+    "q": "[RPL10S2] Saat menerapkan Design Sprint pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Design Sprint: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 19
+  },
+  {
+    "topic": "Wireframe",
+    "q": "[RPL10S2] Saat menerapkan Wireframe pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Wireframe: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 20
+  },
+  {
+    "topic": "Prototype",
+    "q": "[RPL10S2] Saat menerapkan Prototype pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Prototype: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 21
+  },
+  {
+    "topic": "Usability Test",
+    "q": "[RPL10S2] Saat menerapkan Usability Test pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Usability Test: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 22
+  },
+  {
+    "topic": "Version Branching",
+    "q": "[RPL10S2] Saat menerapkan Version Branching pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Version Branching: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 23
+  },
+  {
+    "topic": "Merge Conflict",
+    "q": "[RPL10S2] Saat menerapkan Merge Conflict pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Merge Conflict: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 24
+  },
+  {
+    "topic": "Dokumentasi API",
+    "q": "[RPL10S2] Saat menerapkan Dokumentasi API pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Dokumentasi API: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 25
+  }
+]

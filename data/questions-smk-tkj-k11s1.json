@@ -1,0 +1,352 @@
+[
+  {
+    "topic": "VLAN",
+    "q": "[TKJ11S1] Dalam penerapan VLAN di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice VLAN: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 1
+  },
+  {
+    "topic": "Inter-VLAN Routing",
+    "q": "[TKJ11S1] Dalam penerapan Inter-VLAN Routing di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice Inter-VLAN Routing: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 2
+  },
+  {
+    "topic": "Static Routing",
+    "q": "[TKJ11S1] Dalam penerapan Static Routing di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice Static Routing: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 3
+  },
+  {
+    "topic": "OSPF Single Area",
+    "q": "[TKJ11S1] Dalam penerapan OSPF Single Area di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice OSPF Single Area: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 4
+  },
+  {
+    "topic": "ACL Standard",
+    "q": "[TKJ11S1] Dalam penerapan ACL Standard di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice ACL Standard: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 5
+  },
+  {
+    "topic": "NAT/PAT",
+    "q": "[TKJ11S1] Dalam penerapan NAT/PAT di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice NAT/PAT: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 6
+  },
+  {
+    "topic": "DHCP Server",
+    "q": "[TKJ11S1] Dalam penerapan DHCP Server di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice DHCP Server: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 7
+  },
+  {
+    "topic": "DNS Internal",
+    "q": "[TKJ11S1] Dalam penerapan DNS Internal di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice DNS Internal: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 8
+  },
+  {
+    "topic": "Proxy Forward",
+    "q": "[TKJ11S1] Dalam penerapan Proxy Forward di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice Proxy Forward: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 9
+  },
+  {
+    "topic": "Trunk 802.1Q",
+    "q": "[TKJ11S1] Dalam penerapan Trunk 802.1Q di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice Trunk 802.1Q: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 10
+  },
+  {
+    "topic": "EtherChannel",
+    "q": "[TKJ11S1] Dalam penerapan EtherChannel di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice EtherChannel: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 11
+  },
+  {
+    "topic": "HSRP Dasar",
+    "q": "[TKJ11S1] Dalam penerapan HSRP Dasar di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice HSRP Dasar: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 12
+  },
+  {
+    "topic": "SNMP v2c",
+    "q": "[TKJ11S1] Dalam penerapan SNMP v2c di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice SNMP v2c: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 13
+  },
+  {
+    "topic": "Syslog Server",
+    "q": "[TKJ11S1] Dalam penerapan Syslog Server di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice Syslog Server: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 14
+  },
+  {
+    "topic": "Config Backup",
+    "q": "[TKJ11S1] Dalam penerapan Config Backup di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice Config Backup: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 15
+  },
+  {
+    "topic": "Port Security",
+    "q": "[TKJ11S1] Dalam penerapan Port Security di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice Port Security: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 16
+  },
+  {
+    "topic": "Storm Control",
+    "q": "[TKJ11S1] Dalam penerapan Storm Control di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice Storm Control: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 17
+  },
+  {
+    "topic": "QoS Classification",
+    "q": "[TKJ11S1] Dalam penerapan QoS Classification di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice QoS Classification: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 18
+  },
+  {
+    "topic": "WLC Dasar",
+    "q": "[TKJ11S1] Dalam penerapan WLC Dasar di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice WLC Dasar: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 19
+  },
+  {
+    "topic": "Captive Portal",
+    "q": "[TKJ11S1] Dalam penerapan Captive Portal di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice Captive Portal: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 20
+  },
+  {
+    "topic": "Site-to-Site VPN Intro",
+    "q": "[TKJ11S1] Dalam penerapan Site-to-Site VPN Intro di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice Site-to-Site VPN Intro: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 21
+  },
+  {
+    "topic": "IPsec Konsep",
+    "q": "[TKJ11S1] Dalam penerapan IPsec Konsep di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice IPsec Konsep: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 22
+  },
+  {
+    "topic": "Troubleshoot Routing",
+    "q": "[TKJ11S1] Dalam penerapan Troubleshoot Routing di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice Troubleshoot Routing: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 23
+  },
+  {
+    "topic": "Network Diagram",
+    "q": "[TKJ11S1] Dalam penerapan Network Diagram di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice Network Diagram: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 24
+  },
+  {
+    "topic": "K3 Instalasi Rack",
+    "q": "[TKJ11S1] Dalam penerapan K3 Instalasi Rack di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice K3 Instalasi Rack: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 25
+  }
+]

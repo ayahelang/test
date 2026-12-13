@@ -1,0 +1,352 @@
+[
+  {
+    "topic": "Proses Bisnis RPL",
+    "q": "Tahapan umum SDLC secara berurutan adalah …",
+    "options": [
+      "Coding → Design → Testing → Requirement",
+      "Requirement → Design → Implementation → Testing → Maintenance",
+      "Testing → Coding → Design",
+      "Deploy → Requirement → Coding"
+    ],
+    "answer": 1,
+    "explain": "SDLC klasik dimulai dari requirement hingga maintenance.",
+    "time_sec": 48,
+    "id": 1
+  },
+  {
+    "topic": "Algoritma",
+    "q": "Kompleksitas waktu O(n²) paling cocok menggambarkan …",
+    "options": [
+      "Binary search",
+      "Bubble sort pada n elemen",
+      "Hash lookup rata-rata",
+      "Akses array index"
+    ],
+    "answer": 1,
+    "explain": "Bubble sort membandingkan pasangan berulang → kuadratik.",
+    "time_sec": 48,
+    "id": 2
+  },
+  {
+    "topic": "Flowchart",
+    "q": "Simbol diamond pada flowchart merepresentasikan …",
+    "options": [
+      "Proses",
+      "Keputusan/kondisi",
+      "Input/output",
+      "Terminator"
+    ],
+    "answer": 1,
+    "explain": "Diamond = decision.",
+    "time_sec": 48,
+    "id": 3
+  },
+  {
+    "topic": "Variabel",
+    "q": "Perbedaan variabel lokal dan global adalah …",
+    "options": [
+      "Lokal hanya bisa angka",
+      "Lokal lingkupnya di dalam fungsi/blok; global dapat diakses lebih luas",
+      "Global selalu lebih cepat",
+      "Tidak ada perbedaan"
+    ],
+    "answer": 1,
+    "explain": "Scope menentukan visibilitas.",
+    "time_sec": 48,
+    "id": 4
+  },
+  {
+    "topic": "Tipe Data",
+    "q": "Tipe data yang tepat untuk menyimpan pilihan benar/salah adalah …",
+    "options": [
+      "String",
+      "Boolean",
+      "Float",
+      "Array"
+    ],
+    "answer": 1,
+    "explain": "Boolean = true/false.",
+    "time_sec": 48,
+    "id": 5
+  },
+  {
+    "topic": "Percabangan",
+    "q": "Struktur if-elif-else digunakan ketika …",
+    "options": [
+      "Hanya ada satu kondisi",
+      "Ada beberapa kondisi saling eksklusif yang perlu dicek berurutan",
+      "Looping tak terbatas",
+      "Deklarasi fungsi"
+    ],
+    "answer": 1,
+    "explain": "Multi-cabang kondisional.",
+    "time_sec": 48,
+    "id": 6
+  },
+  {
+    "topic": "Perulangan",
+    "q": "Loop for lebih cocok dipakai ketika …",
+    "options": [
+      "Jumlah iterasi sudah diketahui",
+      "Kondisi berhenti tidak jelas",
+      "Hanya sekali jalan",
+      "Error handling"
+    ],
+    "answer": 0,
+    "explain": "for = known iteration count.",
+    "time_sec": 48,
+    "id": 7
+  },
+  {
+    "topic": "Array/List",
+    "q": "Indeks pertama pada kebanyakan bahasa pemrograman adalah …",
+    "options": [
+      "1",
+      "0",
+      "-1",
+      "2"
+    ],
+    "answer": 1,
+    "explain": "Zero-based indexing umum.",
+    "time_sec": 48,
+    "id": 8
+  },
+  {
+    "topic": "Fungsi",
+    "q": "Keuntungan utama memecah program menjadi fungsi …",
+    "options": [
+      "Kode jadi lebih panjang",
+      "Reusable, terbaca, dan mudah diuji",
+      "Memperlambat eksekusi selalu",
+      "Menghapus kebutuhan variabel"
+    ],
+    "answer": 1,
+    "explain": "Modularitas.",
+    "time_sec": 48,
+    "id": 9
+  },
+  {
+    "topic": "Pseudocode",
+    "q": "Pseudocode berguna karena …",
+    "options": [
+      "Langsung dijalankan CPU",
+      "Menjembatani logika manusia ke implementasi bahasa apapun",
+      "Menggantikan testing",
+      "Hanya untuk assembly"
+    ],
+    "answer": 1,
+    "explain": "Bahasa agnostik untuk merancang logika.",
+    "time_sec": 48,
+    "id": 10
+  },
+  {
+    "topic": "Git Dasar",
+    "q": "Perintah untuk menyimpan snapshot perubahan lokal adalah …",
+    "options": [
+      "git push",
+      "git commit",
+      "git pull",
+      "git clone"
+    ],
+    "answer": 1,
+    "explain": "commit = snapshot lokal.",
+    "time_sec": 48,
+    "id": 11
+  },
+  {
+    "topic": "UI/UX Intro",
+    "q": "Prinsip usability yang baik mencakup …",
+    "options": [
+      "Sebanyak mungkin tombol di satu layar",
+      "Konsistensi, feedback, dan kemudahan navigasi",
+      "Warna sebanyak mungkin",
+      "Font berbeda tiap halaman"
+    ],
+    "answer": 1,
+    "explain": "Usability heuristics dasar.",
+    "time_sec": 48,
+    "id": 12
+  },
+  {
+    "topic": "Database Intro",
+    "q": "Kunci primer (primary key) berfungsi untuk …",
+    "options": [
+      "Mengurutkan laporan saja",
+      "Mengidentifikasi unik setiap baris record",
+      "Menyimpan password",
+      "Menghapus tabel"
+    ],
+    "answer": 1,
+    "explain": "Uniqueness + identity.",
+    "time_sec": 48,
+    "id": 13
+  },
+  {
+    "topic": "SQL Dasar",
+    "q": "Perintah untuk mengambil data adalah …",
+    "options": [
+      "INSERT",
+      "SELECT",
+      "UPDATE",
+      "DELETE"
+    ],
+    "answer": 1,
+    "explain": "SELECT = query data.",
+    "time_sec": 48,
+    "id": 14
+  },
+  {
+    "topic": "Testing Dasar",
+    "q": "Unit test bertujuan …",
+    "options": [
+      "Menguji seluruh sistem end-to-end saja",
+      "Menguji komponen/fungsi terkecil secara terisolasi",
+      "Hanya UI",
+      "Hanya performa server"
+    ],
+    "answer": 1,
+    "explain": "Unit = smallest testable part.",
+    "time_sec": 48,
+    "id": 15
+  },
+  {
+    "topic": "Debug",
+    "q": "Langkah efektif saat menemukan bug …",
+    "options": [
+      "Langsung tulis ulang semua kode",
+      "Reproduksi, isolasi, hipotesis, perbaiki, uji regresi",
+      "Hapus try-catch",
+      "Nonaktifkan log"
+    ],
+    "answer": 1,
+    "explain": "Metode ilmiah debugging.",
+    "time_sec": 48,
+    "id": 16
+  },
+  {
+    "topic": "K3 Digital",
+    "q": "Praktik aman saat coding di lab meliputi …",
+    "options": [
+      "Share password repo ke chat publik",
+      "Jaga kredensial, backup, dan ergonomi kerja",
+      "Matikan antivirus selalu",
+      "Kerjakan tanpa version control"
+    ],
+    "answer": 1,
+    "explain": "Keamanan + kesehatan kerja digital.",
+    "time_sec": 48,
+    "id": 17
+  },
+  {
+    "topic": "Requirement",
+    "q": "User story yang baik berbentuk …",
+    "options": [
+      "Kode siap pakai",
+      "Sebagai <peran>, saya ingin <fitur>, sehingga <manfaat>",
+      "Diagram database saja",
+      "Daftar bug"
+    ],
+    "answer": 1,
+    "explain": "Format user story standar.",
+    "time_sec": 48,
+    "id": 18
+  },
+  {
+    "topic": "Design Pattern Intro",
+    "q": "Pola Singleton bertujuan …",
+    "options": [
+      "Membuat banyak instance",
+      "Memastikan hanya ada satu instance suatu kelas",
+      "Menghapus class",
+      "Hanya untuk UI"
+    ],
+    "answer": 1,
+    "explain": "Single instance control.",
+    "time_sec": 48,
+    "id": 19
+  },
+  {
+    "topic": "API Intro",
+    "q": "REST API umumnya menggunakan …",
+    "options": [
+      "Hanya SMTP",
+      "HTTP methods (GET, POST, PUT, DELETE) dan resource URL",
+      "FTP saja",
+      "Serial port"
+    ],
+    "answer": 1,
+    "explain": "RESTful over HTTP.",
+    "time_sec": 48,
+    "id": 20
+  },
+  {
+    "topic": "JSON",
+    "q": "JSON cocok untuk …",
+    "options": [
+      "Menyimpan binary image besar",
+      "Pertukaran data ringan antar sistem",
+      "Mengganti database relasional sepenuhnya",
+      "Kompilasi kode"
+    ],
+    "answer": 1,
+    "explain": "Lightweight data interchange.",
+    "time_sec": 48,
+    "id": 21
+  },
+  {
+    "topic": "Error Handling",
+    "q": "Blok try-except/catch berguna untuk …",
+    "options": [
+      "Mempercepat loop",
+      "Menangani exception agar program tidak crash tak terkendali",
+      "Menghapus variabel",
+      "Compile time check saja"
+    ],
+    "answer": 1,
+    "explain": "Graceful error handling.",
+    "time_sec": 48,
+    "id": 22
+  },
+  {
+    "topic": "Komentar Kode",
+    "q": "Komentar yang baik …",
+    "options": [
+      "Mengulang apa yang sudah jelas di kode",
+      "Menjelaskan WHY dan intent yang tidak kasat mata",
+      "Ditulis dalam bahasa mesin",
+      "Dihapus sebelum commit"
+    ],
+    "answer": 1,
+    "explain": "Explain intent, not noise.",
+    "time_sec": 48,
+    "id": 23
+  },
+  {
+    "topic": "Agile Intro",
+    "q": "Sprint dalam Scrum biasanya …",
+    "options": [
+      "Tidak berbatas waktu",
+      "Time-boxed iterasi (mis. 1–4 minggu) dengan tujuan jelas",
+      "Hanya sekali di akhir proyek",
+      "Tanpa review"
+    ],
+    "answer": 1,
+    "explain": "Time-boxed iteration.",
+    "time_sec": 48,
+    "id": 24
+  },
+  {
+    "topic": "Etika Software",
+    "q": "Menyalin kode berlisensi proprietary ke proyek klien tanpa izin adalah …",
+    "options": [
+      "Praktik biasa",
+      "Pelanggaran lisensi dan tidak etis",
+      "Wajib untuk cepat selesai",
+      "Tidak berisiko"
+    ],
+    "answer": 1,
+    "explain": "Hormati lisensi dan IP.",
+    "time_sec": 48,
+    "id": 25
+  }
+]

@@ -1,0 +1,352 @@
+[
+  {
+    "topic": "Documentary Form",
+    "q": "[BC11S1] Pada produksi profesional, penerapan Documentary Form yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Documentary Form: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 1
+  },
+  {
+    "topic": "Interview Technique",
+    "q": "[BC11S1] Pada produksi profesional, penerapan Interview Technique yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Interview Technique: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 2
+  },
+  {
+    "topic": "B-Roll Strategy",
+    "q": "[BC11S1] Pada produksi profesional, penerapan B-Roll Strategy yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "B-Roll Strategy: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 3
+  },
+  {
+    "topic": "Narrative Arc",
+    "q": "[BC11S1] Pada produksi profesional, penerapan Narrative Arc yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Narrative Arc: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 4
+  },
+  {
+    "topic": "Voice Over",
+    "q": "[BC11S1] Pada produksi profesional, penerapan Voice Over yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Voice Over: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 5
+  },
+  {
+    "topic": "Sound Design",
+    "q": "[BC11S1] Pada produksi profesional, penerapan Sound Design yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Sound Design: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 6
+  },
+  {
+    "topic": "Color Grading Intro",
+    "q": "[BC11S1] Pada produksi profesional, penerapan Color Grading Intro yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Color Grading Intro: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 7
+  },
+  {
+    "topic": "Lumetri/Scopes",
+    "q": "[BC11S1] Pada produksi profesional, penerapan Lumetri/Scopes yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Lumetri/Scopes: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 8
+  },
+  {
+    "topic": "Noise Reduction",
+    "q": "[BC11S1] Pada produksi profesional, penerapan Noise Reduction yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Noise Reduction: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 9
+  },
+  {
+    "topic": "Stabilization",
+    "q": "[BC11S1] Pada produksi profesional, penerapan Stabilization yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Stabilization: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 10
+  },
+  {
+    "topic": "Motion Graphics L2",
+    "q": "[BC11S1] Pada produksi profesional, penerapan Motion Graphics L2 yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Motion Graphics L2: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 11
+  },
+  {
+    "topic": "Infographic Motion",
+    "q": "[BC11S1] Pada produksi profesional, penerapan Infographic Motion yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Infographic Motion: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 12
+  },
+  {
+    "topic": "Podcast Production",
+    "q": "[BC11S1] Pada produksi profesional, penerapan Podcast Production yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Podcast Production: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 13
+  },
+  {
+    "topic": "Live Streaming Setup",
+    "q": "[BC11S1] Pada produksi profesional, penerapan Live Streaming Setup yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Live Streaming Setup: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 14
+  },
+  {
+    "topic": "Encoder",
+    "q": "[BC11S1] Pada produksi profesional, penerapan Encoder yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Encoder: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 15
+  },
+  {
+    "topic": "Platform Spec",
+    "q": "[BC11S1] Pada produksi profesional, penerapan Platform Spec yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Platform Spec: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 16
+  },
+  {
+    "topic": "Chat Moderation",
+    "q": "[BC11S1] Pada produksi profesional, penerapan Chat Moderation yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Chat Moderation: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 17
+  },
+  {
+    "topic": "Remote Guest",
+    "q": "[BC11S1] Pada produksi profesional, penerapan Remote Guest yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Remote Guest: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 18
+  },
+  {
+    "topic": "Virtual Set",
+    "q": "[BC11S1] Pada produksi profesional, penerapan Virtual Set yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Virtual Set: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 19
+  },
+  {
+    "topic": "Green Screen",
+    "q": "[BC11S1] Pada produksi profesional, penerapan Green Screen yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Green Screen: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 20
+  },
+  {
+    "topic": "Keying",
+    "q": "[BC11S1] Pada produksi profesional, penerapan Keying yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Keying: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 21
+  },
+  {
+    "topic": "Lighting Chroma",
+    "q": "[BC11S1] Pada produksi profesional, penerapan Lighting Chroma yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Lighting Chroma: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 22
+  },
+  {
+    "topic": "Multi-cam Sync",
+    "q": "[BC11S1] Pada produksi profesional, penerapan Multi-cam Sync yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Multi-cam Sync: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 23
+  },
+  {
+    "topic": "PluralEyes",
+    "q": "[BC11S1] Pada produksi profesional, penerapan PluralEyes yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "PluralEyes: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 24
+  },
+  {
+    "topic": "Project Organization",
+    "q": "[BC11S1] Pada produksi profesional, penerapan Project Organization yang benar menekankan …",
+    "options": [
+      "Improvisasi total tanpa dokumen",
+      "Perencanaan, standar teknis/industri, komunikasi tim, dan kontrol kualitas",
+      "Mengabaikan keselamatan demi artistik",
+      "Menghapus semua metadata"
+    ],
+    "answer": 1,
+    "explain": "Project Organization: plan + standard + team + QC.",
+    "time_sec": 50,
+    "id": 25
+  }
+]

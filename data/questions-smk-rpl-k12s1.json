@@ -1,0 +1,352 @@
+[
+  {
+    "topic": "System Design",
+    "q": "[RPL12S1] Saat menerapkan System Design pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "System Design: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 1
+  },
+  {
+    "topic": "Scalability",
+    "q": "[RPL12S1] Saat menerapkan Scalability pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Scalability: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 2
+  },
+  {
+    "topic": "CAP Theorem",
+    "q": "[RPL12S1] Saat menerapkan CAP Theorem pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "CAP Theorem: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 3
+  },
+  {
+    "topic": "Load Balancer",
+    "q": "[RPL12S1] Saat menerapkan Load Balancer pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Load Balancer: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 4
+  },
+  {
+    "topic": "CDN",
+    "q": "[RPL12S1] Saat menerapkan CDN pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "CDN: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 5
+  },
+  {
+    "topic": "Database Sharding",
+    "q": "[RPL12S1] Saat menerapkan Database Sharding pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Database Sharding: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 6
+  },
+  {
+    "topic": "CQRS+Event Sourcing",
+    "q": "[RPL12S1] Saat menerapkan CQRS+Event Sourcing pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "CQRS+Event Sourcing: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 7
+  },
+  {
+    "topic": "Saga Pattern",
+    "q": "[RPL12S1] Saat menerapkan Saga Pattern pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Saga Pattern: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 8
+  },
+  {
+    "topic": "API Gateway",
+    "q": "[RPL12S1] Saat menerapkan API Gateway pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "API Gateway: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 9
+  },
+  {
+    "topic": "Service Mesh Intro",
+    "q": "[RPL12S1] Saat menerapkan Service Mesh Intro pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Service Mesh Intro: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 10
+  },
+  {
+    "topic": "Kubernetes Dasar",
+    "q": "[RPL12S1] Saat menerapkan Kubernetes Dasar pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Kubernetes Dasar: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 11
+  },
+  {
+    "topic": "Helm",
+    "q": "[RPL12S1] Saat menerapkan Helm pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Helm: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 12
+  },
+  {
+    "topic": "GitOps",
+    "q": "[RPL12S1] Saat menerapkan GitOps pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "GitOps: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 13
+  },
+  {
+    "topic": "Infrastructure as Code",
+    "q": "[RPL12S1] Saat menerapkan Infrastructure as Code pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Infrastructure as Code: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 14
+  },
+  {
+    "topic": "Terraform Intro",
+    "q": "[RPL12S1] Saat menerapkan Terraform Intro pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Terraform Intro: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 15
+  },
+  {
+    "topic": "Cloud Cost",
+    "q": "[RPL12S1] Saat menerapkan Cloud Cost pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Cloud Cost: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 16
+  },
+  {
+    "topic": "Serverless",
+    "q": "[RPL12S1] Saat menerapkan Serverless pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Serverless: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 17
+  },
+  {
+    "topic": "FaaS Use Case",
+    "q": "[RPL12S1] Saat menerapkan FaaS Use Case pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "FaaS Use Case: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 18
+  },
+  {
+    "topic": "Data Pipeline",
+    "q": "[RPL12S1] Saat menerapkan Data Pipeline pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Data Pipeline: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 19
+  },
+  {
+    "topic": "ETL vs ELT",
+    "q": "[RPL12S1] Saat menerapkan ETL vs ELT pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "ETL vs ELT: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 20
+  },
+  {
+    "topic": "ML Ops Intro",
+    "q": "[RPL12S1] Saat menerapkan ML Ops Intro pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "ML Ops Intro: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 21
+  },
+  {
+    "topic": "Ethics AI",
+    "q": "[RPL12S1] Saat menerapkan Ethics AI pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Ethics AI: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 22
+  },
+  {
+    "topic": "Privacy by Design",
+    "q": "[RPL12S1] Saat menerapkan Privacy by Design pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Privacy by Design: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 23
+  },
+  {
+    "topic": "Threat Model App",
+    "q": "[RPL12S1] Saat menerapkan Threat Model App pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Threat Model App: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 24
+  },
+  {
+    "topic": "Secure SDLC",
+    "q": "[RPL12S1] Saat menerapkan Secure SDLC pada proyek nyata, pendekatan paling profesional adalah …",
+    "options": [
+      "Skip dokumentasi agar cepat demo",
+      "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
+      "Copy solusi dari internet tanpa evaluasi",
+      "Hindari testing karena memperlambat"
+    ],
+    "answer": 1,
+    "explain": "Secure SDLC: pahami konteks, trade-off, uji, dokumentasikan.",
+    "time_sec": 50,
+    "id": 25
+  }
+]

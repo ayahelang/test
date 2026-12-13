@@ -1,53 +1,104 @@
-// ========== KONFIGURASI - Tes Pintar SMA ==========
-// Ganti GAS_URL dengan URL Web App hasil deploy Apps Script kamu
-// Contoh: https://script.google.com/macros/s/AKfycb.../exec
-
+// ========== KONFIGURASI ==========
 const CONFIG = {
-  GAS_URL: "https://script.google.com/macros/s/AKfycbyewEqWG4a_kjnn1LR-sc7KYU4zGGHopxuX3avYlXVWUlSp0ILmGwjL0N0_IWVQC4mUVg/exec",  // <-- GANTI INI setelah deploy
+  GAS_URL: "https://script.google.com/macros/s/AKfycbyewEqWG4a_kjnn1LR-sc7KYU4zGGHopxuX3avYlXVWUlSp0ILmGwjL0N0_IWVQC4mUVg/exec",
 
-  // Subject yang tersedia
   SUBJECTS: [
-    {
-      id: "asas2026",
-      name: "ASAS 2026",
-      emoji: "🦅",
-      file: "data/questions-asas2026.json",
-      desc: "Asesmen Web Design & literasi digital 2026 — 50 soal, fokus berpikir kritis"
-    },
-    {
-      id: "webdesign",
-      name: "Web Design",
-      emoji: "💻",
-      file: "data/questions-webdesign.json",
-      desc: "Literasi digital, AI tools, HTML/CSS/JS, GitHub Pages"
-    },
-    {
-      id: "smm",
-      name: "Social Media Marketing",
-      emoji: "📱",
-      file: "data/questions-smm.json",
-      desc: "Copywriting, hashtag, metrik, content calendar, etika digital"
-    },
-    {
-      id: "informatika",
-      name: "Informatika",
-      emoji: "🖥️",
-      file: "data/questions-informatika.json",
-      desc: "Dasar komputer, jaringan, keamanan digital"
-    }
+    {"id": "sma-bindo-k10s1", "name": "B. Indonesia SMA 10 S1", "emoji": "📘", "file": "data/questions-sma-bindo-k10s1.json", "desc": "Bahasa Indonesia SMA 10 S1", "jenjang": "SMA", "kelas": 10, "semester": 1, "semesterLabel": "Ganjil"},
+    {"id": "sma-eng-k10s1", "name": "English SMA 10 S1", "emoji": "🔤", "file": "data/questions-sma-eng-k10s1.json", "desc": "Bahasa Inggris SMA 10 S1", "jenjang": "SMA", "kelas": 10, "semester": 1, "semesterLabel": "Ganjil"},
+    {"id": "sma-mtk-k10s1", "name": "Matematika SMA 10 S1", "emoji": "🔢", "file": "data/questions-sma-mtk-k10s1.json", "desc": "Matematika SMA kelas 10 semester 1", "jenjang": "SMA", "kelas": 10, "semester": 1, "semesterLabel": "Ganjil"},
+    {"id": "sma-ppkn-k10s1", "name": "Pend. Pancasila SMA 10 S1", "emoji": "🇮🇩", "file": "data/questions-sma-ppkn-k10s1.json", "desc": "Pendidikan Pancasila SMA 10 S1", "jenjang": "SMA", "kelas": 10, "semester": 1, "semesterLabel": "Ganjil"},
+    {"id": "sma-bindo-k10s2", "name": "B. Indonesia SMA 10 S2", "emoji": "📘", "file": "data/questions-sma-bindo-k10s2.json", "desc": "Bahasa Indonesia SMA 10 S2", "jenjang": "SMA", "kelas": 10, "semester": 2, "semesterLabel": "Genap"},
+    {"id": "sma-eng-k10s2", "name": "English SMA 10 S2", "emoji": "🔤", "file": "data/questions-sma-eng-k10s2.json", "desc": "Bahasa Inggris SMA 10 S2", "jenjang": "SMA", "kelas": 10, "semester": 2, "semesterLabel": "Genap"},
+    {"id": "sma-mtk-k10s2", "name": "Matematika SMA 10 S2", "emoji": "🔢", "file": "data/questions-sma-mtk-k10s2.json", "desc": "Matematika SMA kelas 10 semester 2", "jenjang": "SMA", "kelas": 10, "semester": 2, "semesterLabel": "Genap"},
+    {"id": "sma-ppkn-k10s2", "name": "Pend. Pancasila SMA 10 S2", "emoji": "🇮🇩", "file": "data/questions-sma-ppkn-k10s2.json", "desc": "Pendidikan Pancasila SMA 10 S2", "jenjang": "SMA", "kelas": 10, "semester": 2, "semesterLabel": "Genap"},
+    {"id": "sma-bindo-k11s1", "name": "B. Indonesia SMA 11 S1", "emoji": "📘", "file": "data/questions-sma-bindo-k11s1.json", "desc": "Bahasa Indonesia SMA 11 S1", "jenjang": "SMA", "kelas": 11, "semester": 1, "semesterLabel": "Ganjil"},
+    {"id": "sma-bio-k11s1", "name": "Biologi SMA 11 S1", "emoji": "🧬", "file": "data/questions-sma-bio-k11s1.json", "desc": "Biologi SMA 11 S1", "jenjang": "SMA", "kelas": 11, "semester": 1, "semesterLabel": "Ganjil"},
+    {"id": "sma-eng-k11s1", "name": "English SMA 11 S1", "emoji": "🔤", "file": "data/questions-sma-eng-k11s1.json", "desc": "Bahasa Inggris SMA 11 S1", "jenjang": "SMA", "kelas": 11, "semester": 1, "semesterLabel": "Ganjil"},
+    {"id": "sma-fis-k11s1", "name": "Fisika SMA 11 S1", "emoji": "⚛️", "file": "data/questions-sma-fis-k11s1.json", "desc": "Fisika SMA 11 S1", "jenjang": "SMA", "kelas": 11, "semester": 1, "semesterLabel": "Ganjil"},
+    {"id": "sma-kim-k11s1", "name": "Kimia SMA 11 S1", "emoji": "🧪", "file": "data/questions-sma-kim-k11s1.json", "desc": "Kimia SMA 11 S1", "jenjang": "SMA", "kelas": 11, "semester": 1, "semesterLabel": "Ganjil"},
+    {"id": "sma-mtk-k11s1", "name": "Matematika SMA 11 S1", "emoji": "🔢", "file": "data/questions-sma-mtk-k11s1.json", "desc": "Matematika SMA kelas 11 semester 1", "jenjang": "SMA", "kelas": 11, "semester": 1, "semesterLabel": "Ganjil"},
+    {"id": "sma-ppkn-k11s1", "name": "Pend. Pancasila SMA 11 S1", "emoji": "🇮🇩", "file": "data/questions-sma-ppkn-k11s1.json", "desc": "Pendidikan Pancasila SMA 11 S1", "jenjang": "SMA", "kelas": 11, "semester": 1, "semesterLabel": "Ganjil"},
+    {"id": "sma-bindo-k11s2", "name": "B. Indonesia SMA 11 S2", "emoji": "📘", "file": "data/questions-sma-bindo-k11s2.json", "desc": "Bahasa Indonesia SMA 11 S2", "jenjang": "SMA", "kelas": 11, "semester": 2, "semesterLabel": "Genap"},
+    {"id": "sma-bio-k11s2", "name": "Biologi SMA 11 S2", "emoji": "🧬", "file": "data/questions-sma-bio-k11s2.json", "desc": "Biologi SMA 11 S2", "jenjang": "SMA", "kelas": 11, "semester": 2, "semesterLabel": "Genap"},
+    {"id": "sma-eng-k11s2", "name": "English SMA 11 S2", "emoji": "🔤", "file": "data/questions-sma-eng-k11s2.json", "desc": "Bahasa Inggris SMA 11 S2", "jenjang": "SMA", "kelas": 11, "semester": 2, "semesterLabel": "Genap"},
+    {"id": "sma-fis-k11s2", "name": "Fisika SMA 11 S2", "emoji": "⚛️", "file": "data/questions-sma-fis-k11s2.json", "desc": "Fisika SMA 11 S2", "jenjang": "SMA", "kelas": 11, "semester": 2, "semesterLabel": "Genap"},
+    {"id": "sma-kim-k11s2", "name": "Kimia SMA 11 S2", "emoji": "🧪", "file": "data/questions-sma-kim-k11s2.json", "desc": "Kimia SMA 11 S2", "jenjang": "SMA", "kelas": 11, "semester": 2, "semesterLabel": "Genap"},
+    {"id": "sma-mtk-k11s2", "name": "Matematika SMA 11 S2", "emoji": "🔢", "file": "data/questions-sma-mtk-k11s2.json", "desc": "Matematika SMA kelas 11 semester 2", "jenjang": "SMA", "kelas": 11, "semester": 2, "semesterLabel": "Genap"},
+    {"id": "sma-ppkn-k11s2", "name": "Pend. Pancasila SMA 11 S2", "emoji": "🇮🇩", "file": "data/questions-sma-ppkn-k11s2.json", "desc": "Pendidikan Pancasila SMA 11 S2", "jenjang": "SMA", "kelas": 11, "semester": 2, "semesterLabel": "Genap"},
+    {"id": "sma-bindo-k12s1", "name": "B. Indonesia SMA 12 S1", "emoji": "📘", "file": "data/questions-sma-bindo-k12s1.json", "desc": "Bahasa Indonesia SMA 12 S1", "jenjang": "SMA", "kelas": 12, "semester": 1, "semesterLabel": "Ganjil"},
+    {"id": "sma-bio-k12s1", "name": "Biologi SMA 12 S1", "emoji": "🧬", "file": "data/questions-sma-bio-k12s1.json", "desc": "Biologi SMA 12 S1", "jenjang": "SMA", "kelas": 12, "semester": 1, "semesterLabel": "Ganjil"},
+    {"id": "sma-eng-k12s1", "name": "English SMA 12 S1", "emoji": "🔤", "file": "data/questions-sma-eng-k12s1.json", "desc": "Bahasa Inggris SMA 12 S1", "jenjang": "SMA", "kelas": 12, "semester": 1, "semesterLabel": "Ganjil"},
+    {"id": "sma-fis-k12s1", "name": "Fisika SMA 12 S1", "emoji": "⚛️", "file": "data/questions-sma-fis-k12s1.json", "desc": "Fisika SMA 12 S1", "jenjang": "SMA", "kelas": 12, "semester": 1, "semesterLabel": "Ganjil"},
+    {"id": "sma-kim-k12s1", "name": "Kimia SMA 12 S1", "emoji": "🧪", "file": "data/questions-sma-kim-k12s1.json", "desc": "Kimia SMA 12 S1", "jenjang": "SMA", "kelas": 12, "semester": 1, "semesterLabel": "Ganjil"},
+    {"id": "sma-mtk-k12s1", "name": "Matematika SMA 12 S1", "emoji": "🔢", "file": "data/questions-sma-mtk-k12s1.json", "desc": "Matematika SMA kelas 12 semester 1", "jenjang": "SMA", "kelas": 12, "semester": 1, "semesterLabel": "Ganjil"},
+    {"id": "sma-ppkn-k12s1", "name": "Pend. Pancasila SMA 12 S1", "emoji": "🇮🇩", "file": "data/questions-sma-ppkn-k12s1.json", "desc": "Pendidikan Pancasila SMA 12 S1", "jenjang": "SMA", "kelas": 12, "semester": 1, "semesterLabel": "Ganjil"},
+    {"id": "sma-bindo-k12s2", "name": "B. Indonesia SMA 12 S2", "emoji": "📘", "file": "data/questions-sma-bindo-k12s2.json", "desc": "Bahasa Indonesia SMA 12 S2", "jenjang": "SMA", "kelas": 12, "semester": 2, "semesterLabel": "Genap"},
+    {"id": "sma-bio-k12s2", "name": "Biologi SMA 12 S2", "emoji": "🧬", "file": "data/questions-sma-bio-k12s2.json", "desc": "Biologi SMA 12 S2", "jenjang": "SMA", "kelas": 12, "semester": 2, "semesterLabel": "Genap"},
+    {"id": "sma-eng-k12s2", "name": "English SMA 12 S2", "emoji": "🔤", "file": "data/questions-sma-eng-k12s2.json", "desc": "Bahasa Inggris SMA 12 S2", "jenjang": "SMA", "kelas": 12, "semester": 2, "semesterLabel": "Genap"},
+    {"id": "sma-fis-k12s2", "name": "Fisika SMA 12 S2", "emoji": "⚛️", "file": "data/questions-sma-fis-k12s2.json", "desc": "Fisika SMA 12 S2", "jenjang": "SMA", "kelas": 12, "semester": 2, "semesterLabel": "Genap"},
+    {"id": "sma-kim-k12s2", "name": "Kimia SMA 12 S2", "emoji": "🧪", "file": "data/questions-sma-kim-k12s2.json", "desc": "Kimia SMA 12 S2", "jenjang": "SMA", "kelas": 12, "semester": 2, "semesterLabel": "Genap"},
+    {"id": "sma-mtk-k12s2", "name": "Matematika SMA 12 S2", "emoji": "🔢", "file": "data/questions-sma-mtk-k12s2.json", "desc": "Matematika SMA kelas 12 semester 2", "jenjang": "SMA", "kelas": 12, "semester": 2, "semesterLabel": "Genap"},
+    {"id": "sma-ppkn-k12s2", "name": "Pend. Pancasila SMA 12 S2", "emoji": "🇮🇩", "file": "data/questions-sma-ppkn-k12s2.json", "desc": "Pendidikan Pancasila SMA 12 S2", "jenjang": "SMA", "kelas": 12, "semester": 2, "semesterLabel": "Genap"},
+    {"id": "smk-bc-bindo-k10s1", "name": "Bindo SMK Broadcasting 10 S1", "emoji": "📘", "file": "data/questions-smk-bc-bindo-k10s1.json", "desc": "B. Indonesia SMK Broadcasting 10 S1", "jenjang": "SMK", "kelas": 10, "semester": 1, "semesterLabel": "Ganjil", "jurusan": "Broadcasting"},
+    {"id": "smk-bc-k10s1", "name": "Broadcasting Produktif 10 S1", "emoji": "🎬", "file": "data/questions-smk-bc-k10s1.json", "desc": "Mapel produktif Broadcasting kelas 10 semester 1", "jenjang": "SMK", "kelas": 10, "semester": 1, "semesterLabel": "Ganjil", "jurusan": "Broadcasting"},
+    {"id": "smk-bc-mtk-k10s1", "name": "Matematika SMK Broadcasting 10 S1", "emoji": "🔢", "file": "data/questions-smk-bc-mtk-k10s1.json", "desc": "Matematika SMK Broadcasting 10 S1", "jenjang": "SMK", "kelas": 10, "semester": 1, "semesterLabel": "Ganjil", "jurusan": "Broadcasting"},
+    {"id": "smk-bc-bindo-k10s2", "name": "Bindo SMK Broadcasting 10 S2", "emoji": "📘", "file": "data/questions-smk-bc-bindo-k10s2.json", "desc": "B. Indonesia SMK Broadcasting 10 S2", "jenjang": "SMK", "kelas": 10, "semester": 2, "semesterLabel": "Genap", "jurusan": "Broadcasting"},
+    {"id": "smk-bc-k10s2", "name": "Broadcasting Produktif 10 S2", "emoji": "🎬", "file": "data/questions-smk-bc-k10s2.json", "desc": "Mapel produktif Broadcasting kelas 10 semester 2", "jenjang": "SMK", "kelas": 10, "semester": 2, "semesterLabel": "Genap", "jurusan": "Broadcasting"},
+    {"id": "smk-bc-mtk-k10s2", "name": "Matematika SMK Broadcasting 10 S2", "emoji": "🔢", "file": "data/questions-smk-bc-mtk-k10s2.json", "desc": "Matematika SMK Broadcasting 10 S2", "jenjang": "SMK", "kelas": 10, "semester": 2, "semesterLabel": "Genap", "jurusan": "Broadcasting"},
+    {"id": "smk-bc-bindo-k11s1", "name": "Bindo SMK Broadcasting 11 S1", "emoji": "📘", "file": "data/questions-smk-bc-bindo-k11s1.json", "desc": "B. Indonesia SMK Broadcasting 11 S1", "jenjang": "SMK", "kelas": 11, "semester": 1, "semesterLabel": "Ganjil", "jurusan": "Broadcasting"},
+    {"id": "smk-bc-k11s1", "name": "Broadcasting Produktif 11 S1", "emoji": "🎬", "file": "data/questions-smk-bc-k11s1.json", "desc": "Mapel produktif Broadcasting kelas 11 semester 1", "jenjang": "SMK", "kelas": 11, "semester": 1, "semesterLabel": "Ganjil", "jurusan": "Broadcasting"},
+    {"id": "smk-bc-mtk-k11s1", "name": "Matematika SMK Broadcasting 11 S1", "emoji": "🔢", "file": "data/questions-smk-bc-mtk-k11s1.json", "desc": "Matematika SMK Broadcasting 11 S1", "jenjang": "SMK", "kelas": 11, "semester": 1, "semesterLabel": "Ganjil", "jurusan": "Broadcasting"},
+    {"id": "smk-bc-bindo-k11s2", "name": "Bindo SMK Broadcasting 11 S2", "emoji": "📘", "file": "data/questions-smk-bc-bindo-k11s2.json", "desc": "B. Indonesia SMK Broadcasting 11 S2", "jenjang": "SMK", "kelas": 11, "semester": 2, "semesterLabel": "Genap", "jurusan": "Broadcasting"},
+    {"id": "smk-bc-k11s2", "name": "Broadcasting Produktif 11 S2", "emoji": "🎬", "file": "data/questions-smk-bc-k11s2.json", "desc": "Mapel produktif Broadcasting kelas 11 semester 2", "jenjang": "SMK", "kelas": 11, "semester": 2, "semesterLabel": "Genap", "jurusan": "Broadcasting"},
+    {"id": "smk-bc-mtk-k11s2", "name": "Matematika SMK Broadcasting 11 S2", "emoji": "🔢", "file": "data/questions-smk-bc-mtk-k11s2.json", "desc": "Matematika SMK Broadcasting 11 S2", "jenjang": "SMK", "kelas": 11, "semester": 2, "semesterLabel": "Genap", "jurusan": "Broadcasting"},
+    {"id": "smk-bc-bindo-k12s1", "name": "Bindo SMK Broadcasting 12 S1", "emoji": "📘", "file": "data/questions-smk-bc-bindo-k12s1.json", "desc": "B. Indonesia SMK Broadcasting 12 S1", "jenjang": "SMK", "kelas": 12, "semester": 1, "semesterLabel": "Ganjil", "jurusan": "Broadcasting"},
+    {"id": "smk-bc-k12s1", "name": "Broadcasting Produktif 12 S1", "emoji": "🎬", "file": "data/questions-smk-bc-k12s1.json", "desc": "Mapel produktif Broadcasting kelas 12 semester 1", "jenjang": "SMK", "kelas": 12, "semester": 1, "semesterLabel": "Ganjil", "jurusan": "Broadcasting"},
+    {"id": "smk-bc-mtk-k12s1", "name": "Matematika SMK Broadcasting 12 S1", "emoji": "🔢", "file": "data/questions-smk-bc-mtk-k12s1.json", "desc": "Matematika SMK Broadcasting 12 S1", "jenjang": "SMK", "kelas": 12, "semester": 1, "semesterLabel": "Ganjil", "jurusan": "Broadcasting"},
+    {"id": "smk-bc-bindo-k12s2", "name": "Bindo SMK Broadcasting 12 S2", "emoji": "📘", "file": "data/questions-smk-bc-bindo-k12s2.json", "desc": "B. Indonesia SMK Broadcasting 12 S2", "jenjang": "SMK", "kelas": 12, "semester": 2, "semesterLabel": "Genap", "jurusan": "Broadcasting"},
+    {"id": "smk-bc-k12s2", "name": "Broadcasting Produktif 12 S2", "emoji": "🎬", "file": "data/questions-smk-bc-k12s2.json", "desc": "Mapel produktif Broadcasting kelas 12 semester 2", "jenjang": "SMK", "kelas": 12, "semester": 2, "semesterLabel": "Genap", "jurusan": "Broadcasting"},
+    {"id": "smk-bc-mtk-k12s2", "name": "Matematika SMK Broadcasting 12 S2", "emoji": "🔢", "file": "data/questions-smk-bc-mtk-k12s2.json", "desc": "Matematika SMK Broadcasting 12 S2", "jenjang": "SMK", "kelas": 12, "semester": 2, "semesterLabel": "Genap", "jurusan": "Broadcasting"},
+    {"id": "smk-dkv-bindo-k10s1", "name": "Bindo SMK DKV 10 S1", "emoji": "📘", "file": "data/questions-smk-dkv-bindo-k10s1.json", "desc": "B. Indonesia SMK DKV 10 S1", "jenjang": "SMK", "kelas": 10, "semester": 1, "semesterLabel": "Ganjil", "jurusan": "DKV"},
+    {"id": "smk-dkv-k10s1", "name": "DKV Produktif 10 S1", "emoji": "🎨", "file": "data/questions-smk-dkv-k10s1.json", "desc": "Mapel produktif DKV kelas 10 semester 1", "jenjang": "SMK", "kelas": 10, "semester": 1, "semesterLabel": "Ganjil", "jurusan": "DKV"},
+    {"id": "smk-dkv-mtk-k10s1", "name": "Matematika SMK DKV 10 S1", "emoji": "🔢", "file": "data/questions-smk-dkv-mtk-k10s1.json", "desc": "Matematika SMK DKV 10 S1", "jenjang": "SMK", "kelas": 10, "semester": 1, "semesterLabel": "Ganjil", "jurusan": "DKV"},
+    {"id": "smk-dkv-bindo-k10s2", "name": "Bindo SMK DKV 10 S2", "emoji": "📘", "file": "data/questions-smk-dkv-bindo-k10s2.json", "desc": "B. Indonesia SMK DKV 10 S2", "jenjang": "SMK", "kelas": 10, "semester": 2, "semesterLabel": "Genap", "jurusan": "DKV"},
+    {"id": "smk-dkv-k10s2", "name": "DKV Produktif 10 S2", "emoji": "🎨", "file": "data/questions-smk-dkv-k10s2.json", "desc": "Mapel produktif DKV kelas 10 semester 2", "jenjang": "SMK", "kelas": 10, "semester": 2, "semesterLabel": "Genap", "jurusan": "DKV"},
+    {"id": "smk-dkv-mtk-k10s2", "name": "Matematika SMK DKV 10 S2", "emoji": "🔢", "file": "data/questions-smk-dkv-mtk-k10s2.json", "desc": "Matematika SMK DKV 10 S2", "jenjang": "SMK", "kelas": 10, "semester": 2, "semesterLabel": "Genap", "jurusan": "DKV"},
+    {"id": "smk-dkv-bindo-k11s1", "name": "Bindo SMK DKV 11 S1", "emoji": "📘", "file": "data/questions-smk-dkv-bindo-k11s1.json", "desc": "B. Indonesia SMK DKV 11 S1", "jenjang": "SMK", "kelas": 11, "semester": 1, "semesterLabel": "Ganjil", "jurusan": "DKV"},
+    {"id": "smk-dkv-k11s1", "name": "DKV Produktif 11 S1", "emoji": "🎨", "file": "data/questions-smk-dkv-k11s1.json", "desc": "Mapel produktif DKV kelas 11 semester 1", "jenjang": "SMK", "kelas": 11, "semester": 1, "semesterLabel": "Ganjil", "jurusan": "DKV"},
+    {"id": "smk-dkv-mtk-k11s1", "name": "Matematika SMK DKV 11 S1", "emoji": "🔢", "file": "data/questions-smk-dkv-mtk-k11s1.json", "desc": "Matematika SMK DKV 11 S1", "jenjang": "SMK", "kelas": 11, "semester": 1, "semesterLabel": "Ganjil", "jurusan": "DKV"},
+    {"id": "smk-dkv-bindo-k11s2", "name": "Bindo SMK DKV 11 S2", "emoji": "📘", "file": "data/questions-smk-dkv-bindo-k11s2.json", "desc": "B. Indonesia SMK DKV 11 S2", "jenjang": "SMK", "kelas": 11, "semester": 2, "semesterLabel": "Genap", "jurusan": "DKV"},
+    {"id": "smk-dkv-k11s2", "name": "DKV Produktif 11 S2", "emoji": "🎨", "file": "data/questions-smk-dkv-k11s2.json", "desc": "Mapel produktif DKV kelas 11 semester 2", "jenjang": "SMK", "kelas": 11, "semester": 2, "semesterLabel": "Genap", "jurusan": "DKV"},
+    {"id": "smk-dkv-mtk-k11s2", "name": "Matematika SMK DKV 11 S2", "emoji": "🔢", "file": "data/questions-smk-dkv-mtk-k11s2.json", "desc": "Matematika SMK DKV 11 S2", "jenjang": "SMK", "kelas": 11, "semester": 2, "semesterLabel": "Genap", "jurusan": "DKV"},
+    {"id": "smk-dkv-bindo-k12s1", "name": "Bindo SMK DKV 12 S1", "emoji": "📘", "file": "data/questions-smk-dkv-bindo-k12s1.json", "desc": "B. Indonesia SMK DKV 12 S1", "jenjang": "SMK", "kelas": 12, "semester": 1, "semesterLabel": "Ganjil", "jurusan": "DKV"},
+    {"id": "smk-dkv-k12s1", "name": "DKV Produktif 12 S1", "emoji": "🎨", "file": "data/questions-smk-dkv-k12s1.json", "desc": "Mapel produktif DKV kelas 12 semester 1", "jenjang": "SMK", "kelas": 12, "semester": 1, "semesterLabel": "Ganjil", "jurusan": "DKV"},
+    {"id": "smk-dkv-mtk-k12s1", "name": "Matematika SMK DKV 12 S1", "emoji": "🔢", "file": "data/questions-smk-dkv-mtk-k12s1.json", "desc": "Matematika SMK DKV 12 S1", "jenjang": "SMK", "kelas": 12, "semester": 1, "semesterLabel": "Ganjil", "jurusan": "DKV"},
+    {"id": "smk-dkv-bindo-k12s2", "name": "Bindo SMK DKV 12 S2", "emoji": "📘", "file": "data/questions-smk-dkv-bindo-k12s2.json", "desc": "B. Indonesia SMK DKV 12 S2", "jenjang": "SMK", "kelas": 12, "semester": 2, "semesterLabel": "Genap", "jurusan": "DKV"},
+    {"id": "smk-dkv-k12s2", "name": "DKV Produktif 12 S2", "emoji": "🎨", "file": "data/questions-smk-dkv-k12s2.json", "desc": "Mapel produktif DKV kelas 12 semester 2", "jenjang": "SMK", "kelas": 12, "semester": 2, "semesterLabel": "Genap", "jurusan": "DKV"},
+    {"id": "smk-dkv-mtk-k12s2", "name": "Matematika SMK DKV 12 S2", "emoji": "🔢", "file": "data/questions-smk-dkv-mtk-k12s2.json", "desc": "Matematika SMK DKV 12 S2", "jenjang": "SMK", "kelas": 12, "semester": 2, "semesterLabel": "Genap", "jurusan": "DKV"},
+    {"id": "smk-rpl-k10s1", "name": "RPL Produktif 10 S1", "emoji": "💻", "file": "data/questions-smk-rpl-k10s1.json", "desc": "Pengembangan Perangkat Lunak kelas 10 semester 1", "jenjang": "SMK", "kelas": 10, "semester": 1, "semesterLabel": "Ganjil", "jurusan": "RPL"},
+    {"id": "smk-rpl-k10s2", "name": "RPL Produktif 10 S2", "emoji": "💻", "file": "data/questions-smk-rpl-k10s2.json", "desc": "Pengembangan Perangkat Lunak kelas 10 semester 2", "jenjang": "SMK", "kelas": 10, "semester": 2, "semesterLabel": "Genap", "jurusan": "RPL"},
+    {"id": "smk-rpl-k11s1", "name": "RPL Produktif 11 S1", "emoji": "💻", "file": "data/questions-smk-rpl-k11s1.json", "desc": "Pengembangan Perangkat Lunak kelas 11 semester 1", "jenjang": "SMK", "kelas": 11, "semester": 1, "semesterLabel": "Ganjil", "jurusan": "RPL"},
+    {"id": "smk-rpl-k11s2", "name": "RPL Produktif 11 S2", "emoji": "💻", "file": "data/questions-smk-rpl-k11s2.json", "desc": "Pengembangan Perangkat Lunak kelas 11 semester 2", "jenjang": "SMK", "kelas": 11, "semester": 2, "semesterLabel": "Genap", "jurusan": "RPL"},
+    {"id": "smk-rpl-k12s1", "name": "RPL Produktif 12 S1", "emoji": "💻", "file": "data/questions-smk-rpl-k12s1.json", "desc": "Pengembangan Perangkat Lunak kelas 12 semester 1", "jenjang": "SMK", "kelas": 12, "semester": 1, "semesterLabel": "Ganjil", "jurusan": "RPL"},
+    {"id": "smk-rpl-k12s2", "name": "RPL Produktif 12 S2", "emoji": "💻", "file": "data/questions-smk-rpl-k12s2.json", "desc": "Pengembangan Perangkat Lunak kelas 12 semester 2", "jenjang": "SMK", "kelas": 12, "semester": 2, "semesterLabel": "Genap", "jurusan": "RPL"},
+    {"id": "smk-tkj-bindo-k10s1", "name": "Bindo SMK TKJ 10 S1", "emoji": "📘", "file": "data/questions-smk-tkj-bindo-k10s1.json", "desc": "B. Indonesia SMK TKJ 10 S1", "jenjang": "SMK", "kelas": 10, "semester": 1, "semesterLabel": "Ganjil", "jurusan": "TKJ"},
+    {"id": "smk-tkj-mtk-k10s1", "name": "Matematika SMK TKJ 10 S1", "emoji": "🔢", "file": "data/questions-smk-tkj-mtk-k10s1.json", "desc": "Matematika SMK TKJ 10 S1", "jenjang": "SMK", "kelas": 10, "semester": 1, "semesterLabel": "Ganjil", "jurusan": "TKJ"},
+    {"id": "smk-tkj-k10s1", "name": "TKJ Produktif 10 S1", "emoji": "💻", "file": "data/questions-smk-tkj-k10s1.json", "desc": "Mapel produktif TKJ kelas 10 semester 1", "jenjang": "SMK", "kelas": 10, "semester": 1, "semesterLabel": "Ganjil", "jurusan": "TKJ"},
+    {"id": "smk-tkj-bindo-k10s2", "name": "Bindo SMK TKJ 10 S2", "emoji": "📘", "file": "data/questions-smk-tkj-bindo-k10s2.json", "desc": "B. Indonesia SMK TKJ 10 S2", "jenjang": "SMK", "kelas": 10, "semester": 2, "semesterLabel": "Genap", "jurusan": "TKJ"},
+    {"id": "smk-tkj-mtk-k10s2", "name": "Matematika SMK TKJ 10 S2", "emoji": "🔢", "file": "data/questions-smk-tkj-mtk-k10s2.json", "desc": "Matematika SMK TKJ 10 S2", "jenjang": "SMK", "kelas": 10, "semester": 2, "semesterLabel": "Genap", "jurusan": "TKJ"},
+    {"id": "smk-tkj-k10s2", "name": "TKJ Produktif 10 S2", "emoji": "💻", "file": "data/questions-smk-tkj-k10s2.json", "desc": "Mapel produktif TKJ kelas 10 semester 2", "jenjang": "SMK", "kelas": 10, "semester": 2, "semesterLabel": "Genap", "jurusan": "TKJ"},
+    {"id": "smk-tkj-bindo-k11s1", "name": "Bindo SMK TKJ 11 S1", "emoji": "📘", "file": "data/questions-smk-tkj-bindo-k11s1.json", "desc": "B. Indonesia SMK TKJ 11 S1", "jenjang": "SMK", "kelas": 11, "semester": 1, "semesterLabel": "Ganjil", "jurusan": "TKJ"},
+    {"id": "smk-tkj-mtk-k11s1", "name": "Matematika SMK TKJ 11 S1", "emoji": "🔢", "file": "data/questions-smk-tkj-mtk-k11s1.json", "desc": "Matematika SMK TKJ 11 S1", "jenjang": "SMK", "kelas": 11, "semester": 1, "semesterLabel": "Ganjil", "jurusan": "TKJ"},
+    {"id": "smk-tkj-k11s1", "name": "TKJ Produktif 11 S1", "emoji": "💻", "file": "data/questions-smk-tkj-k11s1.json", "desc": "Mapel produktif TKJ kelas 11 semester 1", "jenjang": "SMK", "kelas": 11, "semester": 1, "semesterLabel": "Ganjil", "jurusan": "TKJ"},
+    {"id": "smk-tkj-bindo-k11s2", "name": "Bindo SMK TKJ 11 S2", "emoji": "📘", "file": "data/questions-smk-tkj-bindo-k11s2.json", "desc": "B. Indonesia SMK TKJ 11 S2", "jenjang": "SMK", "kelas": 11, "semester": 2, "semesterLabel": "Genap", "jurusan": "TKJ"},
+    {"id": "smk-tkj-mtk-k11s2", "name": "Matematika SMK TKJ 11 S2", "emoji": "🔢", "file": "data/questions-smk-tkj-mtk-k11s2.json", "desc": "Matematika SMK TKJ 11 S2", "jenjang": "SMK", "kelas": 11, "semester": 2, "semesterLabel": "Genap", "jurusan": "TKJ"},
+    {"id": "smk-tkj-k11s2", "name": "TKJ Produktif 11 S2", "emoji": "💻", "file": "data/questions-smk-tkj-k11s2.json", "desc": "Mapel produktif TKJ kelas 11 semester 2", "jenjang": "SMK", "kelas": 11, "semester": 2, "semesterLabel": "Genap", "jurusan": "TKJ"},
+    {"id": "smk-tkj-bindo-k12s1", "name": "Bindo SMK TKJ 12 S1", "emoji": "📘", "file": "data/questions-smk-tkj-bindo-k12s1.json", "desc": "B. Indonesia SMK TKJ 12 S1", "jenjang": "SMK", "kelas": 12, "semester": 1, "semesterLabel": "Ganjil", "jurusan": "TKJ"},
+    {"id": "smk-tkj-mtk-k12s1", "name": "Matematika SMK TKJ 12 S1", "emoji": "🔢", "file": "data/questions-smk-tkj-mtk-k12s1.json", "desc": "Matematika SMK TKJ 12 S1", "jenjang": "SMK", "kelas": 12, "semester": 1, "semesterLabel": "Ganjil", "jurusan": "TKJ"},
+    {"id": "smk-tkj-k12s1", "name": "TKJ Produktif 12 S1", "emoji": "💻", "file": "data/questions-smk-tkj-k12s1.json", "desc": "Mapel produktif TKJ kelas 12 semester 1", "jenjang": "SMK", "kelas": 12, "semester": 1, "semesterLabel": "Ganjil", "jurusan": "TKJ"},
+    {"id": "smk-tkj-bindo-k12s2", "name": "Bindo SMK TKJ 12 S2", "emoji": "📘", "file": "data/questions-smk-tkj-bindo-k12s2.json", "desc": "B. Indonesia SMK TKJ 12 S2", "jenjang": "SMK", "kelas": 12, "semester": 2, "semesterLabel": "Genap", "jurusan": "TKJ"},
+    {"id": "smk-tkj-mtk-k12s2", "name": "Matematika SMK TKJ 12 S2", "emoji": "🔢", "file": "data/questions-smk-tkj-mtk-k12s2.json", "desc": "Matematika SMK TKJ 12 S2", "jenjang": "SMK", "kelas": 12, "semester": 2, "semesterLabel": "Genap", "jurusan": "TKJ"},
+    {"id": "smk-tkj-k12s2", "name": "TKJ Produktif 12 S2", "emoji": "💻", "file": "data/questions-smk-tkj-k12s2.json", "desc": "Mapel produktif TKJ kelas 12 semester 2", "jenjang": "SMK", "kelas": 12, "semester": 2, "semesterLabel": "Genap", "jurusan": "TKJ"}
   ],
 
-  // Info pembayaran (fallback jika GAS belum siap)
-  PAYMENT_INFO_FALLBACK: "Transfer ke Teddy Mulyana (Silverhawk Network). Hubungi admin setelah transfer untuk dibuka aksesnya.",
-
-  // Versi
-  VERSION: "1.0.0-sma"
-,
-
-  // Metode penyimpanan/penyajian soal (bisa diubah admin lewat panel → tersimpan di Sheet Config)
-  // client_json  = file JSON di GitHub Pages (paling cepat, kunci di client)
-  // sheet_full   = Google Sheet, kunci ikut ke browser, nilai di client
-  // sheet_secure = Google Sheet, tanpa kunci di browser, nilai di server
-  // hybrid       = Latihan cepat (json/sheet+kunci); tombol Ujian pakai sheet_secure
-  QUESTION_MODE_DEFAULT: "client_json",
-};
+  QUESTION_SOURCE

@@ -1,0 +1,352 @@
+[
+  {
+    "topic": "Strategic Design",
+    "q": "[DKV12S1] Dalam praktik profesional Strategic Design, keputusan desain seharusnya …",
+    "options": [
+      "Mengikuti tren viral tanpa melihat brief",
+      "Didasarkan pada brief, riset audiens, prinsip desain, dan tujuan komunikasi yang terukur",
+      "Mengabaikan keterbacaan demi estetika ekstrem",
+      "Menyalin karya kompetitor secara identik"
+    ],
+    "answer": 1,
+    "explain": "Strategic Design: brief + riset + prinsip + tujuan.",
+    "time_sec": 50,
+    "id": 1
+  },
+  {
+    "topic": "Brand Architecture",
+    "q": "[DKV12S1] Dalam praktik profesional Brand Architecture, keputusan desain seharusnya …",
+    "options": [
+      "Mengikuti tren viral tanpa melihat brief",
+      "Didasarkan pada brief, riset audiens, prinsip desain, dan tujuan komunikasi yang terukur",
+      "Mengabaikan keterbacaan demi estetika ekstrem",
+      "Menyalin karya kompetitor secara identik"
+    ],
+    "answer": 1,
+    "explain": "Brand Architecture: brief + riset + prinsip + tujuan.",
+    "time_sec": 50,
+    "id": 2
+  },
+  {
+    "topic": "Rebranding Process",
+    "q": "[DKV12S1] Dalam praktik profesional Rebranding Process, keputusan desain seharusnya …",
+    "options": [
+      "Mengikuti tren viral tanpa melihat brief",
+      "Didasarkan pada brief, riset audiens, prinsip desain, dan tujuan komunikasi yang terukur",
+      "Mengabaikan keterbacaan demi estetika ekstrem",
+      "Menyalin karya kompetitor secara identik"
+    ],
+    "answer": 1,
+    "explain": "Rebranding Process: brief + riset + prinsip + tujuan.",
+    "time_sec": 50,
+    "id": 3
+  },
+  {
+    "topic": "Campaign Multi-channel",
+    "q": "[DKV12S1] Dalam praktik profesional Campaign Multi-channel, keputusan desain seharusnya …",
+    "options": [
+      "Mengikuti tren viral tanpa melihat brief",
+      "Didasarkan pada brief, riset audiens, prinsip desain, dan tujuan komunikasi yang terukur",
+      "Mengabaikan keterbacaan demi estetika ekstrem",
+      "Menyalin karya kompetitor secara identik"
+    ],
+    "answer": 1,
+    "explain": "Campaign Multi-channel: brief + riset + prinsip + tujuan.",
+    "time_sec": 50,
+    "id": 4
+  },
+  {
+    "topic": "Content System",
+    "q": "[DKV12S1] Dalam praktik profesional Content System, keputusan desain seharusnya …",
+    "options": [
+      "Mengikuti tren viral tanpa melihat brief",
+      "Didasarkan pada brief, riset audiens, prinsip desain, dan tujuan komunikasi yang terukur",
+      "Mengabaikan keterbacaan demi estetika ekstrem",
+      "Menyalin karya kompetitor secara identik"
+    ],
+    "answer": 1,
+    "explain": "Content System: brief + riset + prinsip + tujuan.",
+    "time_sec": 50,
+    "id": 5
+  },
+  {
+    "topic": "Social Playbook",
+    "q": "[DKV12S1] Dalam praktik profesional Social Playbook, keputusan desain seharusnya …",
+    "options": [
+      "Mengikuti tren viral tanpa melihat brief",
+      "Didasarkan pada brief, riset audiens, prinsip desain, dan tujuan komunikasi yang terukur",
+      "Mengabaikan keterbacaan demi estetika ekstrem",
+      "Menyalin karya kompetitor secara identik"
+    ],
+    "answer": 1,
+    "explain": "Social Playbook: brief + riset + prinsip + tujuan.",
+    "time_sec": 50,
+    "id": 6
+  },
+  {
+    "topic": "Motion System",
+    "q": "[DKV12S1] Dalam praktik profesional Motion System, keputusan desain seharusnya …",
+    "options": [
+      "Mengikuti tren viral tanpa melihat brief",
+      "Didasarkan pada brief, riset audiens, prinsip desain, dan tujuan komunikasi yang terukur",
+      "Mengabaikan keterbacaan demi estetika ekstrem",
+      "Menyalin karya kompetitor secara identik"
+    ],
+    "answer": 1,
+    "explain": "Motion System: brief + riset + prinsip + tujuan.",
+    "time_sec": 50,
+    "id": 7
+  },
+  {
+    "topic": "UI Advanced",
+    "q": "[DKV12S1] Dalam praktik profesional UI Advanced, keputusan desain seharusnya …",
+    "options": [
+      "Mengikuti tren viral tanpa melihat brief",
+      "Didasarkan pada brief, riset audiens, prinsip desain, dan tujuan komunikasi yang terukur",
+      "Mengabaikan keterbacaan demi estetika ekstrem",
+      "Menyalin karya kompetitor secara identik"
+    ],
+    "answer": 1,
+    "explain": "UI Advanced: brief + riset + prinsip + tujuan.",
+    "time_sec": 50,
+    "id": 8
+  },
+  {
+    "topic": "Design Ops",
+    "q": "[DKV12S1] Dalam praktik profesional Design Ops, keputusan desain seharusnya …",
+    "options": [
+      "Mengikuti tren viral tanpa melihat brief",
+      "Didasarkan pada brief, riset audiens, prinsip desain, dan tujuan komunikasi yang terukur",
+      "Mengabaikan keterbacaan demi estetika ekstrem",
+      "Menyalin karya kompetitor secara identik"
+    ],
+    "answer": 1,
+    "explain": "Design Ops: brief + riset + prinsip + tujuan.",
+    "time_sec": 50,
+    "id": 9
+  },
+  {
+    "topic": "Handoff Dev",
+    "q": "[DKV12S1] Dalam praktik profesional Handoff Dev, keputusan desain seharusnya …",
+    "options": [
+      "Mengikuti tren viral tanpa melihat brief",
+      "Didasarkan pada brief, riset audiens, prinsip desain, dan tujuan komunikasi yang terukur",
+      "Mengabaikan keterbacaan demi estetika ekstrem",
+      "Menyalin karya kompetitor secara identik"
+    ],
+    "answer": 1,
+    "explain": "Handoff Dev: brief + riset + prinsip + tujuan.",
+    "time_sec": 50,
+    "id": 10
+  },
+  {
+    "topic": "Design Token",
+    "q": "[DKV12S1] Dalam praktik profesional Design Token, keputusan desain seharusnya …",
+    "options": [
+      "Mengikuti tren viral tanpa melihat brief",
+      "Didasarkan pada brief, riset audiens, prinsip desain, dan tujuan komunikasi yang terukur",
+      "Mengabaikan keterbacaan demi estetika ekstrem",
+      "Menyalin karya kompetitor secara identik"
+    ],
+    "answer": 1,
+    "explain": "Design Token: brief + riset + prinsip + tujuan.",
+    "time_sec": 50,
+    "id": 11
+  },
+  {
+    "topic": "Figma Advanced",
+    "q": "[DKV12S1] Dalam praktik profesional Figma Advanced, keputusan desain seharusnya …",
+    "options": [
+      "Mengikuti tren viral tanpa melihat brief",
+      "Didasarkan pada brief, riset audiens, prinsip desain, dan tujuan komunikasi yang terukur",
+      "Mengabaikan keterbacaan demi estetika ekstrem",
+      "Menyalin karya kompetitor secara identik"
+    ],
+    "answer": 1,
+    "explain": "Figma Advanced: brief + riset + prinsip + tujuan.",
+    "time_sec": 50,
+    "id": 12
+  },
+  {
+    "topic": "Prototype High-Fidelity",
+    "q": "[DKV12S1] Dalam praktik profesional Prototype High-Fidelity, keputusan desain seharusnya …",
+    "options": [
+      "Mengikuti tren viral tanpa melihat brief",
+      "Didasarkan pada brief, riset audiens, prinsip desain, dan tujuan komunikasi yang terukur",
+      "Mengabaikan keterbacaan demi estetika ekstrem",
+      "Menyalin karya kompetitor secara identik"
+    ],
+    "answer": 1,
+    "explain": "Prototype High-Fidelity: brief + riset + prinsip + tujuan.",
+    "time_sec": 50,
+    "id": 13
+  },
+  {
+    "topic": "User Testing Plan",
+    "q": "[DKV12S1] Dalam praktik profesional User Testing Plan, keputusan desain seharusnya …",
+    "options": [
+      "Mengikuti tren viral tanpa melihat brief",
+      "Didasarkan pada brief, riset audiens, prinsip desain, dan tujuan komunikasi yang terukur",
+      "Mengabaikan keterbacaan demi estetika ekstrem",
+      "Menyalin karya kompetitor secara identik"
+    ],
+    "answer": 1,
+    "explain": "User Testing Plan: brief + riset + prinsip + tujuan.",
+    "time_sec": 50,
+    "id": 14
+  },
+  {
+    "topic": "Insight Synthesis",
+    "q": "[DKV12S1] Dalam praktik profesional Insight Synthesis, keputusan desain seharusnya …",
+    "options": [
+      "Mengikuti tren viral tanpa melihat brief",
+      "Didasarkan pada brief, riset audiens, prinsip desain, dan tujuan komunikasi yang terukur",
+      "Mengabaikan keterbacaan demi estetika ekstrem",
+      "Menyalin karya kompetitor secara identik"
+    ],
+    "answer": 1,
+    "explain": "Insight Synthesis: brief + riset + prinsip + tujuan.",
+    "time_sec": 50,
+    "id": 15
+  },
+  {
+    "topic": "Business Impact",
+    "q": "[DKV12S1] Dalam praktik profesional Business Impact, keputusan desain seharusnya …",
+    "options": [
+      "Mengikuti tren viral tanpa melihat brief",
+      "Didasarkan pada brief, riset audiens, prinsip desain, dan tujuan komunikasi yang terukur",
+      "Mengabaikan keterbacaan demi estetika ekstrem",
+      "Menyalin karya kompetitor secara identik"
+    ],
+    "answer": 1,
+    "explain": "Business Impact: brief + riset + prinsip + tujuan.",
+    "time_sec": 50,
+    "id": 16
+  },
+  {
+    "topic": "ROI Design",
+    "q": "[DKV12S1] Dalam praktik profesional ROI Design, keputusan desain seharusnya …",
+    "options": [
+      "Mengikuti tren viral tanpa melihat brief",
+      "Didasarkan pada brief, riset audiens, prinsip desain, dan tujuan komunikasi yang terukur",
+      "Mengabaikan keterbacaan demi estetika ekstrem",
+      "Menyalin karya kompetitor secara identik"
+    ],
+    "answer": 1,
+    "explain": "ROI Design: brief + riset + prinsip + tujuan.",
+    "time_sec": 50,
+    "id": 17
+  },
+  {
+    "topic": "Ethics Persuasion",
+    "q": "[DKV12S1] Dalam praktik profesional Ethics Persuasion, keputusan desain seharusnya …",
+    "options": [
+      "Mengikuti tren viral tanpa melihat brief",
+      "Didasarkan pada brief, riset audiens, prinsip desain, dan tujuan komunikasi yang terukur",
+      "Mengabaikan keterbacaan demi estetika ekstrem",
+      "Menyalin karya kompetitor secara identik"
+    ],
+    "answer": 1,
+    "explain": "Ethics Persuasion: brief + riset + prinsip + tujuan.",
+    "time_sec": 50,
+    "id": 18
+  },
+  {
+    "topic": "Dark Pattern Avoid",
+    "q": "[DKV12S1] Dalam praktik profesional Dark Pattern Avoid, keputusan desain seharusnya …",
+    "options": [
+      "Mengikuti tren viral tanpa melihat brief",
+      "Didasarkan pada brief, riset audiens, prinsip desain, dan tujuan komunikasi yang terukur",
+      "Mengabaikan keterbacaan demi estetika ekstrem",
+      "Menyalin karya kompetitor secara identik"
+    ],
+    "answer": 1,
+    "explain": "Dark Pattern Avoid: brief + riset + prinsip + tujuan.",
+    "time_sec": 50,
+    "id": 19
+  },
+  {
+    "topic": "Cultural Sensitivity",
+    "q": "[DKV12S1] Dalam praktik profesional Cultural Sensitivity, keputusan desain seharusnya …",
+    "options": [
+      "Mengikuti tren viral tanpa melihat brief",
+      "Didasarkan pada brief, riset audiens, prinsip desain, dan tujuan komunikasi yang terukur",
+      "Mengabaikan keterbacaan demi estetika ekstrem",
+      "Menyalin karya kompetitor secara identik"
+    ],
+    "answer": 1,
+    "explain": "Cultural Sensitivity: brief + riset + prinsip + tujuan.",
+    "time_sec": 50,
+    "id": 20
+  },
+  {
+    "topic": "Local Context",
+    "q": "[DKV12S1] Dalam praktik profesional Local Context, keputusan desain seharusnya …",
+    "options": [
+      "Mengikuti tren viral tanpa melihat brief",
+      "Didasarkan pada brief, riset audiens, prinsip desain, dan tujuan komunikasi yang terukur",
+      "Mengabaikan keterbacaan demi estetika ekstrem",
+      "Menyalin karya kompetitor secara identik"
+    ],
+    "answer": 1,
+    "explain": "Local Context: brief + riset + prinsip + tujuan.",
+    "time_sec": 50,
+    "id": 21
+  },
+  {
+    "topic": "IP Protection",
+    "q": "[DKV12S1] Dalam praktik profesional IP Protection, keputusan desain seharusnya …",
+    "options": [
+      "Mengikuti tren viral tanpa melihat brief",
+      "Didasarkan pada brief, riset audiens, prinsip desain, dan tujuan komunikasi yang terukur",
+      "Mengabaikan keterbacaan demi estetika ekstrem",
+      "Menyalin karya kompetitor secara identik"
+    ],
+    "answer": 1,
+    "explain": "IP Protection: brief + riset + prinsip + tujuan.",
+    "time_sec": 50,
+    "id": 22
+  },
+  {
+    "topic": "Contract Basic",
+    "q": "[DKV12S1] Dalam praktik profesional Contract Basic, keputusan desain seharusnya …",
+    "options": [
+      "Mengikuti tren viral tanpa melihat brief",
+      "Didasarkan pada brief, riset audiens, prinsip desain, dan tujuan komunikasi yang terukur",
+      "Mengabaikan keterbacaan demi estetika ekstrem",
+      "Menyalin karya kompetitor secara identik"
+    ],
+    "answer": 1,
+    "explain": "Contract Basic: brief + riset + prinsip + tujuan.",
+    "time_sec": 50,
+    "id": 23
+  },
+  {
+    "topic": "Scope Creep",
+    "q": "[DKV12S1] Dalam praktik profesional Scope Creep, keputusan desain seharusnya …",
+    "options": [
+      "Mengikuti tren viral tanpa melihat brief",
+      "Didasarkan pada brief, riset audiens, prinsip desain, dan tujuan komunikasi yang terukur",
+      "Mengabaikan keterbacaan demi estetika ekstrem",
+      "Menyalin karya kompetitor secara identik"
+    ],
+    "answer": 1,
+    "explain": "Scope Creep: brief + riset + prinsip + tujuan.",
+    "time_sec": 50,
+    "id": 24
+  },
+  {
+    "topic": "Retainer Model",
+    "q": "[DKV12S1] Dalam praktik profesional Retainer Model, keputusan desain seharusnya …",
+    "options": [
+      "Mengikuti tren viral tanpa melihat brief",
+      "Didasarkan pada brief, riset audiens, prinsip desain, dan tujuan komunikasi yang terukur",
+      "Mengabaikan keterbacaan demi estetika ekstrem",
+      "Menyalin karya kompetitor secara identik"
+    ],
+    "answer": 1,
+    "explain": "Retainer Model: brief + riset + prinsip + tujuan.",
+    "time_sec": 50,
+    "id": 25
+  }
+]

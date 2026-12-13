@@ -1,0 +1,352 @@
+[
+  {
+    "topic": "Teks",
+    "q": "[tkjBI12S2] Teks prosedur bertujuan …",
+    "options": [
+      "Menceritakan konflik",
+      "Menjelaskan langkah melakukan sesuatu",
+      "Menghibur dengan pantun saja",
+      "Mendeskripsikan orang"
+    ],
+    "answer": 1,
+    "explain": "Langkah.",
+    "time_sec": 34,
+    "id": 1
+  },
+  {
+    "topic": "Argumentasi",
+    "q": "[tkjBI12S2] Kalimat tesis dalam teks eksposisi …",
+    "options": [
+      "Contoh rinci saja",
+      "Pernyataan pendapat utama",
+      "Penutup wajib kutipan",
+      "Dialog tokoh"
+    ],
+    "answer": 1,
+    "explain": "Tesis=pendapat utama.",
+    "time_sec": 32,
+    "id": 2
+  },
+  {
+    "topic": "Fakta opini",
+    "q": "[tkjBI12S2] 'Menurut saya kebijakan itu kurang tepat' termasuk …",
+    "options": [
+      "Fakta ilmiah",
+      "Opini",
+      "Data statistik",
+      "Definisi baku"
+    ],
+    "answer": 1,
+    "explain": "Opini.",
+    "time_sec": 30,
+    "id": 3
+  },
+  {
+    "topic": "Paragraf",
+    "q": "[tkjBI12S2] Kalimat penjelas berfungsi …",
+    "options": [
+      "Mengganti ide pokok",
+      "Mendukung ide pokok",
+      "Menghapus judul",
+      "Menutup buku"
+    ],
+    "answer": 1,
+    "explain": "Mendukung.",
+    "time_sec": 29,
+    "id": 4
+  },
+  {
+    "topic": "Majas",
+    "q": "[tkjBI12S2] 'Tangannya sejuk seperti embun' …",
+    "options": [
+      "Hiperbola murni",
+      "Simile/perumpamaan",
+      "Sarkasme",
+      "Ironi tajam"
+    ],
+    "answer": 1,
+    "explain": "Seperti=simile.",
+    "time_sec": 28,
+    "id": 5
+  },
+  {
+    "topic": "Ejaan",
+    "q": "[tkjBI12S2] Bentuk baku …",
+    "options": [
+      "Aktifitas",
+      "Aktivitas",
+      "Aktifites",
+      "Actifitas"
+    ],
+    "answer": 1,
+    "explain": "Aktivitas.",
+    "time_sec": 22,
+    "id": 6
+  },
+  {
+    "topic": "Surat",
+    "q": "[tkjBI12S2] Bagian surat resmi yang memuat topik singkat …",
+    "options": [
+      "Tembusan",
+      "Perihal",
+      "Cap jempol",
+      "Lampiran foto wajib"
+    ],
+    "answer": 1,
+    "explain": "Perihal.",
+    "time_sec": 27,
+    "id": 7
+  },
+  {
+    "topic": "Resensi",
+    "q": "[tkjBI12S2] Resensi karya fokus pada …",
+    "options": [
+      "Hanya harga cetak",
+      "Ringkasan + penilaian kritis",
+      "Daftar pustaka saja",
+      "Biodata penerbit saja"
+    ],
+    "answer": 1,
+    "explain": "Ringkas+nilai.",
+    "time_sec": 31,
+    "id": 8
+  },
+  {
+    "topic": "Puisi",
+    "q": "[tkjBI12S2] Pengulangan bunyi akhir baris disebut …",
+    "options": [
+      "Latar",
+      "Rima",
+      "Plot",
+      "Amanat wajib prosa"
+    ],
+    "answer": 1,
+    "explain": "Rima.",
+    "time_sec": 25,
+    "id": 9
+  },
+  {
+    "topic": "Drama",
+    "q": "[tkjBI12S2] Percakapan tokoh dalam naskah …",
+    "options": [
+      "Narasi narator saja",
+      "Dialog",
+      "Bibliografi",
+      "Sinopsis wajib panjang"
+    ],
+    "answer": 1,
+    "explain": "Dialog.",
+    "time_sec": 28,
+    "id": 10
+  },
+  {
+    "topic": "Pidato",
+    "q": "[tkjBI12S2] Bagian pembuka pidato biasanya berisi …",
+    "options": [
+      "Kesimpulan data",
+      "Salam dan pengantar topik",
+      "Daftar pustaka",
+      "Tanya jawab wajib di awal"
+    ],
+    "answer": 1,
+    "explain": "Pembuka.",
+    "time_sec": 33,
+    "id": 11
+  },
+  {
+    "topic": "Artikel",
+    "q": "[tkjBI12S2] Struktur artikel ilmiah populer yang baik …",
+    "options": [
+      "Hanya opini tanpa data",
+      "Pendahuluan–isi–penutup berdasar fakta",
+      "Gossip selebriti",
+      "Chat WhatsApp"
+    ],
+    "answer": 1,
+    "explain": "Sistematis+fakta.",
+    "time_sec": 34,
+    "id": 12
+  },
+  {
+    "topic": "Kalimat",
+    "q": "[tkjBI12S2] Kalimat efektif …",
+    "options": [
+      "Banyak pengulangan tanpa perlu",
+      "Hemat, jelas, baku",
+      "Ambigu sengaja",
+      "Campur kode berlebih"
+    ],
+    "answer": 1,
+    "explain": "Efektif.",
+    "time_sec": 30,
+    "id": 13
+  },
+  {
+    "topic": "Konjungsi",
+    "q": "[tkjBI12S2] Konjungsi sebab …",
+    "options": [
+      "Meskipun",
+      "Karena",
+      "Agar saja",
+      "Tetapi saja"
+    ],
+    "answer": 1,
+    "explain": "Karena.",
+    "time_sec": 22,
+    "id": 14
+  },
+  {
+    "topic": "Ide pokok",
+    "q": "[tkjBI12S2] Ide pokok paragraf biasanya terletak …",
+    "options": [
+      "Hanya di catatan kaki",
+      "Kalimat utama (awal/akhir)",
+      "Hanya di judul buku",
+      "Di daftar isi"
+    ],
+    "answer": 1,
+    "explain": "Kalimat utama.",
+    "time_sec": 34,
+    "id": 15
+  },
+  {
+    "topic": "Parafrasa",
+    "q": "[tkjBI12S2] Memparafrase berarti …",
+    "options": [
+      "Menyalin utuh tanpa ubah",
+      "Mengungkapkan ulang dengan bahasa sendiri",
+      "Menghapus sumber",
+      "Mengubah data angka sembarangan"
+    ],
+    "answer": 1,
+    "explain": "Bahasa sendiri.",
+    "time_sec": 36,
+    "id": 16
+  },
+  {
+    "topic": "Sitasi",
+    "q": "[tkjBI12S2] Mengutip ide orang lain tanpa menyebut sumber berisiko …",
+    "options": [
+      "Fair use otomatis",
+      "Plagiarisme",
+      "Wajib lulus",
+      "Tidak masalah"
+    ],
+    "answer": 1,
+    "explain": "Plagiat.",
+    "time_sec": 32,
+    "id": 17
+  },
+  {
+    "topic": "Jenis teks",
+    "q": "[tkjBI12S2] Teks yang mengajak melakukan aksi disebut …",
+    "options": [
+      "Deskripsi benda",
+      "Persuasi",
+      "Laporan praktikum murni",
+      "Rekap data saja"
+    ],
+    "answer": 1,
+    "explain": "Persuasi.",
+    "time_sec": 30,
+    "id": 18
+  },
+  {
+    "topic": "Kohesi",
+    "q": "[tkjBI12S2] Kata 'namun' menandai hubungan …",
+    "options": [
+      "Penambahan sejalan",
+      "Pertentangan",
+      "Sebab akibat wajib",
+      "Contoh rinci"
+    ],
+    "answer": 1,
+    "explain": "Kontras.",
+    "time_sec": 28,
+    "id": 19
+  },
+  {
+    "topic": "Ringkasan",
+    "q": "[tkjBI12S2] Ringkasan yang baik …",
+    "options": [
+      "Menyalin semua contoh panjang",
+      "Menyimpan ide penting ringkas",
+      "Mengganti kesimpulan lawan",
+      "Menghapus fakta kunci"
+    ],
+    "answer": 1,
+    "explain": "Ide penting.",
+    "time_sec": 32,
+    "id": 20
+  },
+  {
+    "topic": "Wawancara",
+    "q": "[tkjBI12S2] Pertanyaan terbuka dalam wawancara bertujuan …",
+    "options": [
+      "Jawaban ya/tidak saja",
+      "Menggali penjelasan lebih dalam",
+      "Menginterogasi kasar",
+      "Menghindari topik"
+    ],
+    "answer": 1,
+    "explain": "Mendalam.",
+    "time_sec": 36,
+    "id": 21
+  },
+  {
+    "topic": "Debat",
+    "q": "[tkjBI12S2] Dalam debat, argumen kuat ditopang …",
+    "options": [
+      "Emosi semata",
+      "Data/logika relevan",
+      "Serangan pribadi",
+      "Volume suara saja"
+    ],
+    "answer": 1,
+    "explain": "Data+logika.",
+    "time_sec": 31,
+    "id": 22
+  },
+  {
+    "topic": "Cerpen",
+    "q": "[tkjBI12S2] Konflik dalam cerpen berfungsi …",
+    "options": [
+      "Mengisi halaman kosong",
+      "Menggerakkan alur cerita",
+      "Mengganti tokoh",
+      "Menghapus latar"
+    ],
+    "answer": 1,
+    "explain": "Menggerakkan alur.",
+    "time_sec": 30,
+    "id": 23
+  },
+  {
+    "topic": "Laporan",
+    "q": "[tkjBI12S2] Laporan kegiatan sebaiknya memuat …",
+    "options": [
+      "Hanya foto tanpa teks",
+      "Tujuan, pelaksanaan, hasil, saran",
+      "Curhat pribadi saja",
+      "Iklan produk"
+    ],
+    "answer": 1,
+    "explain": "Sistematis.",
+    "time_sec": 32,
+    "id": 24
+  },
+  {
+    "topic": "Media",
+    "q": "[tkjBI12S2] Literasi media menekankan kemampuan …",
+    "options": [
+      "Percaya semua judul",
+      "Menilai kredibilitas informasi",
+      "Menyebarkan hoaks",
+      "Menghindari membaca"
+    ],
+    "answer": 1,
+    "explain": "Kritis terhadap info.",
+    "time_sec": 34,
+    "id": 25
+  }
+]

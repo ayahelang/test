@@ -1,0 +1,352 @@
+[
+  {
+    "topic": "Campus Design",
+    "q": "[TKJ12S1] Dalam penerapan Campus Design di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice Campus Design: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 1
+  },
+  {
+    "topic": "Hierarchical Model",
+    "q": "[TKJ12S1] Dalam penerapan Hierarchical Model di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice Hierarchical Model: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 2
+  },
+  {
+    "topic": "Core-Distribution-Access",
+    "q": "[TKJ12S1] Dalam penerapan Core-Distribution-Access di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice Core-Distribution-Access: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 3
+  },
+  {
+    "topic": "Data Center Fabric",
+    "q": "[TKJ12S1] Dalam penerapan Data Center Fabric di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice Data Center Fabric: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 4
+  },
+  {
+    "topic": "Spine-Leaf",
+    "q": "[TKJ12S1] Dalam penerapan Spine-Leaf di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice Spine-Leaf: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 5
+  },
+  {
+    "topic": "VXLAN Dasar",
+    "q": "[TKJ12S1] Dalam penerapan VXLAN Dasar di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice VXLAN Dasar: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 6
+  },
+  {
+    "topic": "NGFW Features",
+    "q": "[TKJ12S1] Dalam penerapan NGFW Features di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice NGFW Features: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 7
+  },
+  {
+    "topic": "IDS vs IPS",
+    "q": "[TKJ12S1] Dalam penerapan IDS vs IPS di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice IDS vs IPS: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 8
+  },
+  {
+    "topic": "SIEM Use Case",
+    "q": "[TKJ12S1] Dalam penerapan SIEM Use Case di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice SIEM Use Case: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 9
+  },
+  {
+    "topic": "Zero Trust Model",
+    "q": "[TKJ12S1] Dalam penerapan Zero Trust Model di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice Zero Trust Model: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 10
+  },
+  {
+    "topic": "IAM Basics",
+    "q": "[TKJ12S1] Dalam penerapan IAM Basics di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice IAM Basics: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 11
+  },
+  {
+    "topic": "802.1X Auth",
+    "q": "[TKJ12S1] Dalam penerapan 802.1X Auth di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice 802.1X Auth: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 12
+  },
+  {
+    "topic": "RADIUS/TACACS+",
+    "q": "[TKJ12S1] Dalam penerapan RADIUS/TACACS+ di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice RADIUS/TACACS+: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 13
+  },
+  {
+    "topic": "PKI Certificate",
+    "q": "[TKJ12S1] Dalam penerapan PKI Certificate di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice PKI Certificate: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 14
+  },
+  {
+    "topic": "Remote Access VPN",
+    "q": "[TKJ12S1] Dalam penerapan Remote Access VPN di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice Remote Access VPN: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 15
+  },
+  {
+    "topic": "SD-WAN Use Case",
+    "q": "[TKJ12S1] Dalam penerapan SD-WAN Use Case di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice SD-WAN Use Case: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 16
+  },
+  {
+    "topic": "Cloud VPC",
+    "q": "[TKJ12S1] Dalam penerapan Cloud VPC di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice Cloud VPC: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 17
+  },
+  {
+    "topic": "Hybrid Connectivity",
+    "q": "[TKJ12S1] Dalam penerapan Hybrid Connectivity di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice Hybrid Connectivity: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 18
+  },
+  {
+    "topic": "DR Site Design",
+    "q": "[TKJ12S1] Dalam penerapan DR Site Design di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice DR Site Design: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 19
+  },
+  {
+    "topic": "RTO vs RPO",
+    "q": "[TKJ12S1] Dalam penerapan RTO vs RPO di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice RTO vs RPO: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 20
+  },
+  {
+    "topic": "Business Continuity",
+    "q": "[TKJ12S1] Dalam penerapan Business Continuity di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice Business Continuity: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 21
+  },
+  {
+    "topic": "Compliance Log",
+    "q": "[TKJ12S1] Dalam penerapan Compliance Log di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice Compliance Log: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 22
+  },
+  {
+    "topic": "Audit Trail",
+    "q": "[TKJ12S1] Dalam penerapan Audit Trail di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice Audit Trail: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 23
+  },
+  {
+    "topic": "Segmentasi Mikro",
+    "q": "[TKJ12S1] Dalam penerapan Segmentasi Mikro di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice Segmentasi Mikro: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 24
+  },
+  {
+    "topic": "Threat Modeling",
+    "q": "[TKJ12S1] Dalam penerapan Threat Modeling di lingkungan production, praktik terbaik adalah …",
+    "options": [
+      "Langsung terapkan di production tanpa uji dan dokumentasi",
+      "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
+      "Nonaktifkan monitoring agar tidak ada alert mengganggu",
+      "Gunakan kredensial default agar mudah diingat tim"
+    ],
+    "answer": 1,
+    "explain": "Best practice Threat Modeling: desain → uji → dokumentasi → implementasi terkendali + rollback.",
+    "time_sec": 50,
+    "id": 25
+  }
+]
