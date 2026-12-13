@@ -1,7 +1,7 @@
 [
   {
     "topic": "System Design",
-    "q": "[RPL12S1] Saat menerapkan System Design pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan System Design pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -15,7 +15,7 @@
   },
   {
     "topic": "Scalability",
-    "q": "[RPL12S1] Saat menerapkan Scalability pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Scalability pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -29,7 +29,7 @@
   },
   {
     "topic": "CAP Theorem",
-    "q": "[RPL12S1] Saat menerapkan CAP Theorem pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan CAP Theorem pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -43,7 +43,7 @@
   },
   {
     "topic": "Load Balancer",
-    "q": "[RPL12S1] Saat menerapkan Load Balancer pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Load Balancer pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -57,7 +57,7 @@
   },
   {
     "topic": "CDN",
-    "q": "[RPL12S1] Saat menerapkan CDN pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan CDN pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -71,7 +71,7 @@
   },
   {
     "topic": "Database Sharding",
-    "q": "[RPL12S1] Saat menerapkan Database Sharding pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Database Sharding pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -85,7 +85,7 @@
   },
   {
     "topic": "CQRS+Event Sourcing",
-    "q": "[RPL12S1] Saat menerapkan CQRS+Event Sourcing pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan CQRS+Event Sourcing pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -99,7 +99,7 @@
   },
   {
     "topic": "Saga Pattern",
-    "q": "[RPL12S1] Saat menerapkan Saga Pattern pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Saga Pattern pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -113,7 +113,7 @@
   },
   {
     "topic": "API Gateway",
-    "q": "[RPL12S1] Saat menerapkan API Gateway pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan API Gateway pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -127,7 +127,7 @@
   },
   {
     "topic": "Service Mesh Intro",
-    "q": "[RPL12S1] Saat menerapkan Service Mesh Intro pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Service Mesh Intro pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -141,7 +141,7 @@
   },
   {
     "topic": "Kubernetes Dasar",
-    "q": "[RPL12S1] Saat menerapkan Kubernetes Dasar pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Kubernetes Dasar pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -155,7 +155,7 @@
   },
   {
     "topic": "Helm",
-    "q": "[RPL12S1] Saat menerapkan Helm pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Helm pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -169,7 +169,7 @@
   },
   {
     "topic": "GitOps",
-    "q": "[RPL12S1] Saat menerapkan GitOps pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan GitOps pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -183,7 +183,7 @@
   },
   {
     "topic": "Infrastructure as Code",
-    "q": "[RPL12S1] Saat menerapkan Infrastructure as Code pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Infrastructure as Code pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -197,7 +197,7 @@
   },
   {
     "topic": "Terraform Intro",
-    "q": "[RPL12S1] Saat menerapkan Terraform Intro pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Terraform Intro pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -211,7 +211,7 @@
   },
   {
     "topic": "Cloud Cost",
-    "q": "[RPL12S1] Saat menerapkan Cloud Cost pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Cloud Cost pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -225,7 +225,7 @@
   },
   {
     "topic": "Serverless",
-    "q": "[RPL12S1] Saat menerapkan Serverless pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Serverless pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -239,7 +239,7 @@
   },
   {
     "topic": "FaaS Use Case",
-    "q": "[RPL12S1] Saat menerapkan FaaS Use Case pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan FaaS Use Case pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -253,7 +253,7 @@
   },
   {
     "topic": "Data Pipeline",
-    "q": "[RPL12S1] Saat menerapkan Data Pipeline pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Data Pipeline pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -267,7 +267,7 @@
   },
   {
     "topic": "ETL vs ELT",
-    "q": "[RPL12S1] Saat menerapkan ETL vs ELT pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan ETL vs ELT pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -281,7 +281,7 @@
   },
   {
     "topic": "ML Ops Intro",
-    "q": "[RPL12S1] Saat menerapkan ML Ops Intro pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan ML Ops Intro pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -295,7 +295,7 @@
   },
   {
     "topic": "Ethics AI",
-    "q": "[RPL12S1] Saat menerapkan Ethics AI pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Ethics AI pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -309,7 +309,7 @@
   },
   {
     "topic": "Privacy by Design",
-    "q": "[RPL12S1] Saat menerapkan Privacy by Design pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Privacy by Design pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -323,7 +323,7 @@
   },
   {
     "topic": "Threat Model App",
-    "q": "[RPL12S1] Saat menerapkan Threat Model App pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Threat Model App pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -337,7 +337,7 @@
   },
   {
     "topic": "Secure SDLC",
-    "q": "[RPL12S1] Saat menerapkan Secure SDLC pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Secure SDLC pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",

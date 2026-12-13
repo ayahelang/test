@@ -1,7 +1,7 @@
 [
   {
     "topic": "Survey Teknis",
-    "q": "[TKJ12S2] Dalam penerapan Survey Teknis di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Survey Teknis di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -15,7 +15,7 @@
   },
   {
     "topic": "BoQ & Costing",
-    "q": "[TKJ12S2] Dalam penerapan BoQ & Costing di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan BoQ & Costing di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -29,7 +29,7 @@
   },
   {
     "topic": "Presentasi Solusi",
-    "q": "[TKJ12S2] Dalam penerapan Presentasi Solusi di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Presentasi Solusi di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -43,7 +43,7 @@
   },
   {
     "topic": "Implementasi Project",
-    "q": "[TKJ12S2] Dalam penerapan Implementasi Project di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Implementasi Project di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -57,7 +57,7 @@
   },
   {
     "topic": "UAT Checklist",
-    "q": "[TKJ12S2] Dalam penerapan UAT Checklist di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan UAT Checklist di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -71,7 +71,7 @@
   },
   {
     "topic": "Handover Doc",
-    "q": "[TKJ12S2] Dalam penerapan Handover Doc di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Handover Doc di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -85,7 +85,7 @@
   },
   {
     "topic": "SOP Operasi",
-    "q": "[TKJ12S2] Dalam penerapan SOP Operasi di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan SOP Operasi di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -99,7 +99,7 @@
   },
   {
     "topic": "NOC Monitoring",
-    "q": "[TKJ12S2] Dalam penerapan NOC Monitoring di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan NOC Monitoring di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -113,7 +113,7 @@
   },
   {
     "topic": "On-call Procedure",
-    "q": "[TKJ12S2] Dalam penerapan On-call Procedure di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan On-call Procedure di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -127,7 +127,7 @@
   },
   {
     "topic": "Root Cause Analysis",
-    "q": "[TKJ12S2] Dalam penerapan Root Cause Analysis di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Root Cause Analysis di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -141,7 +141,7 @@
   },
   {
     "topic": "Post-Mortem",
-    "q": "[TKJ12S2] Dalam penerapan Post-Mortem di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Post-Mortem di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -155,7 +155,7 @@
   },
   {
     "topic": "Capacity Upgrade",
-    "q": "[TKJ12S2] Dalam penerapan Capacity Upgrade di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Capacity Upgrade di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -169,7 +169,7 @@
   },
   {
     "topic": "Migration Wave",
-    "q": "[TKJ12S2] Dalam penerapan Migration Wave di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Migration Wave di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -183,7 +183,7 @@
   },
   {
     "topic": "Legacy Integration",
-    "q": "[TKJ12S2] Dalam penerapan Legacy Integration di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Legacy Integration di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -197,7 +197,7 @@
   },
   {
     "topic": "IoT Segmentation",
-    "q": "[TKJ12S2] Dalam penerapan IoT Segmentation di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan IoT Segmentation di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -211,7 +211,7 @@
   },
   {
     "topic": "OT/IT Convergence",
-    "q": "[TKJ12S2] Dalam penerapan OT/IT Convergence di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan OT/IT Convergence di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -225,7 +225,7 @@
   },
   {
     "topic": "Purple Team",
-    "q": "[TKJ12S2] Dalam penerapan Purple Team di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Purple Team di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -239,7 +239,7 @@
   },
   {
     "topic": "Threat Hunting",
-    "q": "[TKJ12S2] Dalam penerapan Threat Hunting di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Threat Hunting di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -253,7 +253,7 @@
   },
   {
     "topic": "Patch Cadence",
-    "q": "[TKJ12S2] Dalam penerapan Patch Cadence di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Patch Cadence di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -267,7 +267,7 @@
   },
   {
     "topic": "Vuln Management",
-    "q": "[TKJ12S2] Dalam penerapan Vuln Management di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Vuln Management di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -281,7 +281,7 @@
   },
   {
     "topic": "Risk Register",
-    "q": "[TKJ12S2] Dalam penerapan Risk Register di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Risk Register di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -295,7 +295,7 @@
   },
   {
     "topic": "Security Policy",
-    "q": "[TKJ12S2] Dalam penerapan Security Policy di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Security Policy di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -309,7 +309,7 @@
   },
   {
     "topic": "User Awareness",
-    "q": "[TKJ12S2] Dalam penerapan User Awareness di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan User Awareness di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -323,7 +323,7 @@
   },
   {
     "topic": "Career Cert Path",
-    "q": "[TKJ12S2] Dalam penerapan Career Cert Path di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Career Cert Path di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -337,7 +337,7 @@
   },
   {
     "topic": "Portfolio Project",
-    "q": "[TKJ12S2] Dalam penerapan Portfolio Project di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Portfolio Project di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",

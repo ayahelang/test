@@ -1,7 +1,7 @@
 [
   {
     "topic": "OOP Dasar",
-    "q": "[RPL10S2] Saat menerapkan OOP Dasar pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan OOP Dasar pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -15,7 +15,7 @@
   },
   {
     "topic": "Class & Object",
-    "q": "[RPL10S2] Saat menerapkan Class & Object pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Class & Object pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -29,7 +29,7 @@
   },
   {
     "topic": "Inheritance",
-    "q": "[RPL10S2] Saat menerapkan Inheritance pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Inheritance pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -43,7 +43,7 @@
   },
   {
     "topic": "Encapsulation",
-    "q": "[RPL10S2] Saat menerapkan Encapsulation pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Encapsulation pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -57,7 +57,7 @@
   },
   {
     "topic": "Polymorphism",
-    "q": "[RPL10S2] Saat menerapkan Polymorphism pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Polymorphism pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -71,7 +71,7 @@
   },
   {
     "topic": "UML Use Case",
-    "q": "[RPL10S2] Saat menerapkan UML Use Case pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan UML Use Case pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -85,7 +85,7 @@
   },
   {
     "topic": "ERD Dasar",
-    "q": "[RPL10S2] Saat menerapkan ERD Dasar pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan ERD Dasar pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -99,7 +99,7 @@
   },
   {
     "topic": "Normalisasi 1NF",
-    "q": "[RPL10S2] Saat menerapkan Normalisasi 1NF pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Normalisasi 1NF pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -113,7 +113,7 @@
   },
   {
     "topic": "SQL JOIN",
-    "q": "[RPL10S2] Saat menerapkan SQL JOIN pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan SQL JOIN pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -127,7 +127,7 @@
   },
   {
     "topic": "CRUD App",
-    "q": "[RPL10S2] Saat menerapkan CRUD App pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan CRUD App pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -141,7 +141,7 @@
   },
   {
     "topic": "File Handling",
-    "q": "[RPL10S2] Saat menerapkan File Handling pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan File Handling pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -155,7 +155,7 @@
   },
   {
     "topic": "Exception Hierarchy",
-    "q": "[RPL10S2] Saat menerapkan Exception Hierarchy pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Exception Hierarchy pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -169,7 +169,7 @@
   },
   {
     "topic": "Unit Test Framework",
-    "q": "[RPL10S2] Saat menerapkan Unit Test Framework pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Unit Test Framework pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -183,7 +183,7 @@
   },
   {
     "topic": "Mocking Intro",
-    "q": "[RPL10S2] Saat menerapkan Mocking Intro pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Mocking Intro pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -197,7 +197,7 @@
   },
   {
     "topic": "CI Dasar",
-    "q": "[RPL10S2] Saat menerapkan CI Dasar pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan CI Dasar pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -211,7 +211,7 @@
   },
   {
     "topic": "Code Review",
-    "q": "[RPL10S2] Saat menerapkan Code Review pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Code Review pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -225,7 +225,7 @@
   },
   {
     "topic": "Refactoring",
-    "q": "[RPL10S2] Saat menerapkan Refactoring pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Refactoring pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -239,7 +239,7 @@
   },
   {
     "topic": "Clean Code",
-    "q": "[RPL10S2] Saat menerapkan Clean Code pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Clean Code pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -253,7 +253,7 @@
   },
   {
     "topic": "Design Sprint",
-    "q": "[RPL10S2] Saat menerapkan Design Sprint pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Design Sprint pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -267,7 +267,7 @@
   },
   {
     "topic": "Wireframe",
-    "q": "[RPL10S2] Saat menerapkan Wireframe pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Wireframe pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -281,7 +281,7 @@
   },
   {
     "topic": "Prototype",
-    "q": "[RPL10S2] Saat menerapkan Prototype pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Prototype pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -295,7 +295,7 @@
   },
   {
     "topic": "Usability Test",
-    "q": "[RPL10S2] Saat menerapkan Usability Test pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Usability Test pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -309,7 +309,7 @@
   },
   {
     "topic": "Version Branching",
-    "q": "[RPL10S2] Saat menerapkan Version Branching pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Version Branching pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -323,7 +323,7 @@
   },
   {
     "topic": "Merge Conflict",
-    "q": "[RPL10S2] Saat menerapkan Merge Conflict pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Merge Conflict pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -337,7 +337,7 @@
   },
   {
     "topic": "Dokumentasi API",
-    "q": "[RPL10S2] Saat menerapkan Dokumentasi API pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Dokumentasi API pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",

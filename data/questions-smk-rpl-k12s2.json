@@ -1,7 +1,7 @@
 [
   {
     "topic": "Capstone Planning",
-    "q": "[RPL12S2] Saat menerapkan Capstone Planning pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Capstone Planning pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -15,7 +15,7 @@
   },
   {
     "topic": "Requirement Workshop",
-    "q": "[RPL12S2] Saat menerapkan Requirement Workshop pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Requirement Workshop pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -29,7 +29,7 @@
   },
   {
     "topic": "Architecture Decision Record",
-    "q": "[RPL12S2] Saat menerapkan Architecture Decision Record pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Architecture Decision Record pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -43,7 +43,7 @@
   },
   {
     "topic": "Sprint Execution",
-    "q": "[RPL12S2] Saat menerapkan Sprint Execution pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Sprint Execution pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -57,7 +57,7 @@
   },
   {
     "topic": "Code Quality Gate",
-    "q": "[RPL12S2] Saat menerapkan Code Quality Gate pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Code Quality Gate pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -71,7 +71,7 @@
   },
   {
     "topic": "UAT with Client",
-    "q": "[RPL12S2] Saat menerapkan UAT with Client pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan UAT with Client pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -85,7 +85,7 @@
   },
   {
     "topic": "Performance Budget",
-    "q": "[RPL12S2] Saat menerapkan Performance Budget pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Performance Budget pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -99,7 +99,7 @@
   },
   {
     "topic": "Security Review",
-    "q": "[RPL12S2] Saat menerapkan Security Review pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Security Review pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -113,7 +113,7 @@
   },
   {
     "topic": "Release Checklist",
-    "q": "[RPL12S2] Saat menerapkan Release Checklist pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Release Checklist pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -127,7 +127,7 @@
   },
   {
     "topic": "Rollback Plan",
-    "q": "[RPL12S2] Saat menerapkan Rollback Plan pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Rollback Plan pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -141,7 +141,7 @@
   },
   {
     "topic": "Post-Release Monitor",
-    "q": "[RPL12S2] Saat menerapkan Post-Release Monitor pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Post-Release Monitor pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -155,7 +155,7 @@
   },
   {
     "topic": "Incident Playbook",
-    "q": "[RPL12S2] Saat menerapkan Incident Playbook pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Incident Playbook pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -169,7 +169,7 @@
   },
   {
     "topic": "Customer Feedback Loop",
-    "q": "[RPL12S2] Saat menerapkan Customer Feedback Loop pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Customer Feedback Loop pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -183,7 +183,7 @@
   },
   {
     "topic": "Product Metrics",
-    "q": "[RPL12S2] Saat menerapkan Product Metrics pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Product Metrics pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -197,7 +197,7 @@
   },
   {
     "topic": "Portfolio Presentation",
-    "q": "[RPL12S2] Saat menerapkan Portfolio Presentation pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Portfolio Presentation pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -211,7 +211,7 @@
   },
   {
     "topic": "Open Source Contribute",
-    "q": "[RPL12S2] Saat menerapkan Open Source Contribute pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Open Source Contribute pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -225,7 +225,7 @@
   },
   {
     "topic": "License Choice",
-    "q": "[RPL12S2] Saat menerapkan License Choice pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan License Choice pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -239,7 +239,7 @@
   },
   {
     "topic": "Team Collaboration",
-    "q": "[RPL12S2] Saat menerapkan Team Collaboration pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Team Collaboration pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -253,7 +253,7 @@
   },
   {
     "topic": "Softskill Client",
-    "q": "[RPL12S2] Saat menerapkan Softskill Client pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Softskill Client pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -267,7 +267,7 @@
   },
   {
     "topic": "Career Path Dev",
-    "q": "[RPL12S2] Saat menerapkan Career Path Dev pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Career Path Dev pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -281,7 +281,7 @@
   },
   {
     "topic": "Interview Prep",
-    "q": "[RPL12S2] Saat menerapkan Interview Prep pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Interview Prep pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -295,7 +295,7 @@
   },
   {
     "topic": "Personal Branding",
-    "q": "[RPL12S2] Saat menerapkan Personal Branding pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Personal Branding pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -309,7 +309,7 @@
   },
   {
     "topic": "Continuous Learning",
-    "q": "[RPL12S2] Saat menerapkan Continuous Learning pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Continuous Learning pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -323,7 +323,7 @@
   },
   {
     "topic": "Community",
-    "q": "[RPL12S2] Saat menerapkan Community pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Community pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",
@@ -337,7 +337,7 @@
   },
   {
     "topic": "Final Retrospective",
-    "q": "[RPL12S2] Saat menerapkan Final Retrospective pada proyek nyata, pendekatan paling profesional adalah …",
+    "q": "Saat menerapkan Final Retrospective pada proyek nyata, pendekatan paling profesional adalah …",
     "options": [
       "Skip dokumentasi agar cepat demo",
       "Pahami trade-off, terapkan sesuai konteks, uji, dan dokumentasikan keputusan",

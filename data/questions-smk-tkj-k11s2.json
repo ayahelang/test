@@ -1,7 +1,7 @@
 [
   {
     "topic": "OSPF Multi-Area",
-    "q": "[TKJ11S2] Dalam penerapan OSPF Multi-Area di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan OSPF Multi-Area di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -15,7 +15,7 @@
   },
   {
     "topic": "EIGRP Dasar",
-    "q": "[TKJ11S2] Dalam penerapan EIGRP Dasar di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan EIGRP Dasar di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -29,7 +29,7 @@
   },
   {
     "topic": "Route Redistribution",
-    "q": "[TKJ11S2] Dalam penerapan Route Redistribution di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Route Redistribution di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -43,7 +43,7 @@
   },
   {
     "topic": "ACL Extended",
-    "q": "[TKJ11S2] Dalam penerapan ACL Extended di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan ACL Extended di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -57,7 +57,7 @@
   },
   {
     "topic": "Zone-Based Firewall",
-    "q": "[TKJ11S2] Dalam penerapan Zone-Based Firewall di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Zone-Based Firewall di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -71,7 +71,7 @@
   },
   {
     "topic": "Load Balancing L4",
-    "q": "[TKJ11S2] Dalam penerapan Load Balancing L4 di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Load Balancing L4 di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -85,7 +85,7 @@
   },
   {
     "topic": "High Availability",
-    "q": "[TKJ11S2] Dalam penerapan High Availability di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan High Availability di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -99,7 +99,7 @@
   },
   {
     "topic": "Network Virtualization",
-    "q": "[TKJ11S2] Dalam penerapan Network Virtualization di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Network Virtualization di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -113,7 +113,7 @@
   },
   {
     "topic": "Container Net Intro",
-    "q": "[TKJ11S2] Dalam penerapan Container Net Intro di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Container Net Intro di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -127,7 +127,7 @@
   },
   {
     "topic": "SDN Overview",
-    "q": "[TKJ11S2] Dalam penerapan SDN Overview di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan SDN Overview di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -141,7 +141,7 @@
   },
   {
     "topic": "Network Automation",
-    "q": "[TKJ11S2] Dalam penerapan Network Automation di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Network Automation di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -155,7 +155,7 @@
   },
   {
     "topic": "Python Netmiko",
-    "q": "[TKJ11S2] Dalam penerapan Python Netmiko di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Python Netmiko di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -169,7 +169,7 @@
   },
   {
     "topic": "Ansible Intro",
-    "q": "[TKJ11S2] Dalam penerapan Ansible Intro di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Ansible Intro di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -183,7 +183,7 @@
   },
   {
     "topic": "Grafana Monitoring",
-    "q": "[TKJ11S2] Dalam penerapan Grafana Monitoring di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Grafana Monitoring di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -197,7 +197,7 @@
   },
   {
     "topic": "NetFlow/sFlow",
-    "q": "[TKJ11S2] Dalam penerapan NetFlow/sFlow di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan NetFlow/sFlow di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -211,7 +211,7 @@
   },
   {
     "topic": "Capacity Planning",
-    "q": "[TKJ11S2] Dalam penerapan Capacity Planning di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Capacity Planning di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -225,7 +225,7 @@
   },
   {
     "topic": "Security Baseline",
-    "q": "[TKJ11S2] Dalam penerapan Security Baseline di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Security Baseline di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -239,7 +239,7 @@
   },
   {
     "topic": "Ethical Pentest Scope",
-    "q": "[TKJ11S2] Dalam penerapan Ethical Pentest Scope di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Ethical Pentest Scope di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -253,7 +253,7 @@
   },
   {
     "topic": "Incident Response",
-    "q": "[TKJ11S2] Dalam penerapan Incident Response di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Incident Response di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -267,7 +267,7 @@
   },
   {
     "topic": "Change Ticket",
-    "q": "[TKJ11S2] Dalam penerapan Change Ticket di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Change Ticket di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -281,7 +281,7 @@
   },
   {
     "topic": "SLA Metrics",
-    "q": "[TKJ11S2] Dalam penerapan SLA Metrics di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan SLA Metrics di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -295,7 +295,7 @@
   },
   {
     "topic": "Vendor Eval",
-    "q": "[TKJ11S2] Dalam penerapan Vendor Eval di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Vendor Eval di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -309,7 +309,7 @@
   },
   {
     "topic": "Green Networking",
-    "q": "[TKJ11S2] Dalam penerapan Green Networking di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Green Networking di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -323,7 +323,7 @@
   },
   {
     "topic": "IPv6 Static",
-    "q": "[TKJ11S2] Dalam penerapan IPv6 Static di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan IPv6 Static di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -337,7 +337,7 @@
   },
   {
     "topic": "Multicast PIM Intro",
-    "q": "[TKJ11S2] Dalam penerapan Multicast PIM Intro di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Multicast PIM Intro di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",

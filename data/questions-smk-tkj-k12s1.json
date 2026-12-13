@@ -1,7 +1,7 @@
 [
   {
     "topic": "Campus Design",
-    "q": "[TKJ12S1] Dalam penerapan Campus Design di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Campus Design di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -15,7 +15,7 @@
   },
   {
     "topic": "Hierarchical Model",
-    "q": "[TKJ12S1] Dalam penerapan Hierarchical Model di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Hierarchical Model di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -29,7 +29,7 @@
   },
   {
     "topic": "Core-Distribution-Access",
-    "q": "[TKJ12S1] Dalam penerapan Core-Distribution-Access di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Core-Distribution-Access di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -43,7 +43,7 @@
   },
   {
     "topic": "Data Center Fabric",
-    "q": "[TKJ12S1] Dalam penerapan Data Center Fabric di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Data Center Fabric di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -57,7 +57,7 @@
   },
   {
     "topic": "Spine-Leaf",
-    "q": "[TKJ12S1] Dalam penerapan Spine-Leaf di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Spine-Leaf di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -71,7 +71,7 @@
   },
   {
     "topic": "VXLAN Dasar",
-    "q": "[TKJ12S1] Dalam penerapan VXLAN Dasar di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan VXLAN Dasar di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -85,7 +85,7 @@
   },
   {
     "topic": "NGFW Features",
-    "q": "[TKJ12S1] Dalam penerapan NGFW Features di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan NGFW Features di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -99,7 +99,7 @@
   },
   {
     "topic": "IDS vs IPS",
-    "q": "[TKJ12S1] Dalam penerapan IDS vs IPS di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan IDS vs IPS di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -113,7 +113,7 @@
   },
   {
     "topic": "SIEM Use Case",
-    "q": "[TKJ12S1] Dalam penerapan SIEM Use Case di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan SIEM Use Case di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -127,7 +127,7 @@
   },
   {
     "topic": "Zero Trust Model",
-    "q": "[TKJ12S1] Dalam penerapan Zero Trust Model di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Zero Trust Model di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -141,7 +141,7 @@
   },
   {
     "topic": "IAM Basics",
-    "q": "[TKJ12S1] Dalam penerapan IAM Basics di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan IAM Basics di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -155,7 +155,7 @@
   },
   {
     "topic": "802.1X Auth",
-    "q": "[TKJ12S1] Dalam penerapan 802.1X Auth di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan 802.1X Auth di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -169,7 +169,7 @@
   },
   {
     "topic": "RADIUS/TACACS+",
-    "q": "[TKJ12S1] Dalam penerapan RADIUS/TACACS+ di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan RADIUS/TACACS+ di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -183,7 +183,7 @@
   },
   {
     "topic": "PKI Certificate",
-    "q": "[TKJ12S1] Dalam penerapan PKI Certificate di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan PKI Certificate di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -197,7 +197,7 @@
   },
   {
     "topic": "Remote Access VPN",
-    "q": "[TKJ12S1] Dalam penerapan Remote Access VPN di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Remote Access VPN di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -211,7 +211,7 @@
   },
   {
     "topic": "SD-WAN Use Case",
-    "q": "[TKJ12S1] Dalam penerapan SD-WAN Use Case di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan SD-WAN Use Case di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -225,7 +225,7 @@
   },
   {
     "topic": "Cloud VPC",
-    "q": "[TKJ12S1] Dalam penerapan Cloud VPC di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Cloud VPC di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -239,7 +239,7 @@
   },
   {
     "topic": "Hybrid Connectivity",
-    "q": "[TKJ12S1] Dalam penerapan Hybrid Connectivity di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Hybrid Connectivity di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -253,7 +253,7 @@
   },
   {
     "topic": "DR Site Design",
-    "q": "[TKJ12S1] Dalam penerapan DR Site Design di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan DR Site Design di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -267,7 +267,7 @@
   },
   {
     "topic": "RTO vs RPO",
-    "q": "[TKJ12S1] Dalam penerapan RTO vs RPO di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan RTO vs RPO di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -281,7 +281,7 @@
   },
   {
     "topic": "Business Continuity",
-    "q": "[TKJ12S1] Dalam penerapan Business Continuity di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Business Continuity di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -295,7 +295,7 @@
   },
   {
     "topic": "Compliance Log",
-    "q": "[TKJ12S1] Dalam penerapan Compliance Log di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Compliance Log di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -309,7 +309,7 @@
   },
   {
     "topic": "Audit Trail",
-    "q": "[TKJ12S1] Dalam penerapan Audit Trail di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Audit Trail di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -323,7 +323,7 @@
   },
   {
     "topic": "Segmentasi Mikro",
-    "q": "[TKJ12S1] Dalam penerapan Segmentasi Mikro di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Segmentasi Mikro di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
@@ -337,7 +337,7 @@
   },
   {
     "topic": "Threat Modeling",
-    "q": "[TKJ12S1] Dalam penerapan Threat Modeling di lingkungan production, praktik terbaik adalah …",
+    "q": "Dalam penerapan Threat Modeling di lingkungan production, praktik terbaik adalah …",
     "options": [
       "Langsung terapkan di production tanpa uji dan dokumentasi",
       "Rancang, uji di lab/staging, dokumentasikan, siapkan rollback, lalu implementasikan bertahap",
