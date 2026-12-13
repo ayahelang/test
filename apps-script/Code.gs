@@ -44,6 +44,7 @@ function getSS() {
 /** Hanya untuk spreadsheet BARU (kosong). Jangan dipanggil pada DB yang sudah ada. */
 function bootstrapNewSpreadsheet_(ss) {
   ensureSheetHeaders_(ss, 'Users', ['id', 'name', 'password', 'created_at', 'last_login', 'unlocked_paid', 'class_name']);
+  ensureSheetHeaders_(ss, 'Visits', ['date', 'count', 'updated_at']);
   ensureSheetHeaders_(ss, 'Scores', ['id', 'user_id', 'name', 'subject', 'score', 'correct', 'total', 'created_at', 'class_name']);
   ensureSheetHeaders_(ss, 'HallOfFame', ['subject', 'name', 'score', 'user_id', 'achieved_at', 'note', 'correct', 'total']);
   ensureSheetHeaders_(ss, 'Classes', ['id', 'name', 'created_at']);
@@ -120,6 +121,8 @@ function normalizeAction_(raw) {
     ping: 'ping',
     register: 'register',
     login: 'login',
+    recordvisit: 'recordVisit',
+    getvisitstats: 'getVisitStats',
     submitscore: 'submitScore',
     halloffame: 'hallOfFame',
     myscores: 'myScores',
@@ -189,6 +192,8 @@ function handle_(e, method) {
       case 'ping':               return jsonOut({ ok: true, msg: 'Tes Pintar SMA API siap', time: nowISO(), version: '2.3' });
       case 'register':           return register_(body);
       case 'login':              return login_(body);
+      case 'recordVisit': return recordVisit_(body);
+      case 'getVisitStats': return getVisitStats_(body);
       case 'submitScore':        return submitScore_(body);
       case 'hallOfFame':         return hallOfFame_(body);
       case 'myScores':           return myScores_(body);
@@ -292,6 +297,8 @@ function submitScore_(body) {
   const score = Number(body.score) || 0;
   const correct = Number(body.correct) || 0;
   const total = Number(body.total) || 0;
+  const mode = String(body.mode || '').trim();
+  const timeSec = Number(body.time_sec) || 0;
 
   if (!userId || !name || !subject) return jsonOut({ ok: false, error: 'Data tidak lengkap' });
   if (score < 0 || score > 100) return jsonOut({ ok: false, error: 'Skor tidak valid' });
@@ -312,7 +319,8 @@ function submitScore_(body) {
   const sh = ss.getSheetByName('Scores');
   const id = Utilities.getUuid();
   const ts = nowISO();
-  sh.appendRow([id, userId, name, subject, score, correct, total, ts, className]);
+  ensureSheetHeaders_(ss, 'Scores', ['id','user_id','name','subject','score','correct','total','created_at','mode','time_sec']);
+  sh.appendRow([id, userId, name, subject, score, correct, total, ts, className, mode, timeSec]);
   updateHallOfFame_(ss, subject, name, score, userId, ts, correct, total);
   return jsonOut({ ok: true, msg: 'Skor tersimpan', id, score });
 }
@@ -1326,4 +1334,65 @@ function ensureClassExists_(ss, className) {
     if (String(data[i][1]).toLowerCase() === className.toLowerCase()) return;
   }
   sh.appendRow([Utilities.getUuid(), className, nowISO()]);
+}
+
+
+/* ========== Visit counter ========== */
+function visitTodayKey_() {
+  return Utilities.formatDate(new Date(), Session.getScriptTimeZone() || 'Asia/Jakarta', 'yyyy-MM-dd');
+}
+function recordVisit_(body) {
+  const lock = LockService.getScriptLock();
+  try { lock.waitLock(5000); } catch (e) {}
+  try {
+    const ss = getSS();
+    ensureSheetHeaders_(ss, 'Visits', ['date', 'count', 'updated_at']);
+    const sh = ss.getSheetByName('Visits');
+    const today = visitTodayKey_();
+    const data = sh.getDataRange().getValues();
+    let found = false;
+    for (let i = 1; i < data.length; i++) {
+      if (String(data[i][0]) === today) {
+        const c = (Number(data[i][1]) || 0) + 1;
+        sh.getRange(i + 1, 2).setValue(c);
+        sh.getRange(i + 1, 3).setValue(nowISO());
+        found = true;
+        break;
+      }
+    }
+    if (!found) sh.appendRow([today, 1, nowISO()]);
+    const data2 = sh.getDataRange().getValues();
+    let todayCount = 0, total = 0;
+    for (let i = 1; i < data2.length; i++) {
+      const c = Number(data2[i][1]) || 0;
+      total += c;
+      if (String(data2[i][0]) === today) todayCount = c;
+    }
+    try { CacheService.getScriptCache().put('visit_stats', JSON.stringify({ today: todayCount, total: total, date: today }), 30); } catch (e) {}
+    return jsonOut({ ok: true, today: todayCount, total: total, date: today });
+  } finally {
+    try { lock.releaseLock(); } catch (e) {}
+  }
+}
+function getVisitStats_(body) {
+  try {
+    const cached = CacheService.getScriptCache().get('visit_stats');
+    if (cached) {
+      const o = JSON.parse(cached);
+      if (o && o.date === visitTodayKey_()) return jsonOut({ ok: true, today: o.today, total: o.total, cached: true });
+    }
+  } catch (e) {}
+  const ss = getSS();
+  ensureSheetHeaders_(ss, 'Visits', ['date', 'count', 'updated_at']);
+  const sh = ss.getSheetByName('Visits');
+  const data = sh.getDataRange().getValues();
+  const today = visitTodayKey_();
+  let todayCount = 0, total = 0;
+  for (let i = 1; i < data.length; i++) {
+    const c = Number(data[i][1]) || 0;
+    total += c;
+    if (String(data[i][0]) === today) todayCount = c;
+  }
+  try { CacheService.getScriptCache().put('visit_stats', JSON.stringify({ today: todayCount, total: total, date: today }), 30); } catch (e) {}
+  return jsonOut({ ok: true, today: todayCount, total: total });
 }

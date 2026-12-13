@@ -11,7 +11,8 @@
       "Ctrl + Shift + End untuk menyeleksi hingga akhir dokumen"
     ],
     "answer": 1,
-    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu."
+    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu.",
+    "time_sec": 40
   },
   {
     "id": 2,
@@ -25,7 +26,8 @@
       "Fitur Comment yang hanya menambahkan catatan tanpa mengubah teks"
     ],
     "answer": 0,
-    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu."
+    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu.",
+    "time_sec": 50
   },
   {
     "id": 3,
@@ -39,7 +41,8 @@
       "Menulis rumus VLOOKUP untuk menyusun ulang seluruh data"
     ],
     "answer": 1,
-    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu."
+    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu.",
+    "time_sec": 39
   },
   {
     "id": 4,
@@ -53,7 +56,8 @@
       "Prompt menggunakan bahasa formal akademik tanpa gaya kreatif"
     ],
     "answer": 1,
-    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu."
+    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu.",
+    "time_sec": 39
   },
   {
     "id": 5,
@@ -67,7 +71,8 @@
       "Menghapus semua detail wajah agar AI lebih kreatif"
     ],
     "answer": 1,
-    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu."
+    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu.",
+    "time_sec": 40
   },
   {
     "id": 6,
@@ -81,7 +86,8 @@
       "Mengubah suara menjadi teks untuk keperluan transkrip"
     ],
     "answer": 0,
-    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu."
+    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu.",
+    "time_sec": 41
   },
   {
     "id": 7,
@@ -95,7 +101,8 @@
       "Koneksi internet lemah saat proses rendering berlangsung"
     ],
     "answer": 0,
-    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu."
+    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu.",
+    "time_sec": 40
   },
   {
     "id": 8,
@@ -109,7 +116,8 @@
       "Menyalin deskripsi dari video lain tanpa penyesuaian"
     ],
     "answer": 1,
-    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu."
+    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu.",
+    "time_sec": 39
   },
   {
     "id": 9,
@@ -123,7 +131,8 @@
       "Saat ingin menyembunyikan video dari pencarian publik"
     ],
     "answer": 0,
-    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu."
+    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu.",
+    "time_sec": 34
   },
   {
     "id": 10,
@@ -137,7 +146,8 @@
       "Menghapus metadata video agar tidak terdeteksi algoritma"
     ],
     "answer": 0,
-    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu."
+    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu.",
+    "time_sec": 44
   },
   {
     "id": 11,
@@ -151,7 +161,8 @@
       "package.json sebagai file yang mengatur desain responsif"
     ],
     "answer": 0,
-    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu."
+    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu.",
+    "time_sec": 37
   },
   {
     "id": 12,
@@ -165,7 +176,8 @@
       "Menghasilkan konten dinamis dari AI secara real-time"
     ],
     "answer": 0,
-    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu."
+    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu.",
+    "time_sec": 35
   },
   {
     "id": 13,
@@ -179,7 +191,8 @@
       "Membuat repository baru secara otomatis di GitHub"
     ],
     "answer": 0,
-    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu."
+    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu.",
+    "time_sec": 34
   },
   {
     "id": 14,
@@ -193,7 +206,8 @@
       "Menyalin link repository ke Google Docs sebagai backup"
     ],
     "answer": 0,
-    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu."
+    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu.",
+    "time_sec": 38
   },
   {
     "id": 15,
@@ -207,7 +221,8 @@
       "Domain website belum dibeli sehingga gambar tidak muncul"
     ],
     "answer": 0,
-    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu."
+    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu.",
+    "time_sec": 36
   },
   {
     "id": 16,
@@ -221,7 +236,8 @@
       "Menyembunyikan footer agar konten utama lebih fokus"
     ],
     "answer": 0,
-    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu."
+    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu.",
+    "time_sec": 36
   },
   {
     "id": 17,
@@ -235,7 +251,8 @@
       "Meminta AI membuat website baru tanpa memeriksa kode lama"
     ],
     "answer": 0,
-    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu."
+    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu.",
+    "time_sec": 44
   },
   {
     "id": 18,
@@ -249,7 +266,8 @@
       "Mengganti identitas AI seolah hasil tersebut murni karya sendiri"
     ],
     "answer": 0,
-    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu."
+    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu.",
+    "time_sec": 41
   },
   {
     "id": 19,
@@ -263,7 +281,8 @@
       "Menghubungkan tautan ke database GitHub secara real-time"
     ],
     "answer": 0,
-    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu."
+    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu.",
+    "time_sec": 36
   },
   {
     "id": 20,
@@ -277,7 +296,8 @@
       "Menyembunyikan identitas pembuat agar lebih misterius"
     ],
     "answer": 0,
-    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu."
+    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu.",
+    "time_sec": 38
   },
   {
     "id": 21,
@@ -291,7 +311,8 @@
       "Menonaktifkan CSS sepenuhnya pada versi mobile"
     ],
     "answer": 0,
-    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu."
+    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu.",
+    "time_sec": 40
   },
   {
     "id": 22,
@@ -305,7 +326,8 @@
       "Mengunduh semua file ke komputer lokal secara otomatis"
     ],
     "answer": 0,
-    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu."
+    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu.",
+    "time_sec": 33
   },
   {
     "id": 23,
@@ -319,7 +341,8 @@
       "Menggunakan AI untuk menghasilkan kode tanpa pengujian sama sekali"
     ],
     "answer": 0,
-    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu."
+    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu.",
+    "time_sec": 38
   },
   {
     "id": 24,
@@ -333,7 +356,8 @@
       "Mengunci video agar hanya bisa dilihat oleh subscriber"
     ],
     "answer": 0,
-    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu."
+    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu.",
+    "time_sec": 43
   },
   {
     "id": 25,
@@ -347,6 +371,7 @@
       "Kemampuan membuat website hanya untuk keperluan nilai rapor"
     ],
     "answer": 0,
-    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu."
+    "explain": "Jawaban ini sesuai praktik terbaik literasi digital dan web design. Diskusikan dengan guru jika masih ragu.",
+    "time_sec": 47
   }
 ]

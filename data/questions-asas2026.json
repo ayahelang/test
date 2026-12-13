@@ -10,7 +10,8 @@
       "\"Coding dong\""
     ],
     "answer": 2,
-    "explain": "Prompt spesifik (tujuan, struktur, gaya, responsif) menghasilkan keluaran lebih relevan."
+    "explain": "Prompt spesifik (tujuan, struktur, gaya, responsif) menghasilkan keluaran lebih relevan.",
+    "time_sec": 21
   },
   {
     "id": 2,
@@ -23,7 +24,8 @@
       "Alt + F4"
     ],
     "answer": 1,
-    "explain": "Ctrl+End meloncat ke akhir dokumen/lembar."
+    "explain": "Ctrl+End meloncat ke akhir dokumen/lembar.",
+    "time_sec": 12
   },
   {
     "id": 3,
@@ -36,7 +38,8 @@
       "Tidak bisa diedit"
     ],
     "answer": 1,
-    "explain": "Kolaborasi dan akses cloud adalah nilai utama Docs."
+    "explain": "Kolaborasi dan akses cloud adalah nilai utama Docs.",
+    "time_sec": 19
   },
   {
     "id": 4,
@@ -49,7 +52,8 @@
       "Upload Dailymotion"
     ],
     "answer": 1,
-    "explain": "Sheets untuk data tabular."
+    "explain": "Sheets untuk data tabular.",
+    "time_sec": 16
   },
   {
     "id": 5,
@@ -62,7 +66,8 @@
       "Kunci file"
     ],
     "answer": 1,
-    "explain": "NaturalReader = text-to-speech."
+    "explain": "NaturalReader = text-to-speech.",
+    "time_sec": 17
   },
   {
     "id": 6,
@@ -75,7 +80,8 @@
       "Salin skrip penuh"
     ],
     "answer": 1,
-    "explain": "Copy efektif ringkas dan menarik klik."
+    "explain": "Copy efektif ringkas dan menarik klik.",
+    "time_sec": 16
   },
   {
     "id": 7,
@@ -88,7 +94,8 @@
       "Simpan USB saja"
     ],
     "answer": 1,
-    "explain": "Alur: produksi → edit → publikasi → metadata."
+    "explain": "Alur: produksi → edit → publikasi → metadata.",
+    "time_sec": 19
   },
   {
     "id": 8,
@@ -101,7 +108,8 @@
       "Prompt–AI–video"
     ],
     "answer": 1,
-    "explain": "HTML struktur, CSS gaya, JS perilaku."
+    "explain": "HTML struktur, CSS gaya, JS perilaku.",
+    "time_sec": 16
   },
   {
     "id": 9,
@@ -114,7 +122,8 @@
       "Hapus file lokal"
     ],
     "answer": 1,
-    "explain": "Pages menyajikan situs statis dari repository."
+    "explain": "Pages menyajikan situs statis dari repository.",
+    "time_sec": 17
   },
   {
     "id": 10,
@@ -127,7 +136,8 @@
       "Mengganti HTML"
     ],
     "answer": 0,
-    "explain": "Domain = nama alamat; bisa di-DNS-kan ke Pages."
+    "explain": "Domain = nama alamat; bisa di-DNS-kan ke Pages.",
+    "time_sec": 19
   },
   {
     "id": 11,
@@ -140,7 +150,8 @@
       "index.html"
     ],
     "answer": 1,
-    "explain": "Subdomain prefiks di depan domain utama."
+    "explain": "Subdomain prefiks di depan domain utama.",
+    "time_sec": 11
   },
   {
     "id": 12,
@@ -153,7 +164,8 @@
       "Simpan password"
     ],
     "answer": 1,
-    "explain": "OG Image = thumbnail preview link."
+    "explain": "OG Image = thumbnail preview link.",
+    "time_sec": 16
   },
   {
     "id": 13,
@@ -166,7 +178,8 @@
       "Hanya CNAME"
     ],
     "answer": 1,
-    "explain": "Meta OG di head dibaca crawler sosial."
+    "explain": "Meta OG di head dibaca crawler sosial.",
+    "time_sec": 17
   },
   {
     "id": 14,
@@ -179,7 +192,8 @@
       "Buat subdomain password"
     ],
     "answer": 1,
-    "explain": "Hotlink merujuk URL eksternal."
+    "explain": "Hotlink merujuk URL eksternal.",
+    "time_sec": 16
   },
   {
     "id": 15,
@@ -192,7 +206,8 @@
       "Ctrl + P paste"
     ],
     "answer": 1,
-    "explain": "Ctrl+C copy."
+    "explain": "Ctrl+C copy.",
+    "time_sec": 12
   },
   {
     "id": 16,
@@ -205,7 +220,8 @@
       "Hapus butuh HTML"
     ],
     "answer": 1,
-    "explain": "Organisasi file fondasi kerja digital."
+    "explain": "Organisasi file fondasi kerja digital.",
+    "time_sec": 17
   },
   {
     "id": 17,
@@ -218,7 +234,8 @@
       "Di USB"
     ],
     "answer": 1,
-    "explain": "Interaktivitas dari event handling JS."
+    "explain": "Interaktivitas dari event handling JS.",
+    "time_sec": 15
   },
   {
     "id": 18,
@@ -231,7 +248,8 @@
       "Kunci komentar"
     ],
     "answer": 1,
-    "explain": "Discoverability."
+    "explain": "Discoverability.",
+    "time_sec": 15
   },
   {
     "id": 19,
@@ -244,7 +262,8 @@
       "Hapus repo"
     ],
     "answer": 1,
-    "explain": "Pages menampilkan isi branch setelah push."
+    "explain": "Pages menampilkan isi branch setelah push.",
+    "time_sec": 16
   },
   {
     "id": 20,
@@ -257,7 +276,8 @@
       "Buat DNS"
     ],
     "answer": 1,
-    "explain": "LanguageTool = grammar/writing assistant."
+    "explain": "LanguageTool = grammar/writing assistant.",
+    "time_sec": 13
   },
   {
     "id": 21,
@@ -270,7 +290,8 @@
       "Enkripsi repo"
     ],
     "answer": 1,
-    "explain": "Platform unggah/tonton video."
+    "explain": "Platform unggah/tonton video.",
+    "time_sec": 17
   },
   {
     "id": 22,
@@ -283,7 +304,8 @@
       "Plugin CapCut"
     ],
     "answer": 1,
-    "explain": "Favicon = identitas tab browser."
+    "explain": "Favicon = identitas tab browser.",
+    "time_sec": 14
   },
   {
     "id": 23,
@@ -296,7 +318,8 @@
       "Hapus Sheets"
     ],
     "answer": 1,
-    "explain": "AI pendukung konten."
+    "explain": "AI pendukung konten.",
+    "time_sec": 16
   },
   {
     "id": 24,
@@ -309,7 +332,8 @@
       "Keyboard shortcut"
     ],
     "answer": 1,
-    "explain": "Repo = storage + version control proyek."
+    "explain": "Repo = storage + version control proyek.",
+    "time_sec": 18
   },
   {
     "id": 25,
@@ -322,7 +346,8 @@
       "Mengganti DNS"
     ],
     "answer": 1,
-    "explain": "Dokumentasi visual mempercepat troubleshooting."
+    "explain": "Dokumentasi visual mempercepat troubleshooting.",
+    "time_sec": 20
   },
   {
     "id": 26,
@@ -335,7 +360,8 @@
       "Pages mati"
     ],
     "answer": 1,
-    "explain": "Jangan kirim data sensitif ke AI publik."
+    "explain": "Jangan kirim data sensitif ke AI publik.",
+    "time_sec": 16
   },
   {
     "id": 27,
@@ -348,7 +374,8 @@
       "Tidak berpengaruh"
     ],
     "answer": 1,
-    "explain": "Integritas akademik + pemahaman."
+    "explain": "Integritas akademik + pemahaman.",
+    "time_sec": 17
   },
   {
     "id": 28,
@@ -361,7 +388,8 @@
       "Title panjang"
     ],
     "answer": 1,
-    "explain": "Performa mobile: optimasi aset."
+    "explain": "Performa mobile: optimasi aset.",
+    "time_sec": 16
   },
   {
     "id": 29,
@@ -374,7 +402,8 @@
       "Domain tanpa web lebih penting"
     ],
     "answer": 1,
-    "explain": "Keputusan mengikuti tahap produk."
+    "explain": "Keputusan mengikuti tahap produk.",
+    "time_sec": 21
   },
   {
     "id": 30,
@@ -387,7 +416,8 @@
       "DNS hilang"
     ],
     "answer": 1,
-    "explain": "OG rusak = preview buruk."
+    "explain": "OG rusak = preview buruk.",
+    "time_sec": 16
   },
   {
     "id": 31,
@@ -400,7 +430,8 @@
       "Buang semua"
     ],
     "answer": 1,
-    "explain": "Evaluasi dan uji, bukan copy buta."
+    "explain": "Evaluasi dan uji, bukan copy buta.",
+    "time_sec": 15
   },
   {
     "id": 32,
@@ -413,7 +444,8 @@
       "GitHub enkripsi otomatis"
     ],
     "answer": 1,
-    "explain": "Secret dilarang di front-end publik."
+    "explain": "Secret dilarang di front-end publik.",
+    "time_sec": 17
   },
   {
     "id": 33,
@@ -426,7 +458,8 @@
       "Domain harus .id"
     ],
     "answer": 1,
-    "explain": "Akurasi data kritis di aplikasi nyata."
+    "explain": "Akurasi data kritis di aplikasi nyata.",
+    "time_sec": 18
   },
   {
     "id": 34,
@@ -439,7 +472,8 @@
       "Laptop kunci"
     ],
     "answer": 1,
-    "explain": "Aset penting lebih aman di-host sendiri."
+    "explain": "Aset penting lebih aman di-host sendiri.",
+    "time_sec": 16
   },
   {
     "id": 35,
@@ -452,7 +486,8 @@
       "Pages tolak mobile"
     ],
     "answer": 1,
-    "explain": "Uji lintas perangkat."
+    "explain": "Uji lintas perangkat.",
+    "time_sec": 18
   },
   {
     "id": 36,
@@ -465,7 +500,8 @@
       "Klik atau menyesal"
     ],
     "answer": 1,
-    "explain": "Spesifik, jujur, realistis."
+    "explain": "Spesifik, jujur, realistis.",
+    "time_sec": 18
   },
   {
     "id": 37,
@@ -478,7 +514,8 @@
       "Ganti nama repo saja"
     ],
     "answer": 1,
-    "explain": "Integritas akademik."
+    "explain": "Integritas akademik.",
+    "time_sec": 17
   },
   {
     "id": 38,
@@ -491,7 +528,8 @@
       "Ganti domain 2x"
     ],
     "answer": 1,
-    "explain": "Triase fungsionalitas."
+    "explain": "Triase fungsionalitas.",
+    "time_sec": 17
   },
   {
     "id": 39,
@@ -504,7 +542,8 @@
       "Tak terbuka di HP"
     ],
     "answer": 1,
-    "explain": "Minimalkan paparan data pribadi."
+    "explain": "Minimalkan paparan data pribadi.",
+    "time_sec": 17
   },
   {
     "id": 40,
@@ -517,7 +556,8 @@
       "Pages wajib 3 file"
     ],
     "answer": 1,
-    "explain": "Separation of concerns."
+    "explain": "Separation of concerns.",
+    "time_sec": 18
   },
   {
     "id": 41,
@@ -530,7 +570,8 @@
       "Tak perlu HTML"
     ],
     "answer": 1,
-    "explain": "Referensi ≠ plagiat total."
+    "explain": "Referensi ≠ plagiat total.",
+    "time_sec": 19
   },
   {
     "id": 42,
@@ -543,7 +584,8 @@
       "HTML tak support kuis"
     ],
     "answer": 1,
-    "explain": "Logika sensitif di server."
+    "explain": "Logika sensitif di server.",
+    "time_sec": 16
   },
   {
     "id": 43,
@@ -556,7 +598,8 @@
       "Panjang kode"
     ],
     "answer": 1,
-    "explain": "Outcome + pemahaman."
+    "explain": "Outcome + pemahaman.",
+    "time_sec": 16
   },
   {
     "id": 44,
@@ -569,7 +612,8 @@
       "Install semua"
     ],
     "answer": 1,
-    "explain": "Hindari over-engineering."
+    "explain": "Hindari over-engineering.",
+    "time_sec": 18
   },
   {
     "id": 45,
@@ -582,7 +626,8 @@
       "Ganti WiFi saja"
     ],
     "answer": 1,
-    "explain": "DNS: konfigurasi → propagasi → verifikasi."
+    "explain": "DNS: konfigurasi → propagasi → verifikasi.",
+    "time_sec": 19
   },
   {
     "id": 46,
@@ -595,7 +640,8 @@
       "Serah AI"
     ],
     "answer": 1,
-    "explain": "Tanggung jawab informasi publik."
+    "explain": "Tanggung jawab informasi publik.",
+    "time_sec": 18
   },
   {
     "id": 47,
@@ -608,7 +654,8 @@
       "USB pribadi saja"
     ],
     "answer": 1,
-    "explain": "Kolaborasi butuh konvensi."
+    "explain": "Kolaborasi butuh konvensi.",
+    "time_sec": 17
   },
   {
     "id": 48,
@@ -621,7 +668,8 @@
       "Hanya stiker Canva"
     ],
     "answer": 1,
-    "explain": "Transfer belajar + troubleshooting."
+    "explain": "Transfer belajar + troubleshooting.",
+    "time_sec": 19
   },
   {
     "id": 49,
@@ -634,7 +682,8 @@
       "Default tanpa keputusan"
     ],
     "answer": 1,
-    "explain": "Desain berbasis konteks & aksesibilitas."
+    "explain": "Desain berbasis konteks & aksesibilitas.",
+    "time_sec": 19
   },
   {
     "id": 50,
@@ -647,6 +696,7 @@
       "CSS hapus semua gambar"
     ],
     "answer": 1,
-    "explain": "Broken image = path/case/deploy."
+    "explain": "Broken image = path/case/deploy.",
+    "time_sec": 20
   }
 ]

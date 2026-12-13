@@ -10,7 +10,8 @@
       "Menyimpan password di catatan kertas di meja"
     ],
     "answer": 0,
-    "explain": "Password unik dan 2FA secara signifikan mengurangi risiko peretasan."
+    "explain": "Password unik dan 2FA secara signifikan mengurangi risiko peretasan.",
+    "time_sec": 24
   },
   {
     "id": 2,
@@ -23,7 +24,8 @@
       "Mengganti fungsi monitor"
     ],
     "answer": 0,
-    "explain": "Router menghubungkan LAN ke internet dan mengatur paket data."
+    "explain": "Router menghubungkan LAN ke internet dan mengatur paket data.",
+    "time_sec": 24
   },
   {
     "id": 3,
@@ -36,6 +38,7 @@
       "GPU"
     ],
     "answer": 0,
-    "explain": "CPU menjalankan instruksi program dan mengolah data."
+    "explain": "CPU menjalankan instruksi program dan mengolah data.",
+    "time_sec": 14
   }
 ]

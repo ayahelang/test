@@ -140,6 +140,14 @@
       <small id="number">PERTANYAAN 1</small>
       <h2 id="question"></h2>
       <div id="choices" class="choices"></div>
+      <div id="countdownBar" class="countdown-bar" hidden aria-live="polite">
+        <span class="cd-ring"><b id="countdownNum">5</b></span>
+        <span class="cd-text">Kunci muncul sebentar lagi… boleh ganti jawaban. Tekan 2× untuk langsung.</span>
+      </div>
+      <div id="qTimerBar" class="q-timer-bar" hidden aria-live="polite">
+        <div class="q-timer-track"><div id="qTimerFill" class="q-timer-fill"></div></div>
+        <span class="q-timer-label">⏱️ <b id="qTimerNum">0</b> dtk</span>
+      </div>
       <div id="feedback" class="feedback"></div>
       <button id="next" class="primary next" disabled>Pilih jawaban terlebih dahulu</button>
     </article>
@@ -153,6 +161,8 @@
       <small>SELESAI</small>
       <h1 id="resultTitle">Hasil</h1>
       <p id="message"></p>
+      <div id="resultModeBadge" class="result-mode-badge" hidden></div>
+      <p id="resultTimeSpent" class="result-time-spent" hidden></p>
       <div class="score"><b id="score">100</b><small>NILAI</small></div>
       <div class="summary">
         <div><b id="right">0</b> Benar</div>
@@ -544,6 +554,43 @@
     <div class="loading-mascot">🎓</div>
     <div class="loading-spinner"></div>
     <p id="loadingText">Sedang menyimpan hasil...</p>
+  </div>
+</div>
+
+<div id="reactOverlay" class="react-overlay" aria-hidden="true"></div>
+
+<!-- Floating Mode panel -->
+<div id="floatMode" class="float-mode" title="Geser untuk pindah posisi">
+  <button id="btnModeMenu" class="mode-main" type="button" aria-expanded="false" aria-controls="modePanel">
+    <span class="mode-ico">⚙️</span>
+    <span>Mode</span>
+  </button>
+  <div id="modePanel" class="mode-panel" hidden>
+    <button id="toggleCareful" class="tg-btn" type="button" aria-pressed="false">
+      <span class="tg-icon">🛡️</span>
+      <span class="tg-label">Hati-hati OFF</span>
+    </button>
+    <button id="toggleCelebrate" class="tg-btn" type="button" aria-pressed="true">
+      <span class="tg-icon">🎉</span>
+      <span class="tg-label">Selebrasi ON</span>
+    </button>
+    <button id="toggleTimer" class="tg-btn" type="button" aria-pressed="false">
+      <span class="tg-icon">⏱️</span>
+      <span class="tg-label">Timer OFF</span>
+    </button>
+    <button id="toggleNonstop" class="tg-btn" type="button" aria-pressed="false">
+      <span class="tg-icon">⚡</span>
+      <span class="tg-label">Non-stop OFF</span>
+    </button>
+    <button id="btnVisits" class="tg-btn tg-info" type="button">
+      <span class="tg-icon">👁️</span>
+      <span class="tg-label" id="visitsLabel">Kunjungan …</span>
+    </button>
+    <a id="btnGuideVideo" class="tg-btn tg-info" href="https://youtu.be/y7RcplByNRw?si=zu08VyyFUIJHvbcZ" target="_blank" rel="noopener noreferrer">
+      <span class="tg-icon">▶️</span>
+      <span class="tg-label">Video Panduan</span>
+    </a>
+    <p class="mode-hint">Timer / Non-stop: A–D jawab · Spasi skip<br>Non-stop auto lanjut setelah jawab</p>
   </div>
 </div>
 

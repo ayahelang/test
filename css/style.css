@@ -1274,3 +1274,125 @@ footer {
   }
   .footer-sep { display: none; }
 }
+
+
+/* ===== Mode floating panel ===== */
+.float-mode {
+  position: fixed;
+  left: 12px;
+  bottom: 72px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  max-width: calc(100vw - 8px);
+}
+.float-mode:active { cursor: grabbing; }
+.mode-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 2px solid #99f6e4;
+  background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+  color: #065f46;
+  font: inherit;
+  font-weight: 900;
+  font-size: 14px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+  cursor: pointer;
+}
+.mode-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+  min-width: 180px;
+}
+.mode-panel[hidden] { display: none !important; }
+.mode-panel .tg-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1.5px solid #e2e8f0;
+  background: #f8fafc;
+  font: inherit;
+  font-weight: 800;
+  font-size: 13px;
+  color: #334155;
+  cursor: pointer;
+  text-align: left;
+  text-decoration: none;
+}
+.mode-panel .tg-btn.on {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+  color: #065f46;
+}
+#toggleTimer.on { background: #fff7ed; border-color: #fdba74; color: #9a3412; }
+#toggleNonstop.on { background: #eef2ff; border-color: #a5b4fc; color: #3730a3; }
+.mode-panel .tg-btn.tg-info { background: #f1f5f9; border-color: #cbd5e1; color: #334155; }
+.mode-hint { margin: 2px 4px 0; font-size: 11px; font-weight: 700; color: #64748b; line-height: 1.3; }
+
+.countdown-bar {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0 4px;
+  padding: 10px 12px;
+  background: #fff8e1;
+  border: 2px solid #f0b429;
+  border-radius: 14px;
+}
+.countdown-bar.show { display: flex; }
+.cd-ring {
+  flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%;
+  background: #176b55; color: white; display: grid; place-items: center;
+  font-size: 18px; font-weight: 900;
+}
+.q-timer-bar { display: flex; align-items: center; gap: 10px; margin: 8px 0 4px; }
+.q-timer-track { flex: 1; height: 10px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+.q-timer-fill { height: 100%; width: 100%; border-radius: 999px; background: linear-gradient(90deg, #14b8a6, #22c55e); transition: width 0.9s linear; }
+.q-timer-fill.urgent { background: linear-gradient(90deg, #f97316, #ef4444); }
+.q-timer-label { font-size: 13px; font-weight: 900; color: #0f766e; white-space: nowrap; }
+
+.result-mode-badge {
+  display: inline-flex; align-items: center; gap: 8px; margin: 10px auto 4px;
+  padding: 8px 14px; border-radius: 999px; font-weight: 900; font-size: 13px;
+  border: 2px solid transparent; box-shadow: 0 6px 18px rgba(15,23,42,0.1);
+}
+.result-mode-badge[hidden] { display: none !important; }
+.result-mode-badge.mode-timer { background: linear-gradient(135deg,#fff7ed,#ffedd5); border-color:#fdba74; color:#9a3412; }
+.result-mode-badge.mode-nonstop { background: linear-gradient(135deg,#1e1b4b,#312e81); border-color:#a78bfa; color:#f5f3ff; }
+.result-time-spent { margin: 6px 0 0; font-size: 13px; font-weight: 800; color: #0f766e; }
+.result-time-spent[hidden] { display: none !important; }
+
+.react-overlay {
+  position: fixed; inset: 0; pointer-events: none; z-index: 80;
+  display: flex; align-items: flex-start; justify-content: center; padding-top: 18vh;
+  opacity: 0; transition: opacity .2s;
+}
+.react-overlay.show { opacity: 1; }
+.react-bubble {
+  background: #fff; border: 2px solid #99f6e4; border-radius: 18px;
+  padding: 14px 18px; box-shadow: 0 12px 40px rgba(15,23,42,.18);
+  font-weight: 800; display: flex; gap: 10px; align-items: center;
+}
+.choice.selected { border-color: #f0b429; background: #fff8e1; box-shadow: 0 0 0 3px #ffdc7240; }
+
+@media (max-width: 480px) {
+  .float-mode { left: 8px !important; bottom: 64px; }
+  .mode-main { padding: 9px 12px; font-size: 13px; }
+}

@@ -10,7 +10,8 @@
       "Menyebarkan konten tanpa strategi"
     ],
     "answer": 0,
-    "explain": "SMM bertujuan membangun kesadaran merek, interaksi, dan mendorong tindakan (konversi)."
+    "explain": "SMM bertujuan membangun kesadaran merek, interaksi, dan mendorong tindakan (konversi).",
+    "time_sec": 25
   },
   {
     "id": 2,
@@ -23,7 +24,8 @@
       "Menyalin caption dari akun lain tanpa penyesuaian"
     ],
     "answer": 0,
-    "explain": "Copy yang baik memperhatikan audiens, tujuan, dan mendorong tindakan."
+    "explain": "Copy yang baik memperhatikan audiens, tujuan, dan mendorong tindakan.",
+    "time_sec": 25
   },
   {
     "id": 3,
@@ -36,6 +38,7 @@
       "Mengomentari negatif untuk meningkatkan engagement"
     ],
     "answer": 0,
-    "explain": "Etika digital melindungi diri sendiri dan orang lain di ruang online."
+    "explain": "Etika digital melindungi diri sendiri dan orang lain di ruang online.",
+    "time_sec": 32
   }
 ]
