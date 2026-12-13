@@ -42,23 +42,30 @@ const tableSortState = {};
 function bindShiftCheckboxes(tableId) {
   const tbody = document.querySelector("#" + tableId + " tbody");
   if (!tbody) return;
-  // allow re-bind after full table rebuild if needed, but keep one listener
   if (tbody._shiftBound) return;
   tbody._shiftBound = true;
   tbody._lastCheckIdx = null;
+  // mousedown: remember anchor before browser toggles checkbox on click
+  tbody.addEventListener("mousedown", (e) => {
+    const cb = e.target.closest("input.row-check");
+    if (!cb) return;
+    tbody._shiftKeyDown = !!e.shiftKey;
+  });
   tbody.addEventListener("click", (e) => {
     const cb = e.target.closest("input.row-check");
     if (!cb) return;
     const boxes = [...tbody.querySelectorAll("input.row-check")];
     const idx = boxes.indexOf(cb);
     if (idx < 0) return;
-    if (e.shiftKey && tbody._lastCheckIdx != null) {
+    const shift = e.shiftKey || tbody._shiftKeyDown;
+    if (shift && tbody._lastCheckIdx != null && tbody._lastCheckIdx !== idx) {
       const [a, b] = idx > tbody._lastCheckIdx ? [tbody._lastCheckIdx, idx] : [idx, tbody._lastCheckIdx];
       const state = cb.checked;
       for (let i = a; i <= b; i++) boxes[i].checked = state;
-      boxes[Math.min(a, b)].dispatchEvent(new Event("change", { bubbles: true }));
+      boxes[a].dispatchEvent(new Event("change", { bubbles: true }));
     }
     tbody._lastCheckIdx = idx;
+    tbody._shiftKeyDown = false;
   });
 }
 
