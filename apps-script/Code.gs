@@ -45,7 +45,7 @@ function getSS() {
 function bootstrapNewSpreadsheet_(ss) {
   ensureSheetHeaders_(ss, 'Users', ['id', 'name', 'password', 'created_at', 'last_login', 'unlocked_paid', 'class_name']);
   ensureSheetHeaders_(ss, 'Visits', ['date', 'count', 'updated_at']);
-  ensureSheetHeaders_(ss, 'Scores', ['id', 'user_id', 'name', 'subject', 'score', 'correct', 'total', 'created_at', 'class_name']);
+  ensureSheetHeaders_(ss, 'Scores', ['id', 'user_id', 'name', 'subject', 'score', 'correct', 'total', 'created_at', 'class_name', 'mode', 'time_sec']);
   ensureSheetHeaders_(ss, 'HallOfFame', ['subject', 'name', 'score', 'user_id', 'achieved_at', 'note', 'correct', 'total']);
   ensureSheetHeaders_(ss, 'Classes', ['id', 'name', 'created_at']);
   ensureSheetHeaders_(ss, 'Config', ['key', 'value', 'updated_at']);
@@ -84,7 +84,7 @@ function ensureSheetHeaders_(ss, name, headers) {
 function ensureSheets() {
   const ss = getSS();
   ensureSheetHeaders_(ss, 'Users', ['id', 'name', 'password', 'created_at', 'last_login', 'unlocked_paid', 'class_name']);
-  ensureSheetHeaders_(ss, 'Scores', ['id', 'user_id', 'name', 'subject', 'score', 'correct', 'total', 'created_at', 'class_name']);
+  ensureSheetHeaders_(ss, 'Scores', ['id', 'user_id', 'name', 'subject', 'score', 'correct', 'total', 'created_at', 'class_name', 'mode', 'time_sec']);
   ensureSheetHeaders_(ss, 'HallOfFame', ['subject', 'name', 'score', 'user_id', 'achieved_at', 'note', 'correct', 'total']);
   ensureSheetHeaders_(ss, 'Classes', ['id', 'name', 'created_at']);
   ensureSheetHeaders_(ss, 'Config', ['key', 'value', 'updated_at']);
@@ -321,7 +321,8 @@ function submitScore_(body) {
   const sh = ss.getSheetByName('Scores');
   const id = Utilities.getUuid();
   const ts = nowISO();
-  ensureSheetHeaders_(ss, 'Scores', ['id','user_id','name','subject','score','correct','total','created_at','mode','time_sec']);
+  // Kolom: id, user_id, name, subject, score, correct, total, created_at, class_name, mode, time_sec
+  ensureSheetHeaders_(ss, 'Scores', ['id','user_id','name','subject','score','correct','total','created_at','class_name','mode','time_sec']);
   sh.appendRow([id, userId, name, subject, score, correct, total, ts, className, mode, timeSec]);
   updateHallOfFame_(ss, subject, name, score, userId, ts, correct, total);
   return jsonOut({ ok: true, msg: 'Skor tersimpan', id, score });
@@ -608,16 +609,38 @@ function listScores_(body) {
   const ss = getSS();
   const sh = ss.getSheetByName('Scores');
   const data = sh.getDataRange().getValues();
-  const rows = data.slice(1).map(r => ({
-    id: r[0],
-    userId: r[1],
-    name: r[2],
-    subject: r[3],
-    score: r[4],
-    correct: r[5],
-    total: r[6],
-    created_at: r[7]
-  })).sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+
+  // Build userId -> class_name map for fallback (skor lama tanpa class_name)
+  const userClass = {};
+  const ush = ss.getSheetByName('Users');
+  if (ush) {
+    const udata = ush.getDataRange().getValues();
+    for (let i = 1; i < udata.length; i++) {
+      const uid = String(udata[i][0] || '');
+      const cn = udata[i].length > 6 ? String(udata[i][6] || '') : '';
+      if (uid) userClass[uid] = cn;
+    }
+  }
+
+  const rows = data.slice(1).map(r => {
+    let cn = r.length > 8 ? String(r[8] || '') : '';
+    // Jika kolom 8 ternyata mode (bukan kelas), atau kosong → ambil dari Users
+    if (!cn || cn === 'practice' || cn === 'exam' || cn === 'quiz' || cn === 'timed') {
+      const uid = String(r[1] || '');
+      cn = userClass[uid] || '';
+    }
+    return {
+      id: r[0],
+      userId: r[1],
+      name: r[2],
+      subject: r[3],
+      score: r[4],
+      correct: r[5],
+      total: r[6],
+      created_at: r[7],
+      class_name: cn
+    };
+  }).sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
   return jsonOut({ ok: true, scores: rows.slice(0, 300) });
 }
 
@@ -816,17 +839,35 @@ function adminRekap_(body) {
   const ss = getSS();
   const sh = ss.getSheetByName('Scores');
   const data = sh.getDataRange().getValues();
-  let rows = data.slice(1).filter(r => r[0]).map(r => ({
-    id: r[0],
-    userId: r[1],
-    name: String(r[2] || ''),
-    subject: String(r[3] || ''),
-    score: Number(r[4]) || 0,
-    correct: Number(r[5]) || 0,
-    total: Number(r[6]) || 0,
-    created_at: r[7] || '',
-    class_name: r.length > 8 ? String(r[8] || '') : ''
-  }));
+
+  const userClass = {};
+  const ush = ss.getSheetByName('Users');
+  if (ush) {
+    const udata = ush.getDataRange().getValues();
+    for (let i = 1; i < udata.length; i++) {
+      const uid = String(udata[i][0] || '');
+      const cn = udata[i].length > 6 ? String(udata[i][6] || '') : '';
+      if (uid) userClass[uid] = cn;
+    }
+  }
+
+  let rows = data.slice(1).filter(r => r[0]).map(r => {
+    let cn = r.length > 8 ? String(r[8] || '') : '';
+    if (!cn || cn === 'practice' || cn === 'exam' || cn === 'quiz' || cn === 'timed') {
+      cn = userClass[String(r[1] || '')] || '';
+    }
+    return {
+      id: r[0],
+      userId: r[1],
+      name: String(r[2] || ''),
+      subject: String(r[3] || ''),
+      score: Number(r[4]) || 0,
+      correct: Number(r[5]) || 0,
+      total: Number(r[6]) || 0,
+      created_at: r[7] || '',
+      class_name: cn
+    };
+  });
   if (filterClass) rows = rows.filter(r => r.class_name === filterClass);
   if (filterSubject) rows = rows.filter(r => r.subject === filterSubject);
   rows.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));

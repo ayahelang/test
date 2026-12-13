@@ -1,0 +1,7 @@
+Revisi SMA (test-repo):
+1. Fix shift-click multi-select di tab Users/Scores (preventDefault dihapus, rebind aman)
+2. Fix kolom Kelas di Scores: listScores_ & adminRekap_ fallback dari Users; submitScore_ header class_name benar
+3. Fitur Camel Case nama (terpilih & semua) sudah ada di Users — simpan via adminUpdateUser ke Google Sheet
+4. CSS user-select none pada tabel admin agar shift-click nyaman
+
+Deploy: copy file ke repo GitHub pages + paste Code.gs ke Apps Script project.

@@ -40,33 +40,49 @@ const $ = id => document.getElementById(id);
 /* ===== Admin table helpers: sort + shift-click ===== */
 const tableSortState = {};
 function bindShiftCheckboxes(tableId) {
-  const tbody = document.querySelector("#" + tableId + " tbody");
+  const table = document.getElementById(tableId);
+  if (!table) return;
+  const tbody = table.querySelector("tbody");
   if (!tbody) return;
-  if (tbody._shiftBound) return;
-  tbody._shiftBound = true;
-  tbody._lastCheckIdx = null;
-  // mousedown: remember anchor before browser toggles checkbox on click
-  tbody.addEventListener("mousedown", (e) => {
+  // Remove previous listeners if re-binding (tbody may keep dataset after innerHTML)
+  if (tbody._shiftClickHandler) {
+    tbody.removeEventListener("click", tbody._shiftClickHandler, true);
+    tbody.removeEventListener("mousedown", tbody._shiftMouseHandler, true);
+  }
+  if (typeof window.__shiftLastIdx !== "object" || window.__shiftLastIdx === null) window.__shiftLastIdx = {};
+  if (window.__shiftLastIdx[tableId] == null) window.__shiftLastIdx[tableId] = null;
+
+  // Track shift on mousedown WITHOUT preventDefault (preventDefault blocks checkbox toggle)
+  tbody._shiftMouseHandler = (e) => {
     const cb = e.target.closest("input.row-check");
     if (!cb) return;
-    tbody._shiftKeyDown = !!e.shiftKey;
-  });
-  tbody.addEventListener("click", (e) => {
+    tbody._pendingShift = !!e.shiftKey;
+  };
+  tbody.addEventListener("mousedown", tbody._shiftMouseHandler, true);
+
+  tbody._shiftClickHandler = (e) => {
     const cb = e.target.closest("input.row-check");
     if (!cb) return;
     const boxes = [...tbody.querySelectorAll("input.row-check")];
     const idx = boxes.indexOf(cb);
     if (idx < 0) return;
-    const shift = e.shiftKey || tbody._shiftKeyDown;
-    if (shift && tbody._lastCheckIdx != null && tbody._lastCheckIdx !== idx) {
-      const [a, b] = idx > tbody._lastCheckIdx ? [tbody._lastCheckIdx, idx] : [idx, tbody._lastCheckIdx];
+    const shift = e.shiftKey || !!tbody._pendingShift;
+    const last = window.__shiftLastIdx[tableId];
+    if (shift && last != null && last !== idx && last >= 0 && last < boxes.length) {
+      const [a, b] = idx > last ? [last, idx] : [idx, last];
+      // Use the NEW state of the clicked checkbox (after native toggle)
       const state = cb.checked;
-      for (let i = a; i <= b; i++) boxes[i].checked = state;
+      for (let i = a; i <= b; i++) {
+        if (boxes[i]) boxes[i].checked = state;
+      }
+      // Notify bulk-action buttons
       boxes[a].dispatchEvent(new Event("change", { bubbles: true }));
     }
-    tbody._lastCheckIdx = idx;
-    tbody._shiftKeyDown = false;
-  });
+    window.__shiftLastIdx[tableId] = idx;
+    tbody._pendingShift = false;
+  };
+  tbody.addEventListener("click", tbody._shiftClickHandler, true);
+  tbody.dataset.shiftBound = "1";
 }
 
 function sortRowsGeneric(rows, key, dir) {
@@ -1356,6 +1372,7 @@ function syncBulkBtn(tableId, btnId, checkAllId) {
 
 function wireRowChecks(tableId, btnId, checkAllId) {
   const tbody = $(tableId).querySelector("tbody");
+  // allow shift-bind again if tbody content rebuilt (same node keeps dataset)
   tbody.querySelectorAll(".row-check").forEach(c => {
     c.onchange = () => syncBulkBtn(tableId, btnId, checkAllId);
   });
@@ -1815,23 +1832,40 @@ function exportRekapSelectedCsv() {
   URL.revokeObjectURL(a.href);
 }
 
-async function camelCaseAllUsers() {
-  if (!confirm('Ubah SEMUA nama user menjadi Camel Case? Contoh: "PUTRI DONITA" → "Putri Donita"')) return;
+async function camelCaseSelectedUsers() {
+  const ids = [...document.querySelectorAll("#usersTable tbody .row-check:checked")].map(c => c.value);
+  if (!ids.length) {
+    alert("Centang dulu user yang mau diubah ke Camel Case.\nTip: klik satu checkbox, lalu Shift+klik checkbox lain untuk memilih rentang.");
+    return;
+  }
+  if (!confirm(`Ubah ${ids.length} nama terpilih menjadi Camel Case?\nContoh: "PUTRI DONITA" → "Putri Donita"\nPerubahan disimpan ke Google Sheet.`)) return;
   const users = window.__adminUsersCache || adminUsersCache || [];
-  if (!users.length) { alert('Muat daftar user dulu'); return; }
-  let ok = 0, fail = 0;
-  showLoading('Mengubah nama…');
-  for (const u of users) {
+  const map = {};
+  users.forEach(u => { map[String(u.id)] = u; });
+  let ok = 0, skip = 0, fail = 0;
+  showLoading("Mengubah nama…");
+  for (const id of ids) {
+    const u = map[String(id)];
+    if (!u) { fail++; continue; }
     const neu = toCamelCaseName(u.name);
-    if (!neu || neu === u.name) continue;
+    if (!neu || neu === u.name) { skip++; continue; }
     try {
-      const r = await api('adminUpdateUser', { token: adminToken, userId: u.id, name: neu });
+      const r = await api("adminUpdateUser", { token: adminToken, userId: u.id, name: neu });
       if (r && r.ok) ok++; else fail++;
     } catch (e) { fail++; }
   }
   hideLoading();
-  alert(`Selesai. Berhasil: ${ok}, gagal/dilewati: ${fail}`);
+  alert(`Selesai Camel Case.\nBerhasil: ${ok}\nSudah rapi/dilewati: ${skip}\nGagal: ${fail}`);
   loadAdminUsers();
+}
+
+async function camelCaseAllUsers() {
+  if (!confirm('Ubah SEMUA nama user menjadi Camel Case? Contoh: "PUTRI DONITA" → "Putri Donita"')) return;
+  // select all visible checks then reuse selected
+  document.querySelectorAll("#usersTable tbody .row-check").forEach(c => { c.checked = true; });
+  const all = $("checkAllUsers");
+  if (all) all.checked = true;
+  await camelCaseSelectedUsers();
 }
 
 function exportRekapCsv() {
@@ -2185,7 +2219,8 @@ function init() {
   $("btnAdminCancel").onclick = () => showAuth("login");
   $("btnAdminLogout").onclick = adminLogout;
   $("btnRefreshUsers").onclick = loadAdminUsers;
-  $("btnCamelCaseUsers") && ($("btnCamelCaseUsers").onclick = camelCaseAllUsers);
+  $("btnCamelCaseUsers") && ($("btnCamelCaseUsers").onclick = camelCaseSelectedUsers);
+  $("btnCamelCaseAllUsers") && ($("btnCamelCaseAllUsers").onclick = camelCaseAllUsers);
   $("btnExportRekapSelected") && ($("btnExportRekapSelected").onclick = exportRekapSelectedCsv);
   $("btnRefreshScores").onclick = loadAdminScores;
   $("btnDeleteUsers") && ($("btnDeleteUsers").onclick = bulkDeleteUsers);

@@ -1399,7 +1399,8 @@ footer {
 
 /* Admin table polish */
 .admin-table { table-layout: auto; }
-.admin-table th.th-check, .admin-table td.td-check { width: 40px; text-align: center; }
+.admin-table th.th-check, .admin-table td.td-check { width: 40px; text-align: center; user-select: none; }
+.admin-table tbody { user-select: none; }
 .admin-table th.sortable { cursor: pointer; user-select: none; white-space: nowrap; }
 .admin-table th.sortable:hover { filter: brightness(1.15); }
 .admin-table th.sortable .sort-ind { display: inline-block; min-width: 1em; opacity: 0.5; font-size: 11px; }
